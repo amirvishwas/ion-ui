@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Button ,RippleButton } from "@/components/ui/button";
+import { Button, RippleButton, ExpandButton, LiftButton, PillButton } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -15,7 +15,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import {
   Zap, Search, Bell, Settings, Mail, Lock, User, AlertCircle, CheckCircle, Info,
-  Code2, Copy, Check, ChevronRight, Sparkles, Layers, Github, RefreshCw
+  Code2, Copy, Check, ChevronRight, Sparkles, Layers, Github, RefreshCw, BarChart3, Heart
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -84,17 +84,18 @@ function ComponentShowcase({ children, code }: { children: React.ReactNode, code
         </TabsList>
         
         <TabsContent value="preview" className="mt-6">
-          <div className="relative flex min-h-[350px] w-full items-center justify-center rounded-xl border border-border bg-[#09090b] p-10 ring-offset-background overflow-hidden">
+          <div className="relative flex min-h-[350px] w-full items-center justify-center rounded-xl border border-border bg-background p-10 ring-offset-background overflow-hidden">
+            <div className="absolute inset-0 grid-pattern opacity-30 pointer-events-none" />
             <div className="absolute top-4 right-4 z-10">
                <button 
                  onClick={() => setRefreshKey(prev => prev + 1)}
-                 className="flex items-center justify-center w-8 h-8 rounded-md bg-transparent text-muted-foreground hover:bg-white/10 hover:text-foreground transition-colors"
+                 className="flex items-center justify-center w-8 h-8 rounded-md bg-background/50 backdrop-blur-sm border border-border text-muted-foreground hover:bg-accent hover:text-foreground transition-colors"
                  title="Refresh preview"
                >
                  <RefreshCw className="w-4 h-4" />
                </button>
             </div>
-            <div key={refreshKey} className="flex flex-wrap gap-4 items-center justify-center w-full animate-in fade-in duration-500">
+            <div key={refreshKey} className="flex flex-wrap gap-6 items-center justify-center w-full relative z-10 animate-in fade-in duration-500">
               {children}
             </div>
           </div>
@@ -116,15 +117,15 @@ function ButtonsContent() {
       </p>
       
       <ComponentShowcase 
-        code={`import { Button, RippleButton } from "@/components/ui/button"\n\nexport default function ButtonDemo() {\n  return (\n    <div className="flex gap-4">\n      <Button variant="ion">Ion Primary</Button>\n      <Button variant="default">Default</Button>\n      <Button variant="secondary">Secondary</Button>\n      <Button variant="outline">Outline</Button>\n      {/* New Animated Buttons */}\n      <Button variant="glass">Glassmorphism</Button>\n      <RippleButton variant="default">Ripple Effect</RippleButton>\n    </div>\n  )\n}`}
+        code={`import { Button, RippleButton, ExpandButton, LiftButton, PillButton } from "@/components/ui/button"\n\nexport default function ButtonDemo() {\n  return (\n    <div className="flex gap-4">\n      <Button variant="ion">Ion Primary</Button>\n      <ExpandButton>Hover Me !</ExpandButton>\n      <PillButton>Continue</PillButton>\n      <LiftButton>LEARN MORE</LiftButton>\n      <RippleButton variant="ion">Ripple Effect</RippleButton>\n      <Button variant="outline">Outline</Button>\n      <Button variant="glass">Glassmorphism</Button>\n    </div>\n  )\n}`}
       >
         <Button variant="ion">Ion Primary</Button>
-        <Button variant="default">Default</Button>
-        <Button variant="secondary">Secondary</Button>
+        <ExpandButton>Hover Me !</ExpandButton>
+        <PillButton>Continue</PillButton>
+        <LiftButton>LEARN MORE</LiftButton>
+        <RippleButton variant="ion">Ripple Effect</RippleButton>
         <Button variant="outline">Outline</Button>
-        
         <Button variant="glass">Glassmorphism</Button>
-        <RippleButton variant="default">Ripple Effect</RippleButton>
       </ComponentShowcase>
     </div>
   );
@@ -162,21 +163,125 @@ function CardsContent() {
       </p>
       
       <ComponentShowcase 
-        code={`import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card"\nimport { Button } from "@/components/ui/button"\n\nexport default function CardDemo() {\n  return (\n    <Card className="w-[380px] bg-background">\n      <CardHeader>\n        <CardTitle>Create project</CardTitle>\n        <CardDescription>Deploy your new project in one-click.</CardDescription>\n      </CardHeader>\n      <CardContent>\n        <div className="text-sm text-muted-foreground">\n          Configure your application settings and deployment options here.\n        </div>\n      </CardContent>\n      <CardFooter className="flex justify-between">\n        <Button variant="outline">Cancel</Button>\n        <Button variant="ion">Deploy</Button>\n      </CardFooter>\n    </Card>\n  )\n}`}
+        code={`import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card"\nimport { Button } from "@/components/ui/button"\nimport { BarChart3, Layers, Heart } from "lucide-react"\n\nexport default function CardDemo() {\n  return (\n    <div className="flex flex-wrap gap-6">\n      {/* Insert custom cards here */}\n    </div>\n  )\n}`}
       >
-        <Card className="w-full max-w-sm bg-background">
-          <CardHeader>
-            <CardTitle>Create project</CardTitle>
-            <CardDescription>Deploy your new project in one-click.</CardDescription>
+        <Card className="w-[320px] bg-[#121212] text-white border-white/5 relative overflow-hidden shadow-2xl">
+          <CardHeader className="pb-4">
+            <div className="flex items-center gap-3">
+              <div className="p-2.5 bg-[#b5ed0e]/10 rounded-xl">
+                <BarChart3 className="w-5 h-5 text-[#b5ed0e]" />
+              </div>
+              <div>
+                <CardTitle className="text-lg font-medium">Monthly Balance</CardTitle>
+                <CardDescription className="text-zinc-500">Updated just now</CardDescription>
+              </div>
+            </div>
           </CardHeader>
           <CardContent>
-            <div className="text-sm text-muted-foreground">
-               Configure your application settings and deployment options here.
+            <div className="flex justify-between border-b border-white/5 pb-6 mb-6">
+              <div>
+                <p className="text-sm text-zinc-500 mb-1">Revenue</p>
+                <p className="text-2xl font-bold tracking-tight">$51,274</p>
+                <p className="text-xs text-[#b5ed0e] mt-1 font-medium">+8.5%</p>
+              </div>
+              <div className="w-[1px] bg-white/5"></div>
+              <div className="pr-4">
+                <p className="text-sm text-zinc-500 mb-1">Costs</p>
+                <p className="text-2xl font-bold tracking-tight">$12,818</p>
+                <p className="text-xs text-rose-400 mt-1 font-medium">+2.1%</p>
+              </div>
+            </div>
+            <div className="relative h-16 w-full mb-6">
+              <svg viewBox="0 0 100 30" className="w-full h-full overflow-visible">
+                <path d="M0,20 C20,0 40,30 60,20 S80,10 100,25" fill="none" stroke="#b5ed0e" strokeWidth="2.5" />
+                <path d="M0,20 C20,0 40,30 60,20 S80,10 100,25 L100,40 L0,40 Z" fill="url(#grad)" opacity="0.15" />
+                <defs>
+                  <linearGradient id="grad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#b5ed0e" />
+                    <stop offset="100%" stopColor="transparent" />
+                  </linearGradient>
+                </defs>
+                <circle cx="100" cy="25" r="3.5" fill="#b5ed0e" className="animate-pulse shadow-[0_0_10px_#b5ed0e]" />
+              </svg>
+            </div>
+            <Button variant="outline" className="w-full border-white/10 bg-transparent text-[#b5ed0e] hover:bg-white/5 hover:text-[#b5ed0e] transition-colors rounded-xl font-medium">
+              View Full Report
+            </Button>
+          </CardContent>
+        </Card>
+
+        <Card className="group relative w-[300px] bg-[#13111c] border-white/5 overflow-hidden text-white shadow-2xl">
+          <div className="absolute inset-0 -translate-x-[150%] bg-gradient-to-r from-transparent via-white/10 to-transparent group-hover:translate-x-[150%] transition-transform duration-1000 z-20 pointer-events-none skew-x-12" />
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff0a_1px,transparent_1px),linear-gradient(to_bottom,#ffffff0a_1px,transparent_1px)] bg-[size:24px_24px] opacity-40" />
+          
+          <CardHeader className="relative z-10 pb-4 pt-8">
+            <div className="flex justify-between items-center mb-8">
+              <div className="flex items-center gap-2">
+                <Layers className="w-5 h-5 text-indigo-400" />
+                <span className="font-bold tracking-widest text-sm uppercase">ION UI</span>
+              </div>
+              <Badge variant="outline" className="border-indigo-500/30 text-indigo-300 text-[10px] uppercase tracking-widest bg-indigo-500/10 rounded-full px-3 py-0.5">Dev Pass</Badge>
+            </div>
+            <CardTitle className="text-4xl font-black uppercase tracking-tighter leading-none mb-2 text-transparent bg-clip-text bg-gradient-to-br from-white to-white/50">Syntax<br/>Error '26</CardTitle>
+            <CardDescription className="text-indigo-300/60 text-xs font-medium">Global Developer Conference</CardDescription>
+          </CardHeader>
+          <CardContent className="relative z-10 pt-4 space-y-5">
+            <div className="grid grid-cols-2 gap-y-5 gap-x-4">
+              <div>
+                <p className="text-[10px] text-zinc-500 font-medium uppercase tracking-widest mb-1">Name</p>
+                <p className="text-sm font-bold text-white/90">Alex Developer</p>
+              </div>
+              <div>
+                <p className="text-[10px] text-zinc-500 font-medium uppercase tracking-widest mb-1">Date</p>
+                <p className="text-sm font-bold text-white/90">Oct 24, 2026</p>
+              </div>
+              <div>
+                <p className="text-[10px] text-zinc-500 font-medium uppercase tracking-widest mb-1">Venue</p>
+                <p className="text-sm font-bold text-white/90">Neon Nexus</p>
+              </div>
+              <div>
+                <p className="text-[10px] text-zinc-500 font-medium uppercase tracking-widest mb-1">Gateway</p>
+                <p className="text-sm font-bold text-white/90">Sector 7G</p>
+              </div>
             </div>
           </CardContent>
-          <CardFooter className="flex justify-between">
-            <Button variant="outline" size="sm">Cancel</Button>
-            <Button variant="ion" size="sm">Deploy</Button>
+          
+          <div className="relative z-10 mt-6 border-t border-dashed border-white/10 bg-black/50 p-6 flex justify-between items-center h-[100px]">
+            <div className="absolute -left-3 top-0 -translate-y-1/2 w-6 h-6 bg-background rounded-full border-r border-transparent" />
+            <div className="absolute -right-3 top-0 -translate-y-1/2 w-6 h-6 bg-background rounded-full border-l border-transparent" />
+            
+            <div className="flex gap-[3px] h-12 items-end opacity-80">
+              {[1,4,1,2,1,5,1,1,3,2,1,4,1,1,3].map((w, i) => (
+                <div key={i} className="bg-white/90 rounded-sm" style={{ width: `${w * 2}px`, height: i%3===0 ? '100%' : '75%' }} />
+              ))}
+            </div>
+            <div className="text-right">
+              <p className="text-[10px] text-zinc-500 font-medium uppercase tracking-widest mb-1">Seat</p>
+              <p className="text-4xl font-black text-indigo-400 leading-none">42</p>
+            </div>
+          </div>
+        </Card>
+
+        <Card className="w-[280px] bg-[#c6f10c] border-none shadow-xl relative overflow-hidden">
+          <CardHeader className="pt-8">
+            <CardDescription className="text-black/60 font-bold tracking-widest uppercase text-[11px]">
+              Quote of the month
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="pt-4 pb-8">
+            <div className="relative">
+              <span className="absolute -top-12 -left-6 text-[140px] text-black/10 font-serif font-black leading-none pointer-events-none">"</span>
+              <CardTitle className="text-[28px] font-black text-black leading-[1.1] relative z-10 tracking-tight">
+                Fortune<br/>favors the<br/>bold.
+              </CardTitle>
+            </div>
+          </CardContent>
+          <CardFooter className="pt-6 pb-8 flex justify-between items-end">
+             <p className="text-black font-semibold text-sm group cursor-pointer transition-all duration-300">
+               - by <span className="relative inline-block hover:text-black/70 transition-colors after:content-[''] after:absolute after:w-full after:scale-x-0 hover:after:scale-x-100 after:h-[2px] after:bg-black after:bottom-[-2px] after:left-0 after:origin-left after:transition-transform after:duration-300">Virgil</span>
+               <br/><span className="text-black/60 text-xs font-medium ml-4">(Latin poet)</span>
+             </p>
+             <Heart className="w-5 h-5 text-black fill-black/90 mb-1" />
           </CardFooter>
         </Card>
       </ComponentShowcase>
@@ -463,7 +568,6 @@ export default function ComponentsPage() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-[1400px]">
         <div className="flex flex-col lg:flex-row gap-10">
           
-          {/* Left Sidebar - Navigation */}
           <aside className="hidden lg:block w-60 flex-shrink-0">
             <div className="sticky top-28">
               <div className="mb-8">
@@ -496,7 +600,6 @@ export default function ComponentsPage() {
             </div>
           </aside>
 
-          {/* Main Content Area */}
           <main className="flex-1 min-w-0 max-w-4xl">
             <div className="mb-8 text-sm font-medium text-muted-foreground flex items-center gap-2">
               <Link href="/docs" className="hover:text-foreground transition-colors">Docs</Link> 
@@ -509,7 +612,6 @@ export default function ComponentsPage() {
             {renderContent()}
           </main>
 
-          {/* Right Sidebar - Custom Layout */}
           <aside className="hidden xl:block w-48 flex-shrink-0">
             <div className="sticky top-28 space-y-10">
               <div>
@@ -537,12 +639,12 @@ export default function ComponentsPage() {
                 <h4 className="font-semibold text-sm mb-4 text-foreground">Community</h4>
                 <ul className="space-y-3 text-sm text-muted-foreground">
                   <li>
-                    <a href="https://github.com" target="_blank" rel="noreferrer" className="hover:text-foreground transition-colors flex items-center gap-2">
+                    <a href="https://github.com/amirvishwas/ion-ui" target="_blank" rel="noreferrer" className="hover:text-foreground transition-colors flex items-center gap-2">
                       <Github className="w-4 h-4" /> Open Issue
                     </a>
                   </li>
                   <li>
-                    <a href="https://github.com" target="_blank" rel="noreferrer" className="hover:text-foreground transition-colors flex items-center gap-2">
+                    <a href="https://github.com/amirvishwas/ion-ui" target="_blank" rel="noreferrer" className="hover:text-foreground transition-colors flex items-center gap-2">
                       <Code2 className="w-4 h-4" /> Edit this page
                     </a>
                   </li>

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useTheme } from "@/components/theme-provider";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { Moon, Sun, Menu, X, Zap, Github, Search } from "lucide-react";
+import { Moon, Sun, Menu, X, Layers, Github, Search } from "lucide-react";
 
 const navLinks = [
   { href: "/docs", label: "Docs" },
@@ -47,7 +47,7 @@ export function Navbar() {
           <div className="flex items-center gap-8">
             <Link href="/" className="flex items-center gap-2.5 group">
               <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-ion-500 to-ion-600 flex items-center justify-center shadow-md shadow-ion-500/20 group-hover:shadow-ion-500/40 transition-all">
-                <Zap className="w-4 h-4 text-white" />
+                <Layers className="w-5 h-5" />
               </div>
               <span className="font-display font-bold text-xl tracking-tight text-foreground">
                 Ion UI
