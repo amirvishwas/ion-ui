@@ -13,9 +13,11 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { CardStack } from "@/components/ui/cardstack";
+import { AnimatedDropdown } from "@/components/ui/dropdown";
 import {
   Zap, Search, Bell, Settings, Mail, Lock, User, AlertCircle, CheckCircle, Info,
-  Code2, Copy, Check, ChevronRight, Sparkles, Layers, Github, RefreshCw, BarChart3, Heart
+  Code2, Copy, Check, ChevronRight, Sparkles, Layers, Github, RefreshCw, BarChart3, Heart, MousePointerClick, LayoutDashboard, Users, CreditCard, LogOut
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -29,6 +31,8 @@ const componentSections: ComponentSection[] = [
   { id: "buttons", label: "Button", icon: Zap },
   { id: "badges", label: "Badge", icon: Sparkles },
   { id: "cards", label: "Card", icon: Layers },
+  { id: "card-stack", label: "Card Stack", icon: Copy },
+  { id: "dropdown", label: "Dropdown", icon: MousePointerClick },
   { id: "inputs", label: "Input", icon: Search },
   { id: "avatars", label: "Avatar", icon: User },
   { id: "switches", label: "Switch", icon: Settings },
@@ -84,7 +88,7 @@ function ComponentShowcase({ children, code }: { children: React.ReactNode, code
         </TabsList>
         
         <TabsContent value="preview" className="mt-6">
-          <div className="relative flex min-h-[350px] w-full items-center justify-center rounded-xl border border-border bg-background p-10 ring-offset-background overflow-hidden">
+          <div className="relative flex min-h-[400px] w-full items-center justify-center rounded-xl border border-border bg-background p-10 ring-offset-background overflow-hidden">
             <div className="absolute inset-0 grid-pattern opacity-30 pointer-events-none" />
             <div className="absolute top-4 right-4 z-10">
                <button 
@@ -163,7 +167,7 @@ function CardsContent() {
       </p>
       
       <ComponentShowcase 
-        code={`import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card"\nimport { Button } from "@/components/ui/button"\nimport { BarChart3, Layers, Heart } from "lucide-react"\n\nexport default function CardDemo() {\n  return (\n    <div className="flex flex-wrap gap-6">\n      {/* Insert custom cards here */}\n    </div>\n  )\n}`}
+        code={`import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card"\nimport { Button } from "@/components/ui/button"\nimport { BarChart3, Layers, Heart } from "lucide-react"\n\nexport default function CardDemo() {\n  return (\n    <div className="flex flex-wrap gap-6">\n    </div>\n  )\n}`}
       >
         <Card className="w-[320px] bg-[#121212] text-white border-white/5 relative overflow-hidden shadow-2xl">
           <CardHeader className="pb-4">
@@ -289,6 +293,105 @@ function CardsContent() {
   );
 }
 
+const SPACE_CARDS = [
+  {
+    id: 0,
+    name: "Neil Armstrong",
+    designation: "NASA Astronaut",
+    content: (
+      <p>
+        That's one small step for man,{" "}
+        <span className="text-ion-500 bg-ion-500/10 px-1 py-0.5 rounded-sm font-medium">
+          one giant leap
+        </span>{" "}
+        for mankind. The surface is fine and powdery. I can kick it up loosely with my toe.
+      </p>
+    ),
+  },
+  {
+    id: 1,
+    name: "Carl Sagan",
+    designation: "Astronomer & Author",
+    content: (
+      <p>
+        The cosmos is within us. We are made of{" "}
+        <span className="text-ion-500 bg-ion-500/10 px-1 py-0.5 rounded-sm font-medium">
+          star-stuff
+        </span>
+        . We are a way for the universe to know itself.
+      </p>
+    ),
+  },
+  {
+    id: 2,
+    name: "Stephen Hawking",
+    designation: "Theoretical Physicist",
+    content: (
+      <p>
+        To confine our attention to terrestrial matters would be to limit the{" "}
+        <span className="text-ion-500 bg-ion-500/10 px-1 py-0.5 rounded-sm font-medium">
+          human spirit
+        </span>
+        . Look up at the stars and not down at your feet.
+      </p>
+    ),
+  },
+];
+
+function CardStackContent() {
+  return (
+    <div className="animate-fade-in">
+      <h1 className="font-display text-4xl font-bold mb-4 tracking-tight">Card Stack</h1>
+      <p className="text-lg text-muted-foreground mb-8">
+        Cards that automatically animate to cycle through content. Great for testimonials or feature highlights.
+      </p>
+      
+      <ComponentShowcase 
+        code={`import { CardStack } from "@/components/ui/card-stack"\n\nconst SPACE_CARDS = [\n  {\n    id: 0,\n    name: "Neil Armstrong",\n    designation: "NASA Astronaut",\n    content: <p>That's one small step for man...</p>,\n  }\n];\n\nexport default function CardStackDemo() {\n  return (\n    <div className="flex items-center justify-center w-full h-[350px]">\n      <CardStack items={SPACE_CARDS} />\n    </div>\n  )\n}`}
+      >
+        <div className="flex items-center justify-center w-full h-[320px] pt-8">
+          <CardStack items={SPACE_CARDS} />
+        </div>
+      </ComponentShowcase>
+    </div>
+  );
+}
+
+function DropdownContentArea() {
+  const items = [
+    { label: "Dashboard", icon: <LayoutDashboard className="w-4 h-4" /> },
+    { label: "Team", icon: <Users className="w-4 h-4" /> },
+    { label: "Billing", icon: <CreditCard className="w-4 h-4" /> },
+  ];
+
+  return (
+    <div className="animate-fade-in">
+      <h1 className="font-display text-4xl font-bold mb-4 tracking-tight">Dropdown</h1>
+      <p className="text-lg text-muted-foreground mb-8">
+        Three distinct animations: Scale, Slide, and 3D Perspective.
+      </p>
+
+      <ComponentShowcase 
+        code={`<AnimatedDropdown variant="scale" triggerLabel="Scale" items={items} />\n<AnimatedDropdown variant="slide" triggerLabel="Slide" items={items} />\n<AnimatedDropdown variant="perspective" triggerLabel="3D Perspective" items={items} />`}
+      >
+        <div className="flex flex-wrap gap-8 items-start h-[300px]">
+          <div className="space-y-2">
+            <p className="text-xs font-semibold uppercase text-muted-foreground">Scale</p>
+            <AnimatedDropdown variant="scale" triggerLabel="Scale In" items={items} />
+          </div>
+          <div className="space-y-2">
+            <p className="text-xs font-semibold uppercase text-muted-foreground">Slide</p>
+            <AnimatedDropdown variant="slide" triggerLabel="Slide In" items={items} />
+          </div>
+          <div className="space-y-2">
+            <p className="text-xs font-semibold uppercase text-muted-foreground">3D Perspective</p>
+            <AnimatedDropdown variant="perspective" triggerLabel="Perspective" items={items} />
+          </div>
+        </div>
+      </ComponentShowcase>
+    </div>
+  );
+}
 function InputsContent() {
   return (
     <div className="animate-fade-in">
@@ -298,7 +401,7 @@ function InputsContent() {
       </p>
       
       <ComponentShowcase 
-        code={`import { Input } from "@/components/ui/input"\nimport { Search } from "lucide-react"\n\nexport default function InputDemo() {\n  return (\n    <div className="w-full max-w-sm space-y-4">\n      <Input type="email" placeholder="Email" />\n      <div className="relative">\n        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />\n        <Input type="search" placeholder="Search components..." className="pl-9" />\n      </div>\n    </div>\n  )\n}`}
+        code={`import { Input } from "@/components/ui/input"\nimport { Search } from "lucide-react"\n\nexport default function InputDemo() {\n  return (\n    <div className="w-full max-w-sm space-y-4">\n      <Input type="email" placeholder="Email" />\n      <div className="relative">\n        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />\n        <Input type="search" placeholder="Search..." className="pl-9" />\n      </div>\n    </div>\n  )\n}`}
       >
         <div className="w-full max-w-sm space-y-4">
           <Input type="email" placeholder="Email" />
@@ -551,6 +654,8 @@ export default function ComponentsPage() {
       case "buttons": return <ButtonsContent />;
       case "badges": return <BadgesContent />;
       case "cards": return <CardsContent />;
+      case "card-stack": return <CardStackContent />;
+      case "dropdown": return <DropdownContentArea />;
       case "inputs": return <InputsContent />;
       case "avatars": return <AvatarsContent />;
       case "switches": return <SwitchesContent />;
@@ -606,7 +711,7 @@ export default function ComponentsPage() {
               <ChevronRight className="w-3.5 h-3.5" /> 
               <Link href="/components" className="hover:text-foreground transition-colors">Components</Link> 
               <ChevronRight className="w-3.5 h-3.5" /> 
-              <span className="text-foreground capitalize">{activeSection}</span>
+              <span className="text-foreground capitalize">{activeSection.replace('-', ' ')}</span>
             </div>
             
             {renderContent()}
