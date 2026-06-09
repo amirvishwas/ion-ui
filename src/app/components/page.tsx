@@ -139,25 +139,22 @@ function BadgesContent() {
   return (
     <div className="animate-fade-in">
       <h1 className="font-display text-4xl font-bold mb-4 tracking-tight">Badge</h1>
-      <p className="text-lg text-muted-foreground mb-8">
-        Displays a badge or a component that looks like a badge. Used to display properties, status, or a notification count.
-      </p>
-      
       <ComponentShowcase 
-        code={`import { Badge } from "@/components/ui/badge"\n\nexport default function BadgeDemo() {\n  return (\n    <div className="flex gap-4">\n      <Badge>Default</Badge>\n      <Badge variant="secondary">Secondary</Badge>\n      <Badge variant="outline">Outline</Badge>\n      <Badge variant="ion">Ion</Badge>\n      <Badge variant="success">Success</Badge>\n    </div>\n  )\n}`}
+        code={`<Badge>Default</Badge>\n<Badge variant="ion">Ion</Badge>\n<Badge variant="glass">Glass</Badge>\n<Badge variant="glow">Glow</Badge>\n<Badge variant="brutal">Brutal</Badge>\n<Badge variant="gradient">Gradient</Badge>\n<Badge variant="neon">Neon</Badge>`}
       >
         <Badge>Default</Badge>
-        <Badge variant="secondary">Secondary</Badge>
-        <Badge variant="outline">Outline</Badge>
-        <Badge variant="destructive">Destructive</Badge>
         <Badge variant="ion">Ion</Badge>
         <Badge variant="success">Success</Badge>
         <Badge variant="warning">Warning</Badge>
+        <Badge variant="glass">Glass</Badge>
+        <Badge variant="glow">Glow</Badge>
+        <Badge variant="brutal">Brutal</Badge>
+        <Badge variant="gradient">Gradient</Badge>
+        <Badge variant="neon">Neon</Badge>
       </ComponentShowcase>
     </div>
   );
 }
-
 function CardsContent() {
   return (
     <div className="animate-fade-in">
