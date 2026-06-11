@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 const SUPERHEROES_ROW_1 = [
@@ -57,10 +58,11 @@ export function TiltedMarquee() {
             <div key={`row1-${i}`} className="pr-4 sm:pr-6">
               <div className="group relative h-[280px] w-[200px] sm:h-[360px] sm:w-[260px] flex-shrink-0 cursor-pointer overflow-hidden rounded-3xl border border-white/10 bg-zinc-900 shadow-2xl transition-all duration-300 hover:-translate-y-2 hover:scale-105 hover:border-white/30 hover:shadow-[0_0_40px_rgba(139,92,246,0.3)]">
                 <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-300 z-10" />
-                <img 
+                <Image 
                   src={src} 
                   alt="Superhero" 
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  fill
+                  className="object-cover transition-transform duration-500 group-hover:scale-110"
                 />
               </div>
             </div>
@@ -72,10 +74,11 @@ export function TiltedMarquee() {
             <div key={`row2-${i}`} className="pr-4 sm:pr-6">
               <div className="group relative h-[280px] w-[200px] sm:h-[360px] sm:w-[260px] flex-shrink-0 cursor-pointer overflow-hidden rounded-3xl border border-white/10 bg-zinc-900 shadow-2xl transition-all duration-300 hover:-translate-y-2 hover:scale-105 hover:border-white/30 hover:shadow-[0_0_40px_rgba(139,92,246,0.3)]">
                 <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-300 z-10" />
-                <img 
+                <Image 
                   src={src} 
                   alt="Superhero" 
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  fill
+                  className="object-cover transition-transform duration-500 group-hover:scale-110"
                 />
               </div>
             </div>

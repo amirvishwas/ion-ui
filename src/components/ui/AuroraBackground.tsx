@@ -180,22 +180,18 @@ export function AuroraBackground({
     function drawRibbon(rb: typeof RIBBONS[0], index: number) {
       const { intensity: it, palette: pal } = stateRef.current;
       
-      // Shift phase by index so every ribbon acts completely independently of the others
       const phase  = (t + index * 84.3) * rb.tSpeed;
 
-      // Pseudo-random organic motion for Y-axis base
       const organicY = Math.cos(phase * 0.28) * 0.5 
                      + Math.sin(phase * 0.51) * 0.3 
                      + Math.cos(phase * 0.83) * 0.2;
       const yBase  = H * rb.yFrac + organicY * H * 0.05;
 
-      // Pseudo-random organic amplitude multiplier to make the height unpredictably swell and shrink
       const organicAmp = 0.8 
                        + 0.35 * Math.sin(phase * 0.32) 
                        + 0.25 * Math.cos(phase * 0.59) 
                        + 0.15 * Math.sin(phase * 0.91);
 
-      // Height increases and decreases massively over time based on the random multiplier
       const amp    = H * rb.ampFrac * Math.max(0.1, organicAmp) * it;
 
       ctx.save();

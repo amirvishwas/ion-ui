@@ -16,10 +16,13 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { CardStack } from "@/components/ui/cardstack";
 import { AnimatedDropdown } from "@/components/ui/dropdown";
 import { AuroraBackground } from "@/components/ui/AuroraBackground";
+import { MoleculesBackground } from "@/components/ui/molecules-bg";
 import { TiltedMarquee } from "@/components/ui/cardsmarquee";
+import { SpotlightCard } from "@/components/ui/spotlight-card";
+import { MagneticElement } from "@/components/ui/magnetic-element";
 import {
   Zap, Search, Bell, Settings, Mail, User, AlertCircle, CheckCircle, Info,
-  Code2, Copy, Check, ChevronRight, Sparkles, Layers, Github, RefreshCw, BarChart3, Heart, MousePointerClick, LayoutDashboard, Users, CreditCard, LogOut, Menu, X, Stars, Maximize2, Minimize2
+  Code2, Copy, Check, ChevronRight, Sparkles, Layers, Github, RefreshCw, BarChart3, Heart, MousePointerClick, LayoutDashboard, Users, CreditCard, LogOut, Menu, X, Stars, Maximize2, Minimize2, Navigation, Palette
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -30,11 +33,14 @@ interface ComponentSection {
 }
 
 const componentSections: ComponentSection[] = [
+  { id: "spotlight-card", label: "Spotlight Card", icon: Layers },
+  { id: "magnetic-element", label: "Magnetic Element", icon: Navigation },
   { id: "aurora-background", label: "Aurora BG", icon: Stars },
+  { id: "molecules-bg", label: "Molecules BG", icon: Stars },
   { id: "buttons", label: "Button", icon: Zap },
   { id: "badges", label: "Badge", icon: Sparkles },
   { id: "cards", label: "Card", icon: Layers },
-  { id: "tilted-marquee", label: "cards marquee", icon: Layers },
+  { id: "tilted-marquee", label: "Cards Marquee", icon: Layers },
   { id: "card-stack", label: "Card Stack", icon: Copy },
   { id: "dropdown", label: "Dropdown", icon: MousePointerClick },
   { id: "inputs", label: "Input", icon: Search },
@@ -50,21 +56,29 @@ const componentSections: ComponentSection[] = [
 function CodeBlock({ code }: { code: string }) {
   const [copied, setCopied] = useState(false);
   return (
-    <div className="relative group rounded-xl overflow-hidden border border-border">
-      <div className="absolute top-4 right-4 flex items-center gap-2">
+    <div className="relative group rounded-2xl overflow-hidden border border-border/60 shadow-2xl">
+      <div className="absolute top-4 right-4 flex items-center gap-2 z-10">
         <button
           onClick={() => {
             navigator.clipboard?.writeText(code);
             setCopied(true);
             setTimeout(() => setCopied(false), 2000);
           }}
-          className="flex h-8 w-8 items-center justify-center rounded-md bg-transparent text-muted-foreground hover:bg-muted hover:text-foreground transition-all"
+          className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/5 backdrop-blur-md text-white/60 hover:bg-white/10 hover:text-white transition-all border border-white/10"
         >
-          {copied ? <Check className="w-4 h-4 text-emerald-500" /> : <Copy className="w-4 h-4" />}
+          {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
         </button>
       </div>
-      <pre className="bg-[#09090b] p-6 text-sm font-mono overflow-x-auto min-h-[350px]">
-        <code className="text-[#a9b1d6]">{code}</code>
+      <div className="flex items-center px-4 py-3 border-b border-white/[0.06] bg-[#0a0a0b]">
+        <div className="flex gap-1.5">
+          <div className="w-2.5 h-2.5 rounded-full bg-[#ff5f57]" />
+          <div className="w-2.5 h-2.5 rounded-full bg-[#febc2e]" />
+          <div className="w-2.5 h-2.5 rounded-full bg-[#28c840]" />
+        </div>
+        <div className="ml-3 text-[11px] text-white/30 font-mono">code</div>
+      </div>
+      <pre className="bg-[#0a0a0b] p-6 text-[13px] font-mono overflow-x-auto min-h-[350px]">
+        <code className="text-[#a9b1d6] leading-relaxed">{code}</code>
       </pre>
     </div>
   );
@@ -74,44 +88,113 @@ function ComponentShowcase({ children, code }: { children: React.ReactNode, code
   const [refreshKey, setRefreshKey] = useState(0);
 
   return (
-    <div className="mt-8">
+    <div className="mt-8 animate-fade-up">
       <Tabs defaultValue="preview" className="w-full relative">
-        <TabsList className="w-full justify-start rounded-none border-b border-border bg-transparent p-0 overflow-x-auto scrollbar-hide">
+        <TabsList className="w-full justify-start rounded-none border-b border-border/50 bg-transparent p-0 overflow-x-auto scrollbar-hide">
           <TabsTrigger 
             value="preview" 
-            className="relative h-10 rounded-none border-b-2 border-transparent bg-transparent px-4 pb-3 pt-2 font-medium text-muted-foreground shadow-none transition-none data-[state=active]:border-foreground data-[state=active]:text-foreground data-[state=active]:shadow-none whitespace-nowrap"
+            className="relative h-10 rounded-none border-b-2 border-transparent bg-transparent px-4 pb-3 pt-2 text-[13px] font-medium text-muted-foreground shadow-none transition-none data-[state=active]:border-foreground data-[state=active]:text-foreground data-[state=active]:shadow-none whitespace-nowrap"
           >
             Preview
           </TabsTrigger>
           <TabsTrigger 
             value="code" 
-            className="relative h-10 rounded-none border-b-2 border-transparent bg-transparent px-4 pb-3 pt-2 font-medium text-muted-foreground shadow-none transition-none data-[state=active]:border-foreground data-[state=active]:text-foreground data-[state=active]:shadow-none whitespace-nowrap"
+            className="relative h-10 rounded-none border-b-2 border-transparent bg-transparent px-4 pb-3 pt-2 text-[13px] font-medium text-muted-foreground shadow-none transition-none data-[state=active]:border-foreground data-[state=active]:text-foreground data-[state=active]:shadow-none whitespace-nowrap"
           >
             Code
           </TabsTrigger>
         </TabsList>
         
-        <TabsContent value="preview" className="mt-6">
-          <div className="relative flex min-h-[400px] w-full items-center justify-center rounded-xl border border-border bg-background p-4 sm:p-10 ring-offset-background overflow-hidden">
-            <div className="absolute inset-0 grid-pattern opacity-30 pointer-events-none" />
+        <TabsContent value="preview" className="mt-8">
+          <div className="relative flex min-h-[400px] w-full items-center justify-center rounded-2xl border border-border/60 bg-black/20 backdrop-blur-sm p-4 sm:p-10 ring-offset-background overflow-hidden shadow-2xl">
+            <div className="absolute inset-0 grid-pattern opacity-[0.15] pointer-events-none" />
             <div className="absolute top-4 right-4 z-10">
                <button 
                  onClick={() => setRefreshKey(prev => prev + 1)}
-                 className="flex items-center justify-center w-8 h-8 rounded-md bg-background/50 backdrop-blur-sm border border-border text-muted-foreground hover:bg-accent hover:text-foreground transition-colors"
+                 className="flex items-center justify-center w-8 h-8 rounded-lg bg-white/5 backdrop-blur-md border border-white/10 text-white/60 hover:bg-white/10 hover:text-white transition-all shadow-sm"
                  title="Refresh preview"
                >
                  <RefreshCw className="w-4 h-4" />
                </button>
             </div>
-            <div key={refreshKey} className="flex flex-wrap gap-6 items-center justify-center w-full relative z-10 animate-in fade-in duration-500">
+            <div key={refreshKey} className="flex flex-wrap gap-6 items-center justify-center w-full relative z-10 animate-fade-in">
               {children}
             </div>
           </div>
         </TabsContent>
-        <TabsContent value="code" className="mt-6">
+        <TabsContent value="code" className="mt-8">
           <CodeBlock code={code} />
         </TabsContent>
       </Tabs>
+    </div>
+  );
+}
+
+function SpotlightCardContent() {
+  return (
+    <div className="animate-fade-in">
+      <div className="inline-flex items-center gap-2 rounded-full bg-ion-500/[0.08] border border-ion-500/[0.15] px-3 py-1 mb-4">
+        <Sparkles className="w-3.5 h-3.5 text-ion-400" />
+        <span className="text-[11px] font-semibold text-ion-400 uppercase tracking-wider">New</span>
+      </div>
+      <h1 className="font-display text-3xl sm:text-4xl font-bold mb-4 tracking-tight">Spotlight Card</h1>
+      <p className="text-base sm:text-lg text-muted-foreground mb-8 max-w-2xl">
+        A highly interactive card that uses radial gradients to track cursor movement, creating a beautiful realistic lighting effect.
+      </p>
+
+      <ComponentShowcase
+        code={`import { SpotlightCard } from "@/components/ui/spotlight-card"\n\nexport default function SpotlightDemo() {\n  return (\n    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full max-w-3xl">\n      <SpotlightCard>\n        <h3 className="font-bold text-xl mb-2">Hover me</h3>\n        <p className="text-muted-foreground text-sm">A spotlight effect will follow your cursor over this card.</p>\n      </SpotlightCard>\n      <SpotlightCard spotlightColor="rgba(59, 130, 246, 0.25)">\n        <h3 className="font-bold text-xl mb-2">Custom Color</h3>\n        <p className="text-muted-foreground text-sm">Pass a custom spotlightColor prop to change the gradient.</p>\n      </SpotlightCard>\n    </div>\n  )\n}`}
+      >
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-3xl">
+          <SpotlightCard className="h-[200px] flex flex-col justify-end">
+            <div className="w-10 h-10 rounded-xl bg-ion-500/20 flex items-center justify-center mb-4">
+              <MousePointerClick className="w-5 h-5 text-ion-400" />
+            </div>
+            <h3 className="font-display font-bold text-xl mb-2">Interactive Light</h3>
+            <p className="text-muted-foreground text-sm">The background gradient naturally tracks the exact position of your cursor.</p>
+          </SpotlightCard>
+          <SpotlightCard spotlightColor="rgba(16, 185, 129, 0.25)" className="h-[200px] flex flex-col justify-end">
+            <div className="w-10 h-10 rounded-xl bg-emerald-500/20 flex items-center justify-center mb-4">
+              <Palette className="w-5 h-5 text-emerald-400" />
+            </div>
+            <h3 className="font-display font-bold text-xl mb-2">Custom Tints</h3>
+            <p className="text-muted-foreground text-sm">Easily pass custom hex or rgba values to match your brand identity.</p>
+          </SpotlightCard>
+        </div>
+      </ComponentShowcase>
+    </div>
+  );
+}
+
+function MagneticElementContent() {
+  return (
+    <div className="animate-fade-in">
+      <div className="inline-flex items-center gap-2 rounded-full bg-ion-500/[0.08] border border-ion-500/[0.15] px-3 py-1 mb-4">
+        <Sparkles className="w-3.5 h-3.5 text-ion-400" />
+        <span className="text-[11px] font-semibold text-ion-400 uppercase tracking-wider">New</span>
+      </div>
+      <h1 className="font-display text-3xl sm:text-4xl font-bold mb-4 tracking-tight">Magnetic Element</h1>
+      <p className="text-base sm:text-lg text-muted-foreground mb-8 max-w-2xl">
+        A wrapper component that creates a physics-based magnetic attraction effect on hover. Perfect for CTA buttons or icons.
+      </p>
+
+      <ComponentShowcase
+        code={`import { MagneticElement } from "@/components/ui/magnetic-element"\nimport { Button } from "@/components/ui/button"\n\nexport default function MagneticDemo() {\n  return (\n    <div className="flex gap-8 items-center justify-center">\n      <MagneticElement intensity={0.4}>\n        <Button size="lg" className="rounded-full h-14 px-8 text-lg">\n          Catch Me\n        </Button>\n      </MagneticElement>\n\n      <MagneticElement intensity={0.2} springiness={0.3}>\n        <div className="w-16 h-16 rounded-2xl bg-primary flex items-center justify-center shadow-lg">\n          <Zap className="text-white w-6 h-6" />\n        </div>\n      </MagneticElement>\n    </div>\n  )\n}`}
+      >
+        <div className="flex gap-12 items-center justify-center">
+          <MagneticElement intensity={0.4} springiness={0.1}>
+            <Button size="xl" className="rounded-full bg-gradient-to-r from-ion-500 to-ion-600 text-white shadow-xl shadow-ion-500/20 border-0 font-semibold px-10">
+              Hover near me
+            </Button>
+          </MagneticElement>
+
+          <MagneticElement intensity={0.3} springiness={0.2}>
+            <div className="w-20 h-20 rounded-2xl bg-white/[0.03] border border-white/10 backdrop-blur-md flex items-center justify-center shadow-xl hover:bg-white/[0.06] transition-colors cursor-pointer">
+              <Navigation className="text-white w-8 h-8" />
+            </div>
+          </MagneticElement>
+        </div>
+      </ComponentShowcase>
     </div>
   );
 }
@@ -123,12 +206,12 @@ function AuroraBackgroundContent() {
   return (
     <div className="animate-fade-in">
       <h1 className="font-display text-3xl sm:text-4xl font-bold mb-4 tracking-tight">Aurora Background</h1>
-      <p className="text-base sm:text-lg text-muted-foreground mb-8">
+      <p className="text-base sm:text-lg text-muted-foreground mb-8 max-w-2xl">
         A highly realistic, animated aurora borealis background effect using HTML Canvas. Perfect for hero sections.
       </p>
 
       <ComponentShowcase
-        code={`import { AuroraBackground } from "@/components/ui/aurora-background"\n\nexport default function AuroraDemo() {\n  return (\n    <AuroraBackground\n      className="h-[400px] rounded-xl"\n      palette="${activePalette}"\n      speed={1}\n      intensity={1}\n    >\n      <div className="flex flex-col items-center justify-center h-full px-4">\n        <h2 className="text-4xl md:text-6xl font-bold text-white text-center tracking-tight drop-shadow-lg">\n          Hello, World.\n        </h2>\n        <p className="text-white/60 mt-4 text-center max-w-sm">\n          Smooth canvas animations with rich gradients.\n        </p>\n      </div>\n    </AuroraBackground>\n  )\n}`}
+        code={`import { AuroraBackground } from "@/components/ui/AuroraBackground"\n\nexport default function AuroraDemo() {\n  return (\n    <AuroraBackground\n      className="h-[400px] rounded-xl"\n      palette="${activePalette}"\n      speed={1}\n      intensity={1}\n    >\n      <div className="flex flex-col items-center justify-center h-full px-4">\n        <h2 className="text-4xl md:text-6xl font-bold text-white text-center tracking-tight drop-shadow-lg">\n          Hello, World.\n        </h2>\n      </div>\n    </AuroraBackground>\n  )\n}`}
       >
         <div className="w-full">
           <div className={cn(
@@ -159,17 +242,6 @@ function AuroraBackgroundContent() {
                 <h2 className="text-5xl md:text-6xl font-bold text-white tracking-tight text-center leading-tight drop-shadow-lg">
                   Discover<br />the Aurora
                 </h2>
-                <p className="text-white/50 text-center max-w-xs text-sm leading-relaxed">
-                  Layered ribbon shaders, procedural star fields, and static forest silhouettes.
-                </p>
-                <div className="flex items-center gap-3 mt-2">
-                  <button className="px-5 py-2.5 rounded-xl bg-white text-zinc-900 text-sm font-semibold hover:bg-white/90 transition-colors">
-                    Get Started
-                  </button>
-                  <button className="px-5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white text-sm font-medium hover:bg-white/15 transition-colors backdrop-blur-sm">
-                    View Code
-                  </button>
-                </div>
               </div>
             </AuroraBackground>
           </div>
@@ -181,10 +253,9 @@ function AuroraBackgroundContent() {
                 onClick={() => setActivePalette(p)}
                 className={cn(
                   "h-24 rounded-xl cursor-pointer relative overflow-hidden ring-2 transition-all",
-                  activePalette === p ? "ring-primary ring-offset-2 ring-offset-background" : "ring-transparent hover:ring-primary/50"
+                  activePalette === p ? "ring-ion-500 ring-offset-2 ring-offset-background" : "ring-transparent hover:ring-ion-500/50"
                 )}
               >
-                {/* Minimized starCount for thumbnails to heavily improve frame rate and reduce DOM footprint */}
                 <AuroraBackground
                   className="w-full h-full"
                   palette={p}
@@ -205,11 +276,65 @@ function AuroraBackgroundContent() {
     </div>
   );
 }
+
+function MoleculesBackgroundContent() {
+  const [isFullscreen, setIsFullscreen] = useState(false);
+
+  return (
+    <div className="animate-fade-in">
+      <div className="inline-flex items-center gap-2 rounded-full bg-ion-500/[0.08] border border-ion-500/[0.15] px-3 py-1 mb-4">
+        <Sparkles className="w-3.5 h-3.5 text-ion-400" />
+        <span className="text-[11px] font-semibold text-ion-400 uppercase tracking-wider">New</span>
+      </div>
+      <h1 className="font-display text-3xl sm:text-4xl font-bold mb-4 tracking-tight">Molecules Background</h1>
+      <p className="text-base sm:text-lg text-muted-foreground mb-8 max-w-2xl">
+        An interactive, physics-based network of particles that connect to each other and react organically to your cursor movement.
+      </p>
+
+      <ComponentShowcase
+        code={`import { MoleculesBackground } from "@/components/ui/molecules-bg"\n\nexport default function MoleculesDemo() {\n  return (\n    <div className="relative h-[400px] w-full rounded-xl overflow-hidden">\n      <MoleculesBackground\n        particleCount={70}\n        particleColor="rgba(124, 107, 241, 0.6)"\n        lineColor="rgba(124, 107, 241, 0.2)"\n      />\n      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">\n        <h2 className="text-4xl font-bold text-white drop-shadow-lg">Connect</h2>\n      </div>\n    </div>\n  )\n}`}
+      >
+        <div className="w-full">
+          <div className={cn(
+            "transition-all duration-500 z-50",
+            isFullscreen ? "fixed inset-0 bg-[#0a0a0b]" : "relative w-full h-[420px] rounded-2xl overflow-hidden border border-white/10 shadow-2xl"
+          )}>
+            <MoleculesBackground
+              className="w-full h-full absolute inset-0"
+              particleCount={80}
+              particleColor="rgba(124, 107, 241, 0.8)"
+              lineColor="rgba(124, 107, 241, 0.25)"
+            />
+            <div className="absolute top-4 right-4 z-20">
+              <button 
+                onClick={() => setIsFullscreen(!isFullscreen)}
+                className="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white backdrop-blur-md transition-colors border border-white/10"
+              >
+                {isFullscreen ? <Minimize2 className="w-5 h-5" /> : <Maximize2 className="w-5 h-5" />}
+              </button>
+            </div>
+
+            <div className="absolute inset-0 flex flex-col items-center justify-center px-6 gap-4 pointer-events-none">
+              <div className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/20 bg-black/40 backdrop-blur-md">
+                <MousePointerClick className="w-4 h-4 text-ion-400" />
+                <span className="text-white/80 text-xs font-medium tracking-wide">Hover to interact</span>
+              </div>
+              <h2 className="text-5xl md:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-br from-white to-white/40 tracking-tight text-center leading-tight drop-shadow-2xl">
+                Network
+              </h2>
+            </div>
+          </div>
+        </div>
+      </ComponentShowcase>
+    </div>
+  );
+}
+
 function ButtonsContent() {
   return (
     <div className="animate-fade-in">
       <h1 className="font-display text-3xl sm:text-4xl font-bold mb-4 tracking-tight">Button</h1>
-      <p className="text-base sm:text-lg text-muted-foreground mb-8">
+      <p className="text-base sm:text-lg text-muted-foreground mb-8 max-w-2xl">
         Displays a button or a component that looks like a button. Used to trigger an action or event.
       </p>
       
@@ -257,12 +382,12 @@ function CardsContent() {
   return (
     <div className="animate-fade-in">
       <h1 className="font-display text-3xl sm:text-4xl font-bold mb-4 tracking-tight">Card</h1>
-      <p className="text-base sm:text-lg text-muted-foreground mb-8">
+      <p className="text-base sm:text-lg text-muted-foreground mb-8 max-w-2xl">
         Displays a card with header, content, and footer. Used to group related information and actions in a structured format.
       </p>
       
       <ComponentShowcase 
-        code={`import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card"\nimport { Button } from "@/components/ui/button"\nimport { BarChart3, Layers, Heart } from "lucide-react"\n\nexport default function CardDemo() {\n  return (\n    <div className="flex flex-wrap gap-6 justify-center">\n    </div>\n  )\n}`}
+        code={`import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card"\nimport { Button } from "@/components/ui/button"\nimport { BarChart3, Layers, Heart } from "lucide-react"\n\nexport default function CardDemo() {\n  return (\n    <div className="flex flex-wrap gap-6 justify-center">\n      {/* Card Content */}\n    </div>\n  )\n}`}
       >
         <div className="flex flex-wrap gap-6 justify-center">
           <Card className="w-full max-w-[320px] bg-[#121212] text-white border-white/5 relative overflow-hidden shadow-2xl">
@@ -393,15 +518,15 @@ function CardsContent() {
 function TiltedMarqueeContent() {
   return (
     <div className="animate-fade-in">
-      <h1 className="font-display text-3xl sm:text-4xl font-bold mb-4 tracking-tight">cards marquee</h1>
-      <p className="text-base sm:text-lg text-muted-foreground mb-8">
+      <h1 className="font-display text-3xl sm:text-4xl font-bold mb-4 tracking-tight">Cards Marquee</h1>
+      <p className="text-base sm:text-lg text-muted-foreground mb-8 max-w-2xl">
         A seamless, diagonal scrolling marquee with a hover-pause effect and 3D card interactions.
       </p>
       
       <ComponentShowcase 
-        code={`import { TiltedMarquee } from "@/components/ui/TiltedMarquee"\n\nexport default function MarqueeDemo() {\n  return (\n    <div className="w-full h-[600px] overflow-hidden rounded-xl border border-white/10">\n      <TiltedMarquee />\n    </div>\n  )\n}`}
+        code={`import { TiltedMarquee } from "@/components/ui/cardsmarquee"\n\nexport default function MarqueeDemo() {\n  return (\n    <div className="w-full h-[600px] overflow-hidden rounded-xl border border-white/10">\n      <TiltedMarquee />\n    </div>\n  )\n}`}
       >
-        <div className="w-full h-[600px] overflow-hidden rounded-xl relative border border-border shadow-2xl">
+        <div className="w-full h-[600px] overflow-hidden rounded-xl relative shadow-2xl border-none">
           {/* We scale it down slightly so it fits beautifully inside your documentation showcase box */}
           <div className="absolute inset-0 scale-[0.65] origin-center -translate-y-10">
              <TiltedMarquee />
@@ -461,12 +586,12 @@ function CardStackContent() {
   return (
     <div className="animate-fade-in">
       <h1 className="font-display text-3xl sm:text-4xl font-bold mb-4 tracking-tight">Card Stack</h1>
-      <p className="text-base sm:text-lg text-muted-foreground mb-8">
+      <p className="text-base sm:text-lg text-muted-foreground mb-8 max-w-2xl">
         Cards that automatically animate to cycle through content. Great for testimonials or feature highlights.
       </p>
       
       <ComponentShowcase 
-        code={`import { CardStack } from "@/components/ui/card-stack"\n\nconst SPACE_CARDS = [\n  {\n    id: 0,\n    name: "Neil Armstrong",\n    designation: "NASA Astronaut",\n    content: <p>That's one small step for man...</p>,\n  }\n];\n\nexport default function CardStackDemo() {\n  return (\n    <div className="flex items-center justify-center w-full h-[350px]">\n      <CardStack items={SPACE_CARDS} />\n    </div>\n  )\n}`}
+        code={`import { CardStack } from "@/components/ui/cardstack"\n\nconst SPACE_CARDS = [\n  {\n    id: 0,\n    name: "Neil Armstrong",\n    designation: "NASA Astronaut",\n    content: <p>That's one small step for man...</p>,\n  }\n];\n\nexport default function CardStackDemo() {\n  return (\n    <div className="flex items-center justify-center w-full h-[350px]">\n      <CardStack items={SPACE_CARDS} />\n    </div>\n  )\n}`}
       >
         <div className="flex items-center justify-center w-full h-[320px] pt-8">
           <CardStack items={SPACE_CARDS} />
@@ -486,14 +611,14 @@ function DropdownContentArea() {
   return (
     <div className="animate-fade-in">
       <h1 className="font-display text-3xl sm:text-4xl font-bold mb-4 tracking-tight">Dropdown</h1>
-      <p className="text-base sm:text-lg text-muted-foreground mb-8">
+      <p className="text-base sm:text-lg text-muted-foreground mb-8 max-w-2xl">
         Three distinct animations: Scale, Slide, and 3D Perspective.
       </p>
 
       <ComponentShowcase 
         code={`<AnimatedDropdown variant="scale" triggerLabel="Scale" items={items} />\n<AnimatedDropdown variant="slide" triggerLabel="Slide" items={items} />\n<AnimatedDropdown variant="perspective" triggerLabel="3D Perspective" items={items} />`}
       >
-        <div className="flex flex-wrap gap-8 items-start justify-center min-h-[300px]">
+        <div className="flex flex-wrap gap-8 items-start justify-center min-h-[300px] w-full max-w-3xl">
           <div className="space-y-2 w-full max-w-[200px]">
             <p className="text-xs font-semibold uppercase text-muted-foreground">Scale</p>
             <AnimatedDropdown variant="scale" triggerLabel="Scale In" items={items} />
@@ -516,7 +641,7 @@ function InputsContent() {
   return (
     <div className="animate-fade-in">
       <h1 className="font-display text-3xl sm:text-4xl font-bold mb-4 tracking-tight">Input</h1>
-      <p className="text-base sm:text-lg text-muted-foreground mb-8">
+      <p className="text-base sm:text-lg text-muted-foreground mb-8 max-w-2xl">
         A collection of beautiful, animated input fields inspired by modern design trends.
       </p>
       
@@ -557,7 +682,7 @@ function AvatarsContent() {
   return (
     <div className="animate-fade-in">
       <h1 className="font-display text-3xl sm:text-4xl font-bold mb-4 tracking-tight">Avatar</h1>
-      <p className="text-base sm:text-lg text-muted-foreground mb-8">
+      <p className="text-base sm:text-lg text-muted-foreground mb-8 max-w-2xl">
         An image element with a fallback for representing the user.
       </p>
       
@@ -565,13 +690,13 @@ function AvatarsContent() {
         code={`import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"\n\nexport default function AvatarDemo() {\n  return (\n    <div className="flex gap-4 items-center justify-center">\n      <Avatar>\n        <AvatarImage src="https://github.com/shadcn.png" />\n        <AvatarFallback>CN</AvatarFallback>\n      </Avatar>\n    </div>\n  )\n}`}
       >
         <div className="flex flex-wrap gap-6 items-center justify-center">
-          <Avatar className="w-10 h-10">
+          <Avatar className="w-10 h-10 shadow-lg border border-white/10">
             <AvatarFallback className="bg-ion-500/10 text-ion-500">JD</AvatarFallback>
           </Avatar>
-          <Avatar className="w-12 h-12">
+          <Avatar className="w-12 h-12 shadow-lg border border-white/10">
             <AvatarFallback className="bg-violet-500/10 text-violet-500">MT</AvatarFallback>
           </Avatar>
-          <Avatar className="w-16 h-16">
+          <Avatar className="w-16 h-16 shadow-lg border border-white/10">
             <AvatarFallback className="text-lg bg-emerald-500/10 text-emerald-500">PN</AvatarFallback>
           </Avatar>
         </div>
@@ -585,14 +710,14 @@ function SwitchesContent() {
   return (
     <div className="animate-fade-in">
       <h1 className="font-display text-3xl sm:text-4xl font-bold mb-4 tracking-tight">Switch</h1>
-      <p className="text-base sm:text-lg text-muted-foreground mb-8">
+      <p className="text-base sm:text-lg text-muted-foreground mb-8 max-w-2xl">
         A control that allows the user to toggle between checked and not checked.
       </p>
       
       <ComponentShowcase 
         code={`import { Switch } from "@/components/ui/switch"\nimport { Bell } from "lucide-react"\n\nexport default function SwitchDemo() {\n  return (\n    <div className="flex items-center justify-between p-4 border rounded-lg w-full max-w-sm bg-background">\n      <div className="flex items-center gap-4">\n        <Bell className="w-5 h-5 text-muted-foreground" />\n        <div className="flex flex-col">\n          <span className="text-sm font-medium">Push Notifications</span>\n          <span className="text-xs text-muted-foreground">Receive alerts on activity.</span>\n        </div>\n      </div>\n      <Switch defaultChecked />\n    </div>\n  )\n}`}
       >
-        <div className="flex items-center justify-between p-5 border border-border rounded-xl w-full max-w-sm bg-background">
+        <div className="flex items-center justify-between p-5 border border-border/60 rounded-xl w-full max-w-sm bg-black/20 backdrop-blur-sm shadow-xl">
           <div className="flex items-center gap-4">
             <Bell className="w-5 h-5 text-muted-foreground" />
             <div className="flex flex-col">
@@ -611,27 +736,19 @@ function ProgressContent() {
   return (
     <div className="animate-fade-in">
       <h1 className="font-display text-3xl sm:text-4xl font-bold mb-4 tracking-tight">Progress</h1>
-      <p className="text-base sm:text-lg text-muted-foreground mb-8">
+      <p className="text-base sm:text-lg text-muted-foreground mb-8 max-w-2xl">
         Displays an indicator showing the completion progress of a task, typically displayed as a progress bar.
       </p>
       
       <ComponentShowcase 
         code={`import { Progress } from "@/components/ui/progress"\n\nexport default function ProgressDemo() {\n  return (\n    <div className="w-full max-w-md space-y-4">\n      <div className="flex justify-between text-sm">\n        <span className="font-medium">Uploading data...</span>\n        <span className="text-muted-foreground">65%</span>\n      </div>\n      <Progress value={65} className="h-2" />\n    </div>\n  )\n}`}
       >
-        <div className="w-full max-w-md space-y-4">
+        <div className="w-full max-w-md space-y-8">
           <div className="space-y-2">
-            <div className="flex justify-between text-sm">
-              <span className="font-medium text-foreground">Uploading data...</span>
-              <span className="text-muted-foreground">65%</span>
-            </div>
-            <Progress value={65} className="h-2" />
+            <Progress value={65} className="h-3" />
           </div>
           <div className="space-y-2 pt-4">
-            <div className="flex justify-between text-sm">
-              <span className="font-medium text-foreground">System updates</span>
-              <span className="text-muted-foreground">30%</span>
-            </div>
-            <Progress value={30} className="h-2" />
+            <Progress value={30} className="h-3" indicatorClassName="bg-emerald-500" />
           </div>
         </div>
       </ComponentShowcase>
@@ -643,7 +760,7 @@ function TabsContentArea() {
   return (
     <div className="animate-fade-in">
       <h1 className="font-display text-3xl sm:text-4xl font-bold mb-4 tracking-tight">Tabs</h1>
-      <p className="text-base sm:text-lg text-muted-foreground mb-8">
+      <p className="text-base sm:text-lg text-muted-foreground mb-8 max-w-2xl">
         A set of layered sections of content—known as tab panels—that are displayed one at a time.
       </p>
       
@@ -651,16 +768,16 @@ function TabsContentArea() {
         code={`import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"\n\nexport default function TabsDemo() {\n  return (\n    <Tabs defaultValue="account" className="w-[400px]">\n      <TabsList className="w-full">\n        <TabsTrigger value="account" className="flex-1">Account</TabsTrigger>\n        <TabsTrigger value="password" className="flex-1">Password</TabsTrigger>\n      </TabsList>\n      <TabsContent value="account" className="p-4 border rounded-xl mt-2 bg-background">\n        Make changes to your account here.\n      </TabsContent>\n    </Tabs>\n  )\n}`}
       >
         <Tabs defaultValue="account" className="w-full max-w-md">
-          <TabsList className="w-full">
-            <TabsTrigger value="account" className="flex-1 whitespace-nowrap">Account</TabsTrigger>
-            <TabsTrigger value="password" className="flex-1 whitespace-nowrap">Password</TabsTrigger>
+          <TabsList className="w-full bg-black/20 p-1 border border-border/30">
+            <TabsTrigger value="account" className="flex-1 whitespace-nowrap data-[state=active]:bg-card data-[state=active]:shadow-md">Account</TabsTrigger>
+            <TabsTrigger value="password" className="flex-1 whitespace-nowrap data-[state=active]:bg-card data-[state=active]:shadow-md">Password</TabsTrigger>
           </TabsList>
-          <TabsContent value="account" className="p-6 border border-border rounded-xl mt-2 bg-background">
-            <h3 className="font-medium mb-1 text-foreground">Account Settings</h3>
+          <TabsContent value="account" className="p-6 border border-border/50 rounded-xl mt-4 bg-card/40 backdrop-blur-sm shadow-xl">
+            <h3 className="font-display font-medium mb-1 text-foreground text-lg">Account Settings</h3>
             <p className="text-sm text-muted-foreground">Update your personal information and preferences here.</p>
           </TabsContent>
-          <TabsContent value="password" className="p-6 border border-border rounded-xl mt-2 bg-background">
-            <h3 className="font-medium mb-1 text-foreground">Password</h3>
+          <TabsContent value="password" className="p-6 border border-border/50 rounded-xl mt-4 bg-card/40 backdrop-blur-sm shadow-xl">
+            <h3 className="font-display font-medium mb-1 text-foreground text-lg">Password</h3>
             <p className="text-sm text-muted-foreground">Change your password and secure your account.</p>
           </TabsContent>
         </Tabs>
@@ -673,29 +790,29 @@ function AccordionContentArea() {
   return (
     <div className="animate-fade-in">
       <h1 className="font-display text-3xl sm:text-4xl font-bold mb-4 tracking-tight">Accordion</h1>
-      <p className="text-base sm:text-lg text-muted-foreground mb-8">
+      <p className="text-base sm:text-lg text-muted-foreground mb-8 max-w-2xl">
         A vertically stacked set of interactive headings that each reveal a section of content.
       </p>
       
       <ComponentShowcase 
         code={`import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion"\n\nexport default function AccordionDemo() {\n  return (\n    <Accordion type="single" defaultValue="item-1" className="w-full max-w-lg bg-background p-4 rounded-xl border">\n      <AccordionItem value="item-1">\n        <AccordionTrigger>Is it accessible?</AccordionTrigger>\n        <AccordionContent>\n          Yes. It adheres to the WAI-ARIA design pattern.\n        </AccordionContent>\n      </AccordionItem>\n    </Accordion>\n  )\n}`}
       >
-        <Accordion type="single" defaultValue="item-1" className="w-full max-w-lg bg-background p-4 rounded-xl border border-border">
-          <AccordionItem value="item-1">
-            <AccordionTrigger>Is it accessible?</AccordionTrigger>
-            <AccordionContent>
+        <Accordion type="single" defaultValue="item-1" className="w-full max-w-lg bg-card/40 backdrop-blur-sm p-4 px-6 rounded-2xl border border-border/50 shadow-xl">
+          <AccordionItem value="item-1" className="border-border/40">
+            <AccordionTrigger className="hover:no-underline font-display font-medium">Is it accessible?</AccordionTrigger>
+            <AccordionContent className="text-muted-foreground leading-relaxed">
               Yes. It adheres to the WAI-ARIA design pattern and is fully keyboard navigable.
             </AccordionContent>
           </AccordionItem>
-          <AccordionItem value="item-2">
-            <AccordionTrigger>Is it animated?</AccordionTrigger>
-            <AccordionContent>
+          <AccordionItem value="item-2" className="border-border/40">
+            <AccordionTrigger className="hover:no-underline font-display font-medium">Is it animated?</AccordionTrigger>
+            <AccordionContent className="text-muted-foreground leading-relaxed">
               Yes. The content area expands and collapses smoothly using CSS transitions.
             </AccordionContent>
           </AccordionItem>
           <AccordionItem value="item-3" className="border-b-0">
-            <AccordionTrigger>Can it be customized?</AccordionTrigger>
-            <AccordionContent>
+            <AccordionTrigger className="hover:no-underline font-display font-medium">Can it be customized?</AccordionTrigger>
+            <AccordionContent className="text-muted-foreground leading-relaxed">
               Absolutely. You can easily override the default Tailwind classes to match your design system.
             </AccordionContent>
           </AccordionItem>
@@ -709,7 +826,7 @@ function TooltipContentArea() {
   return (
     <div className="animate-fade-in">
       <h1 className="font-display text-3xl sm:text-4xl font-bold mb-4 tracking-tight">Tooltip</h1>
-      <p className="text-base sm:text-lg text-muted-foreground mb-8">
+      <p className="text-base sm:text-lg text-muted-foreground mb-8 max-w-2xl">
         A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it.
       </p>
       
@@ -720,19 +837,19 @@ function TooltipContentArea() {
           <div className="flex gap-4 items-center justify-center">
             <Tooltip>
               <TooltipTrigger asChild>
-                <Button variant="outline">Hover me</Button>
+                <Button variant="outline" className="shadow-lg">Hover me</Button>
               </TooltipTrigger>
-              <TooltipContent side="top">
+              <TooltipContent side="top" className="bg-foreground text-background font-medium shadow-2xl">
                 Add to library
               </TooltipContent>
             </Tooltip>
             <Tooltip>
               <TooltipTrigger asChild>
-                <Button variant="ghost" size="icon">
+                <Button variant="glass" size="icon" className="shadow-lg">
                   <Settings className="w-4 h-4" />
                 </Button>
               </TooltipTrigger>
-              <TooltipContent side="bottom">
+              <TooltipContent side="bottom" className="bg-foreground text-background font-medium shadow-2xl">
                 Settings
               </TooltipContent>
             </Tooltip>
@@ -747,7 +864,7 @@ function AlertsContentArea() {
   return (
     <div className="animate-fade-in">
       <h1 className="font-display text-3xl sm:text-4xl font-bold mb-4 tracking-tight">Alert</h1>
-      <p className="text-base sm:text-lg text-muted-foreground mb-8">
+      <p className="text-base sm:text-lg text-muted-foreground mb-8 max-w-2xl">
         Displays a callout for user attention.
       </p>
       
@@ -755,23 +872,23 @@ function AlertsContentArea() {
         code={`import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert"\nimport { Zap, AlertCircle } from "lucide-react"\n\nexport default function AlertDemo() {\n  return (\n    <div className="space-y-4 w-full max-w-xl">\n      <Alert variant="info">\n        <Zap className="h-4 w-4" />\n        <AlertTitle>Update Available</AlertTitle>\n      </Alert>\n    </div>\n  )\n}`}
       >
         <div className="w-full max-w-xl space-y-4">
-          <Alert>
+          <Alert className="bg-card/40 backdrop-blur-md shadow-xl border-border/60">
             <Info className="h-4 w-4" />
-            <AlertTitle>Default Alert</AlertTitle>
-            <AlertDescription>
+            <AlertTitle className="font-display font-bold tracking-tight">Default Alert</AlertTitle>
+            <AlertDescription className="text-muted-foreground">
               This is a standard informational message.
             </AlertDescription>
           </Alert>
-          <Alert variant="info">
+          <Alert variant="info" className="shadow-xl">
             <Zap className="h-4 w-4" />
-            <AlertTitle>Ion Update Available</AlertTitle>
+            <AlertTitle className="font-display font-bold tracking-tight">Ion Update Available</AlertTitle>
             <AlertDescription>
-              A new version of Ion UI is available. Run <code className="font-mono text-xs bg-ion-500/10 px-1 py-0.5 rounded">npm update</code>.
+              A new version of Ion UI is available. Run <code className="font-mono text-[11px] bg-ion-500/10 text-ion-300 px-1.5 py-0.5 rounded border border-ion-500/20">npm update</code>.
             </AlertDescription>
           </Alert>
-          <Alert variant="destructive">
+          <Alert variant="destructive" className="shadow-xl">
             <AlertCircle className="h-4 w-4" />
-            <AlertTitle>Error Detected</AlertTitle>
+            <AlertTitle className="font-display font-bold tracking-tight">Error Detected</AlertTitle>
             <AlertDescription>
               Your session has expired. Please log in again to continue.
             </AlertDescription>
@@ -783,12 +900,15 @@ function AlertsContentArea() {
 }
 
 export default function ComponentsPage() {
-  const [activeSection, setActiveSection] = useState("aurora-background");
+  const [activeSection, setActiveSection] = useState("spotlight-card");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const renderContent = () => {
     switch (activeSection) {
+      case "spotlight-card": return <SpotlightCardContent />;
+      case "magnetic-element": return <MagneticElementContent />;
       case "aurora-background": return <AuroraBackgroundContent />;
+      case "molecules-bg": return <MoleculesBackgroundContent />;
       case "buttons": return <ButtonsContent />;
       case "badges": return <BadgesContent />;
       case "cards": return <CardsContent />;
@@ -803,126 +923,98 @@ export default function ComponentsPage() {
       case "accordion": return <AccordionContentArea />;
       case "tooltip": return <TooltipContentArea />;
       case "alerts": return <AlertsContentArea />;
-      default: return <AuroraBackgroundContent />;
+      default: return <SpotlightCardContent />;
     }
   };
 
-  const SidebarContent = () => (
-    <div className="sticky top-28 space-y-8">
-      <div className="px-2">
-        <h4 className="font-medium text-sm mb-3 text-foreground">Getting Started</h4>
-        <div className="flex flex-col space-y-0.5 border-l border-border/50 ml-1">
-          <button className="text-sm text-muted-foreground hover:text-foreground text-left pl-4 py-1.5 border-l border-transparent hover:border-muted-foreground/50 transition-colors">Introduction</button>
-          <button className="text-sm text-muted-foreground hover:text-foreground text-left pl-4 py-1.5 border-l border-transparent hover:border-muted-foreground/50 transition-colors">Installation</button>
-        </div>
-      </div>
-
-      <div className="px-2">
-        <h4 className="font-medium text-sm mb-3 text-foreground">Components</h4>
-        <div className="flex flex-col space-y-0.5 border-l border-border/50 ml-1">
-          {componentSections.map((section) => (
-            <button
-              key={section.id}
-              onClick={() => {
-                setActiveSection(section.id);
-                setMobileMenuOpen(false);
-              }}
-              className={cn(
-                "text-sm text-left pl-4 py-1.5 border-l transition-colors flex items-center gap-2.5",
-                activeSection === section.id
-                  ? "text-foreground border-foreground font-medium"
-                  : "text-muted-foreground border-transparent hover:border-muted-foreground/50 hover:text-foreground"
-              )}
-            >
-              <section.icon className="w-4 h-4" />
-              {section.label}
-            </button>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-
   return (
-    <div className="min-h-screen bg-background pt-20 sm:pt-24 pb-20">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-[1400px]">
-        
-        <div className="lg:hidden fixed top-0 left-0 right-0 h-16 bg-background/80 backdrop-blur-sm border-b border-border z-40 px-4 flex items-center justify-between mt-16">
-          <div className="text-sm font-medium text-muted-foreground flex items-center gap-1.5">
-            Docs <ChevronRight className="w-3.5 h-3.5" /> 
-            <span className="text-foreground capitalize">{activeSection.replace('-', ' ')}</span>
+    <div className="relative min-h-screen pt-16">
+      <div className="aurora-bg">
+        <div className="aurora-blob aurora-blob-1" />
+        <div className="aurora-blob aurora-blob-2" />
+        <div className="aurora-blob aurora-blob-3" />
+      </div>
+      
+      <div className="relative z-10 flex min-h-[calc(100vh-4rem)]">
+        {/* Sidebar */}
+        <div className="hidden lg:block w-72 border-r border-border/40 bg-background/40 backdrop-blur-3xl overflow-y-auto shrink-0 fixed top-16 bottom-0 z-40">
+          <div className="p-6">
+            <h4 className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground mb-4">Components</h4>
+            <div className="space-y-0.5">
+              {componentSections.map((section) => {
+                const Icon = section.icon;
+                const isActive = activeSection === section.id;
+                return (
+                  <button
+                    key={section.id}
+                    onClick={() => setActiveSection(section.id)}
+                    className={cn(
+                      "w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 group",
+                      isActive 
+                        ? "bg-ion-500/10 text-ion-400 font-semibold" 
+                        : "text-muted-foreground hover:bg-accent/50 hover:text-foreground"
+                    )}
+                  >
+                    <Icon className={cn("w-4 h-4 transition-colors duration-200", isActive ? "text-ion-400" : "text-muted-foreground group-hover:text-foreground/70")} />
+                    {section.label}
+                    {["spotlight-card", "magnetic-element"].includes(section.id) && (
+                      <span className="ml-auto text-[9px] uppercase tracking-wider font-bold bg-ion-500/20 text-ion-400 px-1.5 py-0.5 rounded-sm">New</span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
           </div>
-          <Button variant="outline" size="sm" onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="gap-2">
-            {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
-            Menu
-          </Button>
         </div>
 
+        {/* Mobile menu trigger */}
+        <div className="lg:hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50">
+          <button 
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="flex items-center gap-2 bg-foreground text-background px-5 py-3 rounded-full font-medium shadow-2xl hover:scale-105 transition-transform"
+          >
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            Menu
+          </button>
+        </div>
+
+        {/* Mobile sidebar */}
         {mobileMenuOpen && (
-          <div className="fixed inset-0 bg-background/95 z-30 pt-36 px-6 lg:hidden overflow-y-auto pb-10">
-            <SidebarContent />
+          <div className="lg:hidden fixed inset-0 z-40 bg-background/80 backdrop-blur-xl animate-fade-in">
+            <div className="flex flex-col h-full pt-20 px-6 pb-24 overflow-y-auto">
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-4">Components</h4>
+              <div className="space-y-1">
+                {componentSections.map((section) => {
+                  const Icon = section.icon;
+                  return (
+                    <button
+                      key={section.id}
+                      onClick={() => {
+                        setActiveSection(section.id);
+                        setMobileMenuOpen(false);
+                      }}
+                      className={cn(
+                        "w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200",
+                        activeSection === section.id 
+                          ? "bg-ion-500/10 text-ion-400 border border-ion-500/20" 
+                          : "text-muted-foreground hover:bg-accent hover:text-foreground border border-transparent"
+                      )}
+                    >
+                      <Icon className={cn("w-4 h-4", activeSection === section.id ? "text-ion-400" : "text-muted-foreground")} />
+                      {section.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           </div>
         )}
 
-        <div className="flex flex-col lg:flex-row gap-10 lg:pt-0 pt-10">
-          
-          <aside className="hidden lg:block w-60 flex-shrink-0">
-            <SidebarContent />
-          </aside>
-
-          <main className="flex-1 min-w-0 max-w-4xl lg:mt-0 mt-8">
-            <div className="hidden lg:flex mb-8 text-sm font-medium text-muted-foreground items-center gap-2">
-              <Link href="/docs" className="hover:text-foreground transition-colors">Docs</Link> 
-              <ChevronRight className="w-3.5 h-3.5" /> 
-              <Link href="/components" className="hover:text-foreground transition-colors">Components</Link> 
-              <ChevronRight className="w-3.5 h-3.5" /> 
-              <span className="text-foreground capitalize">{activeSection.replace('-', ' ')}</span>
-            </div>
-            
+        {/* Main Content Area */}
+        <div className="flex-1 lg:ml-72 w-full max-w-[100vw]">
+          <div className="max-w-5xl mx-auto px-6 py-10 lg:px-12 lg:py-16">
             {renderContent()}
-          </main>
-
-          <aside className="hidden xl:block w-48 flex-shrink-0">
-            <div className="sticky top-28 space-y-10">
-              <div>
-                <h4 className="font-semibold text-sm mb-4 text-foreground">Contents</h4>
-                <ul className="space-y-3 text-sm text-muted-foreground">
-                  <li>
-                    <a href="#" className="hover:text-foreground transition-colors flex items-center gap-2">
-                      <div className="w-1 h-1 rounded-full bg-muted-foreground/50"></div> Overview
-                    </a>
-                  </li>
-                  <li>
-                    <a href="#" className="hover:text-foreground transition-colors flex items-center gap-2">
-                      <div className="w-1 h-1 rounded-full bg-muted-foreground/50"></div> Examples
-                    </a>
-                  </li>
-                  <li>
-                    <a href="#" className="hover:text-foreground transition-colors flex items-center gap-2">
-                      <div className="w-1 h-1 rounded-full bg-muted-foreground/50"></div> API Reference
-                    </a>
-                  </li>
-                </ul>
-              </div>
-
-              <div>
-                <h4 className="font-semibold text-sm mb-4 text-foreground">Community</h4>
-                <ul className="space-y-3 text-sm text-muted-foreground">
-                  <li>
-                    <a href="https://github.com/amirvishwas/ion-ui" target="_blank" rel="noreferrer" className="hover:text-foreground transition-colors flex items-center gap-2">
-                      <Github className="w-4 h-4" /> Open Issue
-                    </a>
-                  </li>
-                  <li>
-                    <a href="https://github.com/amirvishwas/ion-ui" target="_blank" rel="noreferrer" className="hover:text-foreground transition-colors flex items-center gap-2">
-                      <Code2 className="w-4 h-4" /> Edit this page
-                    </a>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </aside>
-          
+          </div>
         </div>
       </div>
     </div>

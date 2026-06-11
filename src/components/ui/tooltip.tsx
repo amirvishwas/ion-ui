@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { cn } from "@/lib/utils";
+import { motion, AnimatePresence, Variants } from "framer-motion";
 
 interface TooltipProps {
   children: React.ReactNode;
@@ -35,11 +36,25 @@ const Tooltip = ({ children }: TooltipProps) => {
 const TooltipTrigger = React.forwardRef<HTMLDivElement, TooltipTriggerProps>(
   ({ className, children, ...props }, ref) => {
     const { setOpen } = React.useContext(TooltipContext);
+    const timeoutRef = React.useRef<NodeJS.Timeout>();
+
+    const handleMouseEnter = () => {
+      clearTimeout(timeoutRef.current);
+      timeoutRef.current = setTimeout(() => setOpen(true), 150);
+    };
+
+    const handleMouseLeave = () => {
+      clearTimeout(timeoutRef.current);
+      setOpen(false);
+    };
+
     return (
       <div
         ref={ref}
-        onMouseEnter={() => setOpen(true)}
-        onMouseLeave={() => setOpen(false)}
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+        onFocus={handleMouseEnter}
+        onBlur={handleMouseLeave}
         className={cn("inline-flex", className)}
         {...props}
       >
@@ -51,32 +66,59 @@ const TooltipTrigger = React.forwardRef<HTMLDivElement, TooltipTriggerProps>(
 TooltipTrigger.displayName = "TooltipTrigger";
 
 const TooltipContent = React.forwardRef<HTMLDivElement, TooltipContentProps>(
-  ({ className, side = "top", sideOffset = 4, children, ...props }, ref) => {
+  ({ className, side = "top", sideOffset = 8, children, ...props }, ref) => {
     const { open } = React.useContext(TooltipContext);
 
-    if (!open) return null;
-
     const sideStyles = {
-      top: "bottom-full left-1/2 -translate-x-1/2 mb-2",
-      bottom: "top-full left-1/2 -translate-x-1/2 mt-2",
-      left: "right-full top-1/2 -translate-y-1/2 mr-2",
-      right: "left-full top-1/2 -translate-y-1/2 ml-2",
+      top: "bottom-full left-1/2 -translate-x-1/2",
+      bottom: "top-full left-1/2 -translate-x-1/2",
+      left: "right-full top-1/2 -translate-y-1/2",
+      right: "left-full top-1/2 -translate-y-1/2",
+    };
+
+    const motionVariants: Variants = {
+      hidden: { 
+        opacity: 0, 
+        scale: 0.95, 
+        y: side === "top" ? 5 : side === "bottom" ? -5 : 0,
+        x: side === "left" ? 5 : side === "right" ? -5 : 0
+      },
+      visible: { 
+        opacity: 1, 
+        scale: 1, 
+        y: 0, 
+        x: 0,
+        transition: { type: "spring", stiffness: 400, damping: 25 }
+      },
     };
 
     return (
-      <div
-        ref={ref}
-        role="tooltip"
-        className={cn(
-          "absolute z-50 overflow-hidden rounded-md border bg-popover px-3 py-1.5 text-sm text-popover-foreground shadow-md animate-fade-in pointer-events-none whitespace-nowrap",
-          sideStyles[side],
-          className
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial="hidden"
+            animate="visible"
+            exit="hidden"
+            variants={motionVariants}
+            ref={ref}
+            role="tooltip"
+            className={cn(
+              "absolute z-50 overflow-hidden rounded-md border border-border/50 bg-popover/90 backdrop-blur-md px-3 py-1.5 text-xs font-medium text-popover-foreground shadow-xl pointer-events-none whitespace-nowrap",
+              sideStyles[side],
+              className
+            )}
+            style={{ 
+              marginBottom: side === "top" ? sideOffset : undefined,
+              marginTop: side === "bottom" ? sideOffset : undefined,
+              marginRight: side === "left" ? sideOffset : undefined,
+              marginLeft: side === "right" ? sideOffset : undefined,
+            }}
+            {...props}
+          >
+            {children}
+          </motion.div>
         )}
-        style={{ marginBottom: side === "top" ? sideOffset : undefined }}
-        {...props}
-      >
-        {children}
-      </div>
+      </AnimatePresence>
     );
   }
 );
