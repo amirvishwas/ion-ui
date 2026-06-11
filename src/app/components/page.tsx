@@ -15,7 +15,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { CardStack } from "@/components/ui/cardstack";
 import { AnimatedDropdown } from "@/components/ui/dropdown";
-import { AuroraBackground } from "@/components/ui/aurorabackground";
+import { AuroraBackground } from "@/components/ui/AuroraBackground";
 import { TiltedMarquee } from "@/components/ui/cardsmarquee";
 import {
   Zap, Search, Bell, Settings, Mail, User, AlertCircle, CheckCircle, Info,
@@ -322,7 +322,7 @@ function CardsContent() {
                 </div>
                 <Badge variant="outline" className="border-indigo-500/30 text-indigo-300 text-[10px] uppercase tracking-widest bg-indigo-500/10 rounded-full px-3 py-0.5">Dev Pass</Badge>
               </div>
-              <CardTitle className="text-4xl font-black uppercase tracking-tighter leading-none mb-2 text-transparent bg-clip-text bg-gradient-to-br from-white to-white/50">Syntax<br/>Error '26</CardTitle>
+              <CardTitle className="text-4xl font-black uppercase tracking-tighter leading-none mb-2 text-transparent bg-clip-text bg-gradient-to-br from-white to-white/50">Syntax<br/>Error &apos;26</CardTitle>
               <CardDescription className="text-indigo-300/60 text-xs font-medium">Global Developer Conference</CardDescription>
             </CardHeader>
             <CardContent className="relative z-10 pt-4 space-y-5">
@@ -370,7 +370,7 @@ function CardsContent() {
             </CardHeader>
             <CardContent className="pt-4 pb-8">
               <div className="relative">
-                <span className="absolute -top-12 -left-6 text-[140px] text-black/10 font-serif font-black leading-none pointer-events-none">"</span>
+                <span className="absolute -top-12 -left-6 text-[140px] text-black/10 font-serif font-black leading-none pointer-events-none">&quot;</span>
                 <CardTitle className="text-[28px] font-black text-black leading-[1.1] relative z-10 tracking-tight">
                   Fortune<br/>favors the<br/>bold.
                 </CardTitle>
@@ -419,7 +419,7 @@ const SPACE_CARDS = [
     designation: "NASA Astronaut",
     content: (
       <p>
-        That's one small step for man,{" "}
+        That&apos;s one small step for man,{" "}
         <span className="text-ion-500 bg-ion-500/10 px-1 py-0.5 rounded-sm font-medium">
           one giant leap
         </span>{" "}

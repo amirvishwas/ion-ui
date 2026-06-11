@@ -4,13 +4,13 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { Navbar } from "@/components/navbar";
 
 export const metadata: Metadata = {
-  title: "Ion UI — Modern Component Library",
-  description: "A beautifully crafted component library built for modern React applications. Accessible, customizable, and production-ready.",
-  keywords: ["UI library", "React components", "Tailwind CSS", "TypeScript", "design system"],
-  authors: [{ name: "Ion UI Team" }],
+  title: "Ion UI — Modern React Component Library",
+  description: "A curated set of accessible, customizable React components built on Tailwind CSS and Radix UI. Copy, paste, and own your UI.",
+  keywords: ["UI library", "React components", "Tailwind CSS", "TypeScript", "design system", "Radix UI", "accessible components"],
+  authors: [{ name: "Ion UI" }],
   openGraph: {
-    title: "Ion UI — Modern Component Library",
-    description: "Beautiful, accessible components for modern React apps.",
+    title: "Ion UI — Modern React Component Library",
+    description: "Copy-paste React components with built-in accessibility and full TypeScript support.",
     type: "website",
   },
 };
