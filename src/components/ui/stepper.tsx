@@ -67,7 +67,7 @@ export function AnimatedStepper({ steps, className }: AnimatedStepperProps) {
                 
                 {/* Active Progress Line */}
                 <motion.div
-                  className="absolute top-1/2 left-0 h-[2px] -translate-y-1/2 bg-gradient-to-r from-ion-500 to-violet-500 rounded-full"
+                  className="absolute top-1/2 left-0 h-[2px] -translate-y-1/2 bg-ion-500 rounded-full"
                   initial={{ width: "0%" }}
                   animate={{ width: `${(currentStep / (steps.length - 1)) * 100}%` }}
                   transition={{ type: "spring", stiffness: 100, damping: 20 }}
@@ -111,7 +111,7 @@ export function AnimatedStepper({ steps, className }: AnimatedStepperProps) {
                               exit={{ scale: 0, opacity: 0 }}
                               transition={{ type: "spring", stiffness: 300, damping: 20 }}
                             >
-                              <Check className="w-5 h-5 text-violet-400" />
+                              <Check className="w-5 h-5 text-ion-500" />
                             </motion.div>
                           ) : (
                             <motion.span
@@ -178,7 +178,7 @@ export function AnimatedStepper({ steps, className }: AnimatedStepperProps) {
                 </button>
                 <button
                   onClick={handleNext}
-                  className="flex-1 flex items-center justify-center h-11 rounded-xl font-medium text-sm transition-all duration-200 bg-gradient-to-r from-ion-500 to-violet-600 text-white hover:from-ion-400 hover:to-violet-500 active:scale-95 shadow-lg shadow-ion-500/25"
+                  className="flex-1 flex items-center justify-center h-11 rounded-xl font-medium text-sm transition-all duration-200 bg-ion-500 text-white hover:bg-ion-400 active:scale-95 shadow-lg shadow-ion-500/25"
                 >
                   {currentStep === steps.length - 1 ? "Complete" : "Next"}
                   {currentStep !== steps.length - 1 && <ChevronRight className="w-4 h-4 ml-1" />}
@@ -196,9 +196,9 @@ export function AnimatedStepper({ steps, className }: AnimatedStepperProps) {
               <div className="relative mb-6">
                 <motion.div
                   initial={{ scale: 0 }}
-                  animate={{ scale: [0, 1.2, 1] }}
+                  animate={{ scale: 1 }}
                   transition={{ type: "spring", stiffness: 200, damping: 15, delay: 0.1 }}
-                  className="w-20 h-20 rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center shadow-[0_0_40px_rgba(52,211,153,0.4)]"
+                  className="w-20 h-20 rounded-full bg-emerald-500 flex items-center justify-center shadow-[0_0_40px_rgba(16,185,129,0.4)]"
                 >
                   <Check className="w-10 h-10 text-white" />
                 </motion.div>

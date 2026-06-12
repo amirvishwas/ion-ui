@@ -29,11 +29,21 @@ export function MoleculesBackground({
     let animationFrameId: number;
     let particles: Particle[] = [];
 
-    const resize = () => {
-      canvas.width = canvas.offsetWidth;
-      canvas.height = canvas.offsetHeight;
-      initParticles();
-    };
+    let width = 0;
+    let height = 0;
+
+    const resizeObserver = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        width = entry.contentRect.width;
+        height = entry.contentRect.height;
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(1, 0, 0, 1, 0, 0); 
+        ctx.scale(dpr, dpr);
+        initParticles();
+      }
+    });
 
     class Particle {
       x: number;
@@ -43,8 +53,8 @@ export function MoleculesBackground({
       size: number;
 
       constructor() {
-        this.x = Math.random() * canvas!.width;
-        this.y = Math.random() * canvas!.height;
+        this.x = Math.random() * width;
+        this.y = Math.random() * height;
         this.vx = (Math.random() - 0.5) * 1;
         this.vy = (Math.random() - 0.5) * 1;
         this.size = Math.random() * 2 + 1;
@@ -54,10 +64,15 @@ export function MoleculesBackground({
         this.x += this.vx;
         this.y += this.vy;
 
-        if (this.x < 0 || this.x > canvas!.width) this.vx *= -1;
-        if (this.y < 0 || this.y > canvas!.height) this.vy *= -1;
+        if (this.x < 0 || this.x > width) this.vx *= -1;
+        if (this.y < 0 || this.y > height) this.vy *= -1;
 
-        // Mouse interaction
+        if (this.x < 0) this.x = 0;
+        if (this.x > width) this.x = width;
+        if (this.y < 0) this.y = 0;
+        if (this.y > height) this.y = height;
+
+      
         const dx = mousePosRef.current.x - this.x;
         const dy = mousePosRef.current.y - this.y;
         const dist = Math.sqrt(dx * dx + dy * dy);
@@ -72,7 +87,6 @@ export function MoleculesBackground({
         this.vx *= 0.98;
         this.vy *= 0.98;
         
-        // Minimum speed to keep them moving
         const speed = Math.sqrt(this.vx * this.vx + this.vy * this.vy);
         if (speed < 0.2) {
           this.vx += (Math.random() - 0.5) * 0.1;
@@ -130,7 +144,7 @@ export function MoleculesBackground({
     };
 
     const animate = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.clearRect(0, 0, width, height);
       
       particles.forEach(p => {
         p.update();
@@ -141,12 +155,14 @@ export function MoleculesBackground({
       animationFrameId = requestAnimationFrame(animate);
     };
 
-    window.addEventListener("resize", resize);
-    resize();
+    if (canvas.parentElement) {
+      resizeObserver.observe(canvas.parentElement);
+    }
+    
     animate();
 
     return () => {
-      window.removeEventListener("resize", resize);
+      resizeObserver.disconnect();
       cancelAnimationFrame(animationFrameId);
     };
   }, [particleCount, particleColor, lineColor]);

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { Button, RippleButton, ExpandButton, LiftButton, PillButton } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -476,6 +476,28 @@ function MagneticElementContent() {
 
 function SpaceBackgroundContent() {
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleFullscreenChange = () => {
+      setIsFullscreen(!!document.fullscreenElement);
+    };
+    document.addEventListener("fullscreenchange", handleFullscreenChange);
+    return () => document.removeEventListener("fullscreenchange", handleFullscreenChange);
+  }, []);
+
+  const toggleFullscreen = async () => {
+    if (!containerRef.current) return;
+    try {
+      if (!document.fullscreenElement) {
+        await containerRef.current.requestFullscreen();
+      } else {
+        await document.exitFullscreen();
+      }
+    } catch (err) {
+      console.error("Error attempting to enable fullscreen:", err);
+    }
+  };
 
   return (
     <div className="animate-fade-in">
@@ -509,10 +531,13 @@ export default function SpaceDemo() {
 }`}
       >
         <div className="w-full">
-          <div className={cn(
-            "transition-all duration-500 z-50 relative",
-            isFullscreen ? "fixed inset-0" : "relative w-full h-[420px] rounded-2xl overflow-hidden border border-border shadow-2xl"
-          )}>
+          <div 
+            ref={containerRef}
+            className={cn(
+              "transition-all duration-500 z-50 relative",
+              isFullscreen ? "fixed inset-0 bg-black" : "relative w-full h-[420px] rounded-2xl overflow-hidden border border-border shadow-2xl"
+            )}
+          >
             <SpaceBackground className="absolute inset-0" />
             
             <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center z-10">
@@ -525,7 +550,7 @@ export default function SpaceDemo() {
             </div>
             
             <button
-              onClick={() => setIsFullscreen(!isFullscreen)}
+              onClick={toggleFullscreen}
               className="absolute top-4 right-4 z-20 p-2 rounded-lg bg-black/40 backdrop-blur-md border border-white/10 text-white hover:bg-white/10 transition-colors"
             >
               {isFullscreen ? <Minimize2 className="w-5 h-5" /> : <Maximize2 className="w-5 h-5" />}
@@ -540,6 +565,28 @@ export default function SpaceDemo() {
 function AuroraBackgroundContent() {
   const [activePalette, setActivePalette] = useState<"premium" | "violet" | "sunset" | "arctic">("premium");
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleFullscreenChange = () => {
+      setIsFullscreen(!!document.fullscreenElement);
+    };
+    document.addEventListener("fullscreenchange", handleFullscreenChange);
+    return () => document.removeEventListener("fullscreenchange", handleFullscreenChange);
+  }, []);
+
+  const toggleFullscreen = async () => {
+    if (!containerRef.current) return;
+    try {
+      if (!document.fullscreenElement) {
+        await containerRef.current.requestFullscreen();
+      } else {
+        await document.exitFullscreen();
+      }
+    } catch (err) {
+      console.error("Error attempting to enable fullscreen:", err);
+    }
+  };
 
   return (
     <div className="animate-fade-in">
@@ -552,10 +599,13 @@ function AuroraBackgroundContent() {
         code={`import { AuroraBackground } from "@/components/ui/AuroraBackground"\n\nexport default function AuroraDemo() {\n  return (\n    <AuroraBackground\n      className="h-[400px] rounded-xl"\n      palette="${activePalette}"\n      speed={1}\n      intensity={1}\n    >\n      <div className="flex flex-col items-center justify-center h-full px-4">\n        <h2 className="text-4xl md:text-6xl font-bold text-white text-center tracking-tight drop-shadow-lg">\n          Hello, World.\n        </h2>\n      </div>\n    </AuroraBackground>\n  )\n}`}
       >
         <div className="w-full">
-          <div className={cn(
-            "transition-all duration-500 z-50",
-            isFullscreen ? "fixed inset-0" : "relative w-full h-[420px] rounded-2xl overflow-hidden border border-white/10 shadow-2xl"
-          )}>
+          <div 
+            ref={containerRef}
+            className={cn(
+              "transition-all duration-500 z-50",
+              isFullscreen ? "fixed inset-0 bg-black" : "relative w-full h-[420px] rounded-2xl overflow-hidden border border-white/10 shadow-2xl"
+            )}
+          >
             <AuroraBackground
               className="w-full h-full"
               palette={activePalette}
@@ -565,7 +615,7 @@ function AuroraBackgroundContent() {
             >
               <div className="absolute top-4 right-4 z-20">
                 <button 
-                  onClick={() => setIsFullscreen(!isFullscreen)}
+                  onClick={toggleFullscreen}
                   className="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white backdrop-blur-md transition-colors border border-white/10"
                 >
                   {isFullscreen ? <Minimize2 className="w-5 h-5" /> : <Maximize2 className="w-5 h-5" />}
@@ -617,6 +667,28 @@ function AuroraBackgroundContent() {
 
 function MoleculesBackgroundContent() {
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleFullscreenChange = () => {
+      setIsFullscreen(!!document.fullscreenElement);
+    };
+    document.addEventListener("fullscreenchange", handleFullscreenChange);
+    return () => document.removeEventListener("fullscreenchange", handleFullscreenChange);
+  }, []);
+
+  const toggleFullscreen = async () => {
+    if (!containerRef.current) return;
+    try {
+      if (!document.fullscreenElement) {
+        await containerRef.current.requestFullscreen();
+      } else {
+        await document.exitFullscreen();
+      }
+    } catch (err) {
+      console.error("Error attempting to enable fullscreen:", err);
+    }
+  };
 
   return (
     <div className="animate-fade-in">
@@ -633,10 +705,13 @@ function MoleculesBackgroundContent() {
         code={`import { MoleculesBackground } from "@/components/ui/molecules-bg"\n\nexport default function MoleculesDemo() {\n  return (\n    <div className="relative h-[400px] w-full rounded-xl overflow-hidden">\n      <MoleculesBackground\n        particleCount={70}\n        particleColor="rgba(124, 107, 241, 0.6)"\n        lineColor="rgba(124, 107, 241, 0.2)"\n      />\n      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">\n        <h2 className="text-4xl font-bold text-white drop-shadow-lg">Connect</h2>\n      </div>\n    </div>\n  )\n}`}
       >
         <div className="w-full">
-          <div className={cn(
-            "transition-all duration-500 z-50",
-            isFullscreen ? "fixed inset-0 bg-[#0a0a0b]" : "relative w-full h-[420px] rounded-2xl overflow-hidden border border-white/10 shadow-2xl"
-          )}>
+          <div 
+            ref={containerRef}
+            className={cn(
+              "transition-all duration-500 z-50",
+              isFullscreen ? "fixed inset-0 bg-[#0a0a0b]" : "relative w-full h-[420px] rounded-2xl overflow-hidden border border-white/10 shadow-2xl"
+            )}
+          >
             <MoleculesBackground
               className="w-full h-full absolute inset-0"
               particleCount={80}
@@ -645,7 +720,7 @@ function MoleculesBackgroundContent() {
             />
             <div className="absolute top-4 right-4 z-20">
               <button 
-                onClick={() => setIsFullscreen(!isFullscreen)}
+                onClick={toggleFullscreen}
                 className="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white backdrop-blur-md transition-colors border border-white/10"
               >
                 {isFullscreen ? <Minimize2 className="w-5 h-5" /> : <Maximize2 className="w-5 h-5" />}
