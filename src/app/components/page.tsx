@@ -20,9 +20,12 @@ import { MoleculesBackground } from "@/components/ui/molecules-bg";
 import { TiltedMarquee } from "@/components/ui/cardsmarquee";
 import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { MagneticElement } from "@/components/ui/magnetic-element";
+import { GlassyText } from "@/components/ui/glassy-text";
+import { TextHighlighter, YellowHighlighter, PinkHighlighter, GreenHighlighter, IonHighlighter } from "@/components/ui/text-highlighter";
+import { CustomCursor, CircleCursor } from "@/components/ui/custom-cursor";
 import {
   Zap, Search, Bell, Settings, Mail, User, AlertCircle, CheckCircle, Info,
-  Code2, Copy, Check, ChevronRight, Sparkles, Layers, Github, RefreshCw, BarChart3, Heart, MousePointerClick, LayoutDashboard, Users, CreditCard, LogOut, Menu, X, Stars, Maximize2, Minimize2, Navigation, Palette
+  Code2, Copy, Check, ChevronRight, Sparkles, Layers, Github, RefreshCw, BarChart3, Heart, MousePointerClick, LayoutDashboard, Users, CreditCard, LogOut, Menu, X, Stars, Maximize2, Minimize2, Navigation, Palette, Type, Highlighter, MousePointer2
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -33,6 +36,9 @@ interface ComponentSection {
 }
 
 const componentSections: ComponentSection[] = [
+  { id: "custom-cursor", label: "Custom Cursor", icon: MousePointer2 },
+  { id: "glassy-text", label: "Glassy Text", icon: Type },
+  { id: "text-highlighter", label: "Text Highlighter", icon: Highlighter },
   { id: "spotlight-card", label: "Spotlight Card", icon: Layers },
   { id: "magnetic-element", label: "Magnetic Element", icon: Navigation },
   { id: "aurora-background", label: "Aurora BG", icon: Stars },
@@ -126,6 +132,271 @@ function ComponentShowcase({ children, code }: { children: React.ReactNode, code
           <CodeBlock code={code} />
         </TabsContent>
       </Tabs>
+    </div>
+  );
+}
+
+function CustomCursorContent() {
+  const [variant, setVariant] = useState<"crosshair" | "circle">("crosshair");
+
+  return (
+    <div className="animate-fade-in">
+      <div className="inline-flex items-center gap-2 rounded-full bg-ion-500/[0.08] border border-ion-500/[0.15] px-3 py-1 mb-4">
+        <Sparkles className="w-3.5 h-3.5 text-ion-400" />
+        <span className="text-[11px] font-semibold text-ion-400 uppercase tracking-wider">New</span>
+      </div>
+      <h1 className="font-display text-3xl sm:text-4xl font-bold mb-4 tracking-tight">Custom Cursor</h1>
+      <p className="text-base sm:text-lg text-muted-foreground mb-8 max-w-2xl">
+        Two unique cursor styles — a crosshair with trailing glow and a classic circle with trailing ring. Both use Framer Motion springs for buttery-smooth movement and react to interactive elements.
+      </p>
+
+      {/* Active cursor — applies to the whole page */}
+      {variant === "crosshair" ? (
+        <CustomCursor accentColor="#7c6bf1" />
+      ) : (
+        <CircleCursor />
+      )}
+
+      <ComponentShowcase
+        code={variant === "crosshair"
+          ? `import { CustomCursor } from "@/components/ui/custom-cursor"
+
+// Crosshair cursor with trailing glow
+export default function App() {
+  return (
+    <>
+      <CustomCursor accentColor="#7c6bf1" />
+      {/* ...your app */}
+    </>
+  )
+}`
+          : `import { CircleCursor } from "@/components/ui/custom-cursor"
+
+// Circle cursor with dot and trailing ring
+export default function App() {
+  return (
+    <>
+      <CircleCursor
+        color="#ffffff"
+        dotSize={8}
+        ringSize={36}
+      />
+      {/* ...your app */}
+    </>
+  )
+}`}
+      >
+        <div className="flex flex-col items-center gap-6 w-full">
+          {/* Variant switcher */}
+          <div className="flex gap-2 p-1 rounded-xl bg-black/30 border border-border/40">
+            <button
+              onClick={() => setVariant("crosshair")}
+              className={cn(
+                "px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200",
+                variant === "crosshair"
+                  ? "bg-ion-500/20 text-ion-400 border border-ion-500/30"
+                  : "text-muted-foreground hover:text-foreground border border-transparent"
+              )}
+            >
+              ✦ Crosshair
+            </button>
+            <button
+              onClick={() => setVariant("circle")}
+              className={cn(
+                "px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200",
+                variant === "circle"
+                  ? "bg-ion-500/20 text-ion-400 border border-ion-500/30"
+                  : "text-muted-foreground hover:text-foreground border border-transparent"
+              )}
+            >
+              ○ Circle
+            </button>
+          </div>
+
+          <div className="flex items-center gap-2 px-4 py-2 rounded-full border border-ion-500/20 bg-ion-500/5">
+            <span className="w-2 h-2 rounded-full bg-ion-400 animate-pulse" />
+            <span className="text-xs font-medium text-ion-400 tracking-wide">
+              {variant === "crosshair" ? "Crosshair" : "Circle"} cursor active — move your mouse anywhere
+            </span>
+          </div>
+
+          <div className="w-full rounded-xl border border-border/60 bg-black/30 p-8 space-y-6">
+            <p className="text-sm text-muted-foreground text-center">
+              {variant === "crosshair"
+                ? "The crosshair follows tightly while the glow trails behind. Dashes expand on hover."
+                : "The dot follows tightly while the ring trails behind. Both scale differently on hover."}
+            </p>
+            <div className="flex flex-wrap gap-4 items-center justify-center">
+              <Button variant="ion">Hover Me</Button>
+              <Button variant="outline">Interactive</Button>
+              <Button variant="glass">Elements</Button>
+              <a href="#" onClick={(e) => e.preventDefault()} className="text-ion-400 underline underline-offset-4 text-sm font-medium">
+                Link hover
+              </a>
+            </div>
+            <div className="flex justify-center">
+              <Input variant="glow" placeholder="Try hovering the input..." className="max-w-xs" />
+            </div>
+          </div>
+        </div>
+      </ComponentShowcase>
+    </div>
+  );
+}
+
+function GlassyTextContent() {
+  return (
+    <div className="animate-fade-in">
+      <div className="inline-flex items-center gap-2 rounded-full bg-ion-500/[0.08] border border-ion-500/[0.15] px-3 py-1 mb-4">
+        <Sparkles className="w-3.5 h-3.5 text-ion-400" />
+        <span className="text-[11px] font-semibold text-ion-400 uppercase tracking-wider">New</span>
+      </div>
+      <h1 className="font-display text-3xl sm:text-4xl font-bold mb-4 tracking-tight">Glassy Text</h1>
+      <p className="text-base sm:text-lg text-muted-foreground mb-8 max-w-2xl">
+        A glossy, glass-like text component that shines and tilts on hover. The cursor-tracking reflection and 3D tilt give text a premium, physical feel.
+      </p>
+
+      <ComponentShowcase
+        code={`import { GlassyText } from "@/components/ui/glassy-text"
+
+export default function GlassyTextDemo() {
+  return (
+    <div className="flex flex-col items-center gap-8">
+      <GlassyText size="text-6xl" weight="font-extrabold">
+        Ion UI
+      </GlassyText>
+
+      <GlassyText
+        bordered
+        maxTilt={15}
+        gradientFrom="from-pink-400"
+        gradientTo="to-purple-600"
+        size="text-5xl"
+        weight="font-bold"
+      >
+        Premium Glass
+      </GlassyText>
+    </div>
+  )
+}`}
+      >
+        <div className="flex flex-col items-center gap-10 py-8">
+          <GlassyText size="text-5xl sm:text-7xl" weight="font-extrabold">
+            Ion UI
+          </GlassyText>
+
+          <GlassyText
+            bordered
+            maxTilt={15}
+            gradientFrom="from-pink-400"
+            gradientTo="to-purple-600"
+            size="text-4xl sm:text-5xl"
+            weight="font-bold"
+          >
+            Premium Glass
+          </GlassyText>
+
+          <GlassyText
+            maxTilt={10}
+            gradientFrom="from-emerald-300"
+            gradientTo="to-cyan-500"
+            size="text-3xl sm:text-4xl"
+            weight="font-semibold"
+          >
+            Hover & Tilt ✨
+          </GlassyText>
+        </div>
+      </ComponentShowcase>
+    </div>
+  );
+}
+
+function TextHighlighterContent() {
+  return (
+    <div className="animate-fade-in">
+      <div className="inline-flex items-center gap-2 rounded-full bg-ion-500/[0.08] border border-ion-500/[0.15] px-3 py-1 mb-4">
+        <Sparkles className="w-3.5 h-3.5 text-ion-400" />
+        <span className="text-[11px] font-semibold text-ion-400 uppercase tracking-wider">New</span>
+      </div>
+      <h1 className="font-display text-3xl sm:text-4xl font-bold mb-4 tracking-tight">Text Highlighter</h1>
+      <p className="text-base sm:text-lg text-muted-foreground mb-8 max-w-2xl">
+        A flat 2D animated text highlight effect that mimics a real highlighter pen. Sweeps across text on scroll with clean, crisp edges.
+      </p>
+
+      <ComponentShowcase
+        code={`import {
+  TextHighlighter,
+  YellowHighlighter,
+  PinkHighlighter,
+  GreenHighlighter,
+  IonHighlighter,
+} from "@/components/ui/text-highlighter"
+
+export default function TextHighlighterDemo() {
+  return (
+    <div className="space-y-6 text-2xl font-semibold">
+      <p>
+        This is{" "}
+        <YellowHighlighter>really important</YellowHighlighter>{" "}
+        text.
+      </p>
+      <p>
+        A <PinkHighlighter>pink highlight</PinkHighlighter> for emphasis.
+      </p>
+      <p>
+        <TextHighlighter color="#c4b5fd" thickness="lg">
+          Custom color
+        </TextHighlighter>
+      </p>
+      <p>
+        <IonHighlighter animationStyle="grow">
+          Ion themed
+        </IonHighlighter>
+      </p>
+    </div>
+  )
+}`}
+      >
+        <div className="flex flex-col items-center gap-8 py-8 text-center">
+          <p className="text-2xl sm:text-3xl font-bold text-foreground leading-relaxed">
+            Build{" "}
+            <YellowHighlighter thickness="md" duration={1}>
+              beautiful
+            </YellowHighlighter>{" "}
+            interfaces with Ion UI.
+          </p>
+
+          <p className="text-xl sm:text-2xl font-semibold text-foreground leading-relaxed">
+            Highlight what{" "}
+            <PinkHighlighter thickness="lg" delay={0.3} duration={0.9}>
+              matters most
+            </PinkHighlighter>{" "}
+            in your content.
+          </p>
+
+          <p className="text-xl sm:text-2xl font-semibold text-foreground leading-relaxed">
+            Use{" "}
+            <GreenHighlighter thickness="md" delay={0.6}>
+              green for success
+            </GreenHighlighter>{" "}
+            messages.
+          </p>
+
+          <p className="text-xl sm:text-2xl font-semibold text-foreground leading-relaxed">
+            Or the{" "}
+            <IonHighlighter thickness="lg" delay={0.9} animationStyle="grow">
+              Ion gradient
+            </IonHighlighter>{" "}
+            for brand emphasis.
+          </p>
+
+          <p className="text-lg sm:text-xl font-medium text-foreground leading-relaxed">
+            <TextHighlighter color="#fca5a5" colorTo="#fde68a" thickness="full" delay={1.2} duration={1.2}>
+              Full-width gradient — clean and flat!
+            </TextHighlighter>
+          </p>
+        </div>
+      </ComponentShowcase>
     </div>
   );
 }
@@ -900,11 +1171,14 @@ function AlertsContentArea() {
 }
 
 export default function ComponentsPage() {
-  const [activeSection, setActiveSection] = useState("spotlight-card");
+  const [activeSection, setActiveSection] = useState("glassy-text");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const renderContent = () => {
     switch (activeSection) {
+      case "custom-cursor": return <CustomCursorContent />;
+      case "glassy-text": return <GlassyTextContent />;
+      case "text-highlighter": return <TextHighlighterContent />;
       case "spotlight-card": return <SpotlightCardContent />;
       case "magnetic-element": return <MagneticElementContent />;
       case "aurora-background": return <AuroraBackgroundContent />;
@@ -957,7 +1231,7 @@ export default function ComponentsPage() {
                   >
                     <Icon className={cn("w-4 h-4 transition-colors duration-200", isActive ? "text-ion-400" : "text-muted-foreground group-hover:text-foreground/70")} />
                     {section.label}
-                    {["spotlight-card", "magnetic-element"].includes(section.id) && (
+                    {["custom-cursor", "glassy-text", "text-highlighter", "spotlight-card", "magnetic-element"].includes(section.id) && (
                       <span className="ml-auto text-[9px] uppercase tracking-wider font-bold bg-ion-500/20 text-ion-400 px-1.5 py-0.5 rounded-sm">New</span>
                     )}
                   </button>

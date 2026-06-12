@@ -113,7 +113,6 @@ const TooltipContent = React.forwardRef<HTMLDivElement, TooltipContentProps>(
               marginRight: side === "left" ? sideOffset : undefined,
               marginLeft: side === "right" ? sideOffset : undefined,
             }}
-            {...props}
           >
             {children}
           </motion.div>

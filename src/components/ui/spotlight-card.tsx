@@ -1,58 +1,53 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useRef, useCallback } from "react";
 import { cn } from "@/lib/utils";
 
 interface SpotlightCardProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** Color of the spotlight gradient */
   spotlightColor?: string;
+  /** Radius of the spotlight gradient in pixels — defaults to 600 */
+  spotlightRadius?: number;
 }
 
 export function SpotlightCard({
   children,
   className,
   spotlightColor = "rgba(124, 107, 241, 0.25)",
+  spotlightRadius = 600,
   ...props
 }: SpotlightCardProps) {
   const divRef = useRef<HTMLDivElement>(null);
-  const [isFocused, setIsFocused] = useState(false);
-  const [position, setPosition] = useState({ x: 0, y: 0 });
-  const [opacity, setOpacity] = useState(0);
+  const overlayRef = useRef<HTMLDivElement>(null);
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!divRef.current || isFocused) return;
+  // Update CSS custom properties directly — zero re-renders on mouse move
+  const handleMouseMove = useCallback(
+    (e: React.MouseEvent<HTMLDivElement>) => {
+      const el = overlayRef.current;
+      if (!el) return;
+      const rect = divRef.current!.getBoundingClientRect();
+      el.style.setProperty("--x", `${e.clientX - rect.left}px`);
+      el.style.setProperty("--y", `${e.clientY - rect.top}px`);
+    },
+    []
+  );
 
-    const div = divRef.current;
-    const rect = div.getBoundingClientRect();
+  const handleMouseEnter = useCallback(() => {
+    overlayRef.current?.style.setProperty("--opacity", "1");
+  }, []);
 
-    setPosition({ x: e.clientX - rect.left, y: e.clientY - rect.top });
-  };
-
-  const handleFocus = () => {
-    setIsFocused(true);
-    setOpacity(1);
-  };
-
-  const handleBlur = () => {
-    setIsFocused(false);
-    setOpacity(0);
-  };
-
-  const handleMouseEnter = () => {
-    setOpacity(1);
-  };
-
-  const handleMouseLeave = () => {
-    setOpacity(0);
-  };
+  const handleMouseLeave = useCallback(() => {
+    overlayRef.current?.style.setProperty("--opacity", "0");
+  }, []);
 
   return (
     <div
       ref={divRef}
       onMouseMove={handleMouseMove}
-      onFocus={handleFocus}
-      onBlur={handleBlur}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
+      onFocus={handleMouseEnter}
+      onBlur={handleMouseLeave}
       className={cn(
         "relative overflow-hidden rounded-xl border border-border/50 bg-card/40 p-8 transition-colors duration-500 hover:border-border hover:bg-card/60",
         className
@@ -60,11 +55,15 @@ export function SpotlightCard({
       {...props}
     >
       <div
-        className="pointer-events-none absolute -inset-px opacity-0 transition-opacity duration-300"
+        ref={overlayRef}
+        className="pointer-events-none absolute -inset-px transition-opacity duration-300"
         style={{
-          opacity,
-          background: `radial-gradient(600px circle at ${position.x}px ${position.y}px, ${spotlightColor}, transparent 40%)`,
-        }}
+          "--x": "0px",
+          "--y": "0px",
+          "--opacity": "0",
+          opacity: "var(--opacity)",
+          background: `radial-gradient(${spotlightRadius}px circle at var(--x) var(--y), ${spotlightColor}, transparent 40%)`,
+        } as React.CSSProperties}
       />
       <div className="relative z-10">{children}</div>
     </div>
