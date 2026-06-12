@@ -266,10 +266,10 @@ export default function HomePage() {
                   heroRef.visible ? "animate-fade-up stagger-1" : "opacity-0"
                 }`}
               >
-                <span className="text-foreground">Components that </span>
-                <span className="hero-gradient-text">developers</span>
+                <span className="text-foreground">Stop fighting </span>
+                <span className="hero-gradient-text">CSS.</span>
                 <br />
-                <span className="text-foreground">actually want to use.</span>
+                <span className="text-foreground">Start orchestrating physics.</span>
               </h1>
 
               <p

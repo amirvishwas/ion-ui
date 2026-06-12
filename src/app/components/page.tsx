@@ -23,6 +23,8 @@ import { MagneticElement } from "@/components/ui/magnetic-element";
 import { GlassyText } from "@/components/ui/glassy-text";
 import { TextHighlighter, YellowHighlighter, PinkHighlighter, GreenHighlighter, IonHighlighter } from "@/components/ui/text-highlighter";
 import { CustomCursor, CircleCursor } from "@/components/ui/custom-cursor";
+import { SpaceBackground } from "@/components/ui/space-background";
+import { AnimatedStepper } from "@/components/ui/stepper";
 import {
   Zap, Search, Bell, Settings, Mail, User, AlertCircle, CheckCircle, Info,
   Code2, Copy, Check, ChevronRight, Sparkles, Layers, Github, RefreshCw, BarChart3, Heart, MousePointerClick, LayoutDashboard, Users, CreditCard, LogOut, Menu, X, Stars, Maximize2, Minimize2, Navigation, Palette, Type, Highlighter, MousePointer2
@@ -43,6 +45,7 @@ const componentSections: ComponentSection[] = [
   { id: "magnetic-element", label: "Magnetic Element", icon: Navigation },
   { id: "aurora-background", label: "Aurora BG", icon: Stars },
   { id: "molecules-bg", label: "Molecules BG", icon: Stars },
+  { id: "space-background", label: "Space BG", icon: Stars },
   { id: "buttons", label: "Button", icon: Zap },
   { id: "badges", label: "Badge", icon: Sparkles },
   { id: "cards", label: "Card", icon: Layers },
@@ -56,6 +59,7 @@ const componentSections: ComponentSection[] = [
   { id: "tabs", label: "Tabs", icon: Layers },
   { id: "accordion", label: "Accordion", icon: ChevronRight },
   { id: "tooltip", label: "Tooltip", icon: Info },
+  { id: "stepper", label: "Stepper", icon: Layers },
   { id: "alerts", label: "Alert", icon: AlertCircle },
 ];
 
@@ -464,6 +468,69 @@ function MagneticElementContent() {
               <Navigation className="text-white w-8 h-8" />
             </div>
           </MagneticElement>
+        </div>
+      </ComponentShowcase>
+    </div>
+  );
+}
+
+function SpaceBackgroundContent() {
+  const [isFullscreen, setIsFullscreen] = useState(false);
+
+  return (
+    <div className="animate-fade-in">
+      <div className="inline-flex items-center gap-2 rounded-full bg-ion-500/[0.08] border border-ion-500/[0.15] px-3 py-1 mb-4">
+        <Sparkles className="w-3.5 h-3.5 text-ion-400" />
+        <span className="text-[11px] font-semibold text-ion-400 uppercase tracking-wider">New</span>
+      </div>
+      <h1 className="font-display text-3xl sm:text-4xl font-bold mb-4 tracking-tight">Space Background</h1>
+      <p className="text-base sm:text-lg text-muted-foreground mb-8 max-w-2xl">
+        A highly detailed HTML Canvas space scene featuring hundreds of slowly blinking stars that drift randomly in all directions.
+      </p>
+
+      <ComponentShowcase
+        code={`import { SpaceBackground } from "@/components/ui/space-background"
+
+export default function SpaceDemo() {
+  return (
+    <div className="relative w-full h-[400px]">
+      <SpaceBackground 
+        starCount={500} 
+      />
+      
+      {/* Your content here */}
+      <div className="absolute inset-0 flex items-center justify-center">
+        <h2 className="text-4xl font-bold text-white drop-shadow-lg">
+          Explore the cosmos.
+        </h2>
+      </div>
+    </div>
+  )
+}`}
+      >
+        <div className="w-full">
+          <div className={cn(
+            "transition-all duration-500 z-50 relative",
+            isFullscreen ? "fixed inset-0" : "relative w-full h-[420px] rounded-2xl overflow-hidden border border-border shadow-2xl"
+          )}>
+            <SpaceBackground className="absolute inset-0" />
+            
+            <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center z-10">
+              <div className="px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-md mb-4 animate-fade-up">
+                <span className="text-xs font-medium text-white/80 tracking-widest uppercase">Deep Space Canvas</span>
+              </div>
+              <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold text-white tracking-tight drop-shadow-lg mb-6 animate-fade-up stagger-1">
+                Infinite scale.
+              </h2>
+            </div>
+            
+            <button
+              onClick={() => setIsFullscreen(!isFullscreen)}
+              className="absolute top-4 right-4 z-20 p-2 rounded-lg bg-black/40 backdrop-blur-md border border-white/10 text-white hover:bg-white/10 transition-colors"
+            >
+              {isFullscreen ? <Minimize2 className="w-5 h-5" /> : <Maximize2 className="w-5 h-5" />}
+            </button>
+          </div>
         </div>
       </ComponentShowcase>
     </div>
@@ -1170,6 +1237,54 @@ function AlertsContentArea() {
   );
 }
 
+function StepperContentArea() {
+  return (
+    <div className="animate-fade-in">
+      <div className="inline-flex items-center gap-2 rounded-full bg-ion-500/[0.08] border border-ion-500/[0.15] px-3 py-1 mb-4">
+        <Sparkles className="w-3.5 h-3.5 text-ion-400" />
+        <span className="text-[11px] font-semibold text-ion-400 uppercase tracking-wider">New</span>
+      </div>
+      <h1 className="font-display text-3xl sm:text-4xl font-bold mb-4 tracking-tight">Animated Stepper</h1>
+      <p className="text-base sm:text-lg text-muted-foreground mb-8 max-w-2xl">
+        A highly interactive step-by-step progress component. Features fluid line animations, glowing active states, and a beautiful success screen upon completion.
+      </p>
+
+      <ComponentShowcase 
+        code={`import { AnimatedStepper } from "@/components/ui/stepper"
+
+const steps = [
+  {
+    title: "Step 1",
+    description: "Initiate Process"
+  },
+  {
+    title: "Step 2",
+    description: "Configure Settings"
+  },
+  {
+    title: "Step 3",
+    description: "Finalize & Launch"
+  }
+]
+
+export default function StepperDemo() {
+  return (
+    <AnimatedStepper steps={steps} />
+  )
+}`}
+      >
+        <AnimatedStepper 
+          steps={[
+            { title: "Step 1", description: "Initiate Process" },
+            { title: "Step 2", description: "Configure Settings" },
+            { title: "Step 3", description: "Finalize & Launch" }
+          ]} 
+        />
+      </ComponentShowcase>
+    </div>
+  );
+}
+
 export default function ComponentsPage() {
   const [activeSection, setActiveSection] = useState("glassy-text");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -1183,6 +1298,7 @@ export default function ComponentsPage() {
       case "magnetic-element": return <MagneticElementContent />;
       case "aurora-background": return <AuroraBackgroundContent />;
       case "molecules-bg": return <MoleculesBackgroundContent />;
+      case "space-background": return <SpaceBackgroundContent />;
       case "buttons": return <ButtonsContent />;
       case "badges": return <BadgesContent />;
       case "cards": return <CardsContent />;
@@ -1196,6 +1312,7 @@ export default function ComponentsPage() {
       case "tabs": return <TabsContentArea />;
       case "accordion": return <AccordionContentArea />;
       case "tooltip": return <TooltipContentArea />;
+      case "stepper": return <StepperContentArea />;
       case "alerts": return <AlertsContentArea />;
       default: return <SpotlightCardContent />;
     }
