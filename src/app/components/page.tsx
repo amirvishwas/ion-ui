@@ -25,42 +25,78 @@ import { TextHighlighter, YellowHighlighter, PinkHighlighter, GreenHighlighter, 
 import { CustomCursor, CircleCursor } from "@/components/ui/custom-cursor";
 import { SpaceBackground } from "@/components/ui/space-background";
 import { AnimatedStepper } from "@/components/ui/stepper";
+import { DecryptedText } from "@/components/ui/decrypted-text";
+import { ScrollRevealText } from "@/components/ui/scroll-reveal-text";
+import { AsciiText } from "@/components/ui/ascii-text";
+import { Calendar } from "@/components/ui/calendar";
 import {
   Zap, Search, Bell, Settings, Mail, User, AlertCircle, CheckCircle, Info,
   Code2, Copy, Check, ChevronRight, Sparkles, Layers, Github, RefreshCw, BarChart3, Heart, MousePointerClick, LayoutDashboard, Users, CreditCard, LogOut, Menu, X, Stars, Maximize2, Minimize2, Navigation, Palette, Type, Highlighter, MousePointer2
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-interface ComponentSection {
-  id: string;
-  label: string;
-  icon: React.ComponentType<{ className?: string }>;
+interface ComponentCategory {
+  title: string;
+  items: {
+    id: string;
+    label: string;
+    icon: React.ComponentType<{ className?: string }>;
+  }[];
 }
 
-const componentSections: ComponentSection[] = [
-  { id: "custom-cursor", label: "Custom Cursor", icon: MousePointer2 },
-  { id: "glassy-text", label: "Glassy Text", icon: Type },
-  { id: "text-highlighter", label: "Text Highlighter", icon: Highlighter },
-  { id: "spotlight-card", label: "Spotlight Card", icon: Layers },
-  { id: "magnetic-element", label: "Magnetic Element", icon: Navigation },
-  { id: "aurora-background", label: "Aurora BG", icon: Stars },
-  { id: "molecules-bg", label: "Molecules BG", icon: Stars },
-  { id: "space-background", label: "Space BG", icon: Stars },
-  { id: "buttons", label: "Button", icon: Zap },
-  { id: "badges", label: "Badge", icon: Sparkles },
-  { id: "cards", label: "Card", icon: Layers },
-  { id: "tilted-marquee", label: "Cards Marquee", icon: Layers },
-  { id: "card-stack", label: "Card Stack", icon: Copy },
-  { id: "dropdown", label: "Dropdown", icon: MousePointerClick },
-  { id: "inputs", label: "Input", icon: Search },
-  { id: "avatars", label: "Avatar", icon: User },
-  { id: "switches", label: "Switch", icon: Settings },
-  { id: "progress", label: "Progress", icon: CheckCircle },
-  { id: "tabs", label: "Tabs", icon: Layers },
-  { id: "accordion", label: "Accordion", icon: ChevronRight },
-  { id: "tooltip", label: "Tooltip", icon: Info },
-  { id: "stepper", label: "Stepper", icon: Layers },
-  { id: "alerts", label: "Alert", icon: AlertCircle },
+const componentCategories: ComponentCategory[] = [
+  {
+    title: "Text Animations",
+    items: [
+      { id: "glassy-text", label: "Glassy Text", icon: Type },
+      { id: "text-highlighter", label: "Text Highlighter", icon: Highlighter },
+      { id: "decrypted-text", label: "Decrypted Text", icon: Type },
+      { id: "scroll-reveal-text", label: "Scroll Reveal", icon: Type },
+      { id: "ascii-text", label: "ASCII Reveal", icon: Type },
+    ]
+  },
+  {
+    title: "Backgrounds",
+    items: [
+      { id: "aurora-background", label: "Aurora BG", icon: Stars },
+      { id: "molecules-bg", label: "Molecules BG", icon: Maximize2 },
+      { id: "space-background", label: "Space BG", icon: Stars },
+    ]
+  },
+  {
+    title: "Cards & Layouts",
+    items: [
+      { id: "spotlight-card", label: "Spotlight Card", icon: Layers },
+      { id: "cards", label: "Card", icon: Layers },
+      { id: "tilted-marquee", label: "Cards Marquee", icon: Layers },
+      { id: "card-stack", label: "Card Stack", icon: Copy },
+    ]
+  },
+  {
+    title: "Interactive UI",
+    items: [
+      { id: "custom-cursor", label: "Custom Cursor", icon: MousePointer2 },
+      { id: "magnetic-element", label: "Magnetic Element", icon: Navigation },
+      { id: "stepper", label: "Stepper", icon: Layers },
+    ]
+  },
+  {
+    title: "Base Components",
+    items: [
+      { id: "buttons", label: "Button", icon: Zap },
+      { id: "badges", label: "Badge", icon: Sparkles },
+      { id: "dropdown", label: "Dropdown", icon: MousePointerClick },
+      { id: "inputs", label: "Input", icon: Search },
+      { id: "calendar", label: "Calendar", icon: Layers },
+      { id: "avatars", label: "Avatar", icon: User },
+      { id: "switches", label: "Switch", icon: Settings },
+      { id: "progress", label: "Progress", icon: CheckCircle },
+      { id: "tabs", label: "Tabs", icon: Layers },
+      { id: "accordion", label: "Accordion", icon: ChevronRight },
+      { id: "tooltip", label: "Tooltip", icon: Info },
+      { id: "alerts", label: "Alert", icon: AlertCircle },
+    ]
+  }
 ];
 
 function CodeBlock({ code }: { code: string }) {
@@ -141,7 +177,7 @@ function ComponentShowcase({ children, code }: { children: React.ReactNode, code
 }
 
 function CustomCursorContent() {
-  const [variant, setVariant] = useState<"crosshair" | "circle">("crosshair");
+  const [variant, setVariant] = useState("crosshair");
 
   return (
     <div className="animate-fade-in">
@@ -1074,7 +1110,7 @@ function InputsContent() {
             <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Glow</label>
             <div className="relative">
               <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-              <Input variant="glow" placeholder="Email address..." className="pl-9" />
+              <Input variant="glow" placeholder="Try hovering the input..." className="max-w-xs" />
             </div>
           </div>
           <div className="space-y-1.5">
@@ -1360,6 +1396,251 @@ export default function StepperDemo() {
   );
 }
 
+function DecryptedTextContent() {
+  return (
+    <div className="animate-fade-in">
+      <div className="inline-flex items-center gap-2 rounded-full bg-ion-500/[0.08] border border-ion-500/[0.15] px-3 py-1 mb-4">
+        <Sparkles className="w-3.5 h-3.5 text-ion-400" />
+        <span className="text-[11px] font-semibold text-ion-400 uppercase tracking-wider">New</span>
+      </div>
+      <h1 className="font-display text-3xl sm:text-4xl font-bold mb-4 tracking-tight">Decrypted Text</h1>
+      <p className="text-base sm:text-lg text-muted-foreground mb-8 max-w-2xl">
+        A hacker-style text decryption effect that cycles through characters before revealing the final text.
+      </p>
+
+      <ComponentShowcase
+        code={`import { DecryptedText } from "@/components/ui/decrypted-text"
+
+export default function DecryptedTextDemo() {
+  return (
+    <div className="flex flex-col gap-8">
+      {/* Decrypts on mount sequentially */}
+      <h2 className="text-4xl font-bold">
+        <DecryptedText text="System initialized." />
+      </h2>
+
+      {/* Decrypts simultaneously on hover */}
+      <div className="text-2xl text-muted-foreground">
+        <DecryptedText 
+          text="Hover over me to decrypt" 
+          animateOn="hover" 
+          sequential={false} 
+          speed={40}
+          maxIterations={15}
+        />
+      </div>
+      
+      {/* Custom characters */}
+      <div className="text-xl text-ion-400">
+        <DecryptedText 
+          text="01001000 01101001" 
+          characters="01" 
+          animateOn="view" 
+          sequential={true} 
+        />
+      </div>
+    </div>
+  )
+}`}
+      >
+        <div className="w-full max-w-2xl p-8 bg-background/40 border border-border/50 rounded-xl backdrop-blur-sm flex flex-col gap-10">
+          <div>
+            <div className="text-xs font-semibold text-muted-foreground uppercase tracking-widest mb-3">On Mount / Sequential</div>
+            <h2 className="text-3xl sm:text-4xl font-bold font-mono tracking-tight text-foreground drop-shadow-md">
+              <DecryptedText text="ACCESS GRANTED" speed={60} maxIterations={12} />
+            </h2>
+          </div>
+
+          <div>
+            <div className="text-xs font-semibold text-muted-foreground uppercase tracking-widest mb-3">Hover / Simultaneous</div>
+            <div className="text-xl sm:text-2xl font-medium text-muted-foreground">
+              <DecryptedText 
+                text="Hover to decrypt this message" 
+                animateOn="hover" 
+                sequential={false} 
+                speed={30}
+                maxIterations={20}
+                className="hover:text-foreground transition-colors"
+              />
+            </div>
+          </div>
+
+          <div>
+            <div className="text-xs font-semibold text-muted-foreground uppercase tracking-widest mb-3">Custom Characters</div>
+            <div className="text-lg font-mono text-ion-400 p-4 rounded-lg bg-ion-500/10 border border-ion-500/20 shadow-[0_0_15px_rgba(124,107,241,0.15)] inline-block">
+              <DecryptedText 
+                text="INITIALIZING PROTOCOL SIGMA" 
+                characters="01" 
+                animateOn="view" 
+                sequential={true} 
+                speed={40}
+              />
+            </div>
+          </div>
+        </div>
+      </ComponentShowcase>
+    </div>
+  );
+}
+
+function ScrollRevealTextContent() {
+  return (
+    <div className="animate-fade-in">
+      <div className="inline-flex items-center gap-2 rounded-full bg-ion-500/[0.08] border border-ion-500/[0.15] px-3 py-1 mb-4">
+        <Sparkles className="w-3.5 h-3.5 text-ion-400" />
+        <span className="text-[11px] font-semibold text-ion-400 uppercase tracking-wider">New</span>
+      </div>
+      <h1 className="font-display text-3xl sm:text-4xl font-bold mb-4 tracking-tight">Scroll Reveal Text</h1>
+      <p className="text-base sm:text-lg text-muted-foreground mb-8 max-w-2xl">
+        A premium scroll-triggered text animation that reveals content character by character as it enters the viewport. Perfect for hero sections and dramatic copy.
+      </p>
+
+      <ComponentShowcase
+        code={`import { ScrollRevealText } from "@/components/ui/scroll-reveal-text"
+
+export default function ScrollRevealDemo() {
+  return (
+    <div className="py-20">
+      <ScrollRevealText 
+        text="Design systems shouldn't be boring. Build interfaces that feel alive, intuitive, and effortlessly premium."
+        className="text-4xl md:text-5xl font-bold max-w-4xl"
+        baseOpacity={0.15}
+        enableY={true}
+        enableBlur={true}
+      />
+    </div>
+  )
+}`}
+      >
+        <div className="w-full relative min-h-[800px] p-8 bg-background/40 border border-border/50 rounded-xl backdrop-blur-sm">
+          <div className="h-[300px] flex items-center justify-center border-b border-border/40 mb-10">
+            <span className="text-sm font-medium text-muted-foreground uppercase tracking-widest flex items-center gap-2">
+              <span className="animate-bounce">↓</span> Scroll Down <span className="animate-bounce">↓</span>
+            </span>
+          </div>
+
+          <div className="py-32 px-4 sm:px-10">
+            <ScrollRevealText 
+              text="Design systems shouldn't be boring. Build interfaces that feel alive, intuitive, and effortlessly premium."
+              className="text-4xl sm:text-5xl md:text-6xl font-display font-extrabold tracking-tight text-foreground max-w-4xl leading-[1.1]"
+              baseOpacity={0.15}
+              enableY={true}
+              enableBlur={true}
+            />
+          </div>
+
+          <div className="h-[200px]"></div>
+        </div>
+      </ComponentShowcase>
+    </div>
+  );
+}
+
+function AsciiTextContent() {
+  return (
+    <div className="animate-fade-in">
+      <div className="inline-flex items-center gap-2 rounded-full bg-ion-500/[0.08] border border-ion-500/[0.15] px-3 py-1 mb-4">
+        <Sparkles className="w-3.5 h-3.5 text-ion-400" />
+        <span className="text-[11px] font-semibold text-ion-400 uppercase tracking-wider">New</span>
+      </div>
+      <h1 className="font-display text-3xl sm:text-4xl font-bold mb-4 tracking-tight">ASCII Reveal Text</h1>
+      <p className="text-base sm:text-lg text-muted-foreground mb-8 max-w-2xl">
+        A block of constantly shifting ASCII and binary characters that parts to reveal a hidden message on hover.
+      </p>
+
+      <ComponentShowcase
+        code={`import { AsciiText } from "@/components/ui/ascii-text"
+
+export default function AsciiDemo() {
+  return (
+    <div className="flex flex-col gap-12">
+      <AsciiText 
+        text="SYSTEM OVERRIDE" 
+        rows={11} 
+        characters="01" 
+      />
+      <AsciiText 
+        text="ACCESS PROTOCOL" 
+        rows={7} 
+        characters="ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890!@#$%^&*" 
+      />
+    </div>
+  )
+}`}
+      >
+        <div className="w-full max-w-3xl flex flex-col gap-16 p-8 bg-background/40 border border-border/50 rounded-xl backdrop-blur-sm overflow-hidden">
+          <div>
+            <div className="text-xs font-semibold text-muted-foreground uppercase tracking-widest mb-6">Hover to Reveal (Binary)</div>
+            <div className="bg-black/40 border border-white/5 rounded-lg py-12 flex justify-center shadow-xl">
+              <AsciiText 
+                text="SYSTEM OVERRIDE" 
+                rows={11} 
+                characters="01" 
+              />
+            </div>
+          </div>
+
+          <div>
+            <div className="text-xs font-semibold text-muted-foreground uppercase tracking-widest mb-6">Hover to Reveal (ASCII Symbols)</div>
+            <div className="bg-black/40 border border-white/5 rounded-lg py-12 flex justify-center shadow-xl">
+              <AsciiText 
+                text="ACCESS PROTOCOL" 
+                rows={7} 
+                characters="ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890!@#$%^&*" 
+              />
+            </div>
+          </div>
+        </div>
+      </ComponentShowcase>
+    </div>
+  );
+}
+
+function CalendarContent() {
+  const [date, setDate] = React.useState<Date | undefined>(new Date());
+
+  return (
+    <div className="animate-fade-in">
+      <div className="inline-flex items-center gap-2 rounded-full bg-ion-500/[0.08] border border-ion-500/[0.15] px-3 py-1 mb-4">
+        <Sparkles className="w-3.5 h-3.5 text-ion-400" />
+        <span className="text-[11px] font-semibold text-ion-400 uppercase tracking-wider">New</span>
+      </div>
+      <h1 className="font-display text-3xl sm:text-4xl font-bold mb-4 tracking-tight">Calendar</h1>
+      <p className="text-base sm:text-lg text-muted-foreground mb-8 max-w-2xl">
+        A sleek and highly customizable calendar component. Completely native, lightweight, and built without heavy date libraries.
+      </p>
+
+      <ComponentShowcase
+        code={`import { Calendar } from "@/components/ui/calendar"
+import { useState } from "react"
+
+export default function CalendarDemo() {
+  const [date, setDate] = useState<Date | undefined>(new Date())
+
+  return (
+    <Calendar
+      selected={date}
+      onSelect={setDate}
+      className="mx-auto"
+    />
+  )
+}`}
+      >
+        <div className="flex flex-col items-center justify-center p-10 min-h-[400px]">
+          <Calendar
+            selected={date}
+            onSelect={setDate}
+            className="w-full max-w-[340px]"
+          />
+          <div className="mt-8 text-sm text-muted-foreground font-mono">
+            Selected: <span className="text-foreground font-semibold">{date ? date.toDateString() : "None"}</span>
+          </div>
+        </div>
+      </ComponentShowcase>
+    </div>
+  );
+}
+
 export default function ComponentsPage() {
   const [activeSection, setActiveSection] = useState("glassy-text");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -1369,6 +1650,10 @@ export default function ComponentsPage() {
       case "custom-cursor": return <CustomCursorContent />;
       case "glassy-text": return <GlassyTextContent />;
       case "text-highlighter": return <TextHighlighterContent />;
+      case "decrypted-text": return <DecryptedTextContent />;
+      case "scroll-reveal-text": return <ScrollRevealTextContent />;
+      case "ascii-text": return <AsciiTextContent />;
+      case "calendar": return <CalendarContent />;
       case "spotlight-card": return <SpotlightCardContent />;
       case "magnetic-element": return <MagneticElementContent />;
       case "aurora-background": return <AuroraBackgroundContent />;
@@ -1405,30 +1690,39 @@ export default function ComponentsPage() {
         {/* Sidebar */}
         <div className="hidden lg:block w-72 border-r border-border/40 bg-background/40 backdrop-blur-3xl overflow-y-auto shrink-0 fixed top-16 bottom-0 z-40">
           <div className="p-6">
-            <h4 className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground mb-4">Components</h4>
-            <div className="space-y-0.5">
-              {componentSections.map((section) => {
-                const Icon = section.icon;
-                const isActive = activeSection === section.id;
-                return (
-                  <button
-                    key={section.id}
-                    onClick={() => setActiveSection(section.id)}
-                    className={cn(
-                      "w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 group",
-                      isActive 
-                        ? "bg-ion-500/10 text-ion-400 font-semibold" 
-                        : "text-muted-foreground hover:bg-accent/50 hover:text-foreground"
-                    )}
-                  >
-                    <Icon className={cn("w-4 h-4 transition-colors duration-200", isActive ? "text-ion-400" : "text-muted-foreground group-hover:text-foreground/70")} />
-                    {section.label}
-                    {["custom-cursor", "glassy-text", "text-highlighter", "spotlight-card", "magnetic-element"].includes(section.id) && (
-                      <span className="ml-auto text-[9px] uppercase tracking-wider font-bold bg-ion-500/20 text-ion-400 px-1.5 py-0.5 rounded-sm">New</span>
-                    )}
-                  </button>
-                );
-              })}
+            <div className="space-y-8">
+              {componentCategories.map((category) => (
+                <div key={category.title}>
+                  <h4 className="text-[13px] font-semibold text-muted-foreground/80 mb-3 px-4">{category.title}</h4>
+                  <div className="space-y-0.5 relative before:absolute before:inset-y-1 before:left-[19px] before:w-[1px] before:bg-border/50">
+                    {category.items.map((section) => {
+                      const isActive = activeSection === section.id;
+                      return (
+                        <button
+                          key={section.id}
+                          onClick={() => setActiveSection(section.id)}
+                          className={cn(
+                            "w-full flex items-center px-4 py-2 text-sm font-medium transition-all duration-200 group relative",
+                            isActive 
+                              ? "text-foreground font-semibold" 
+                              : "text-muted-foreground hover:text-foreground"
+                          )}
+                        >
+                          {isActive && (
+                            <span className="absolute left-[18.5px] top-1/2 -translate-y-1/2 w-[2px] h-5 bg-ion-500 rounded-full" />
+                          )}
+                          <span className="ml-5 flex items-center gap-2">
+                            {section.label}
+                            {["custom-cursor", "glassy-text", "text-highlighter", "spotlight-card", "magnetic-element", "decrypted-text"].includes(section.id) && (
+                              <span className="text-[9px] uppercase tracking-wider font-bold bg-ion-500/20 text-ion-400 px-1.5 py-0.5 rounded-sm">New</span>
+                            )}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -1448,29 +1742,39 @@ export default function ComponentsPage() {
         {mobileMenuOpen && (
           <div className="lg:hidden fixed inset-0 z-40 bg-background/80 backdrop-blur-xl animate-fade-in">
             <div className="flex flex-col h-full pt-20 px-6 pb-24 overflow-y-auto">
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-4">Components</h4>
-              <div className="space-y-1">
-                {componentSections.map((section) => {
-                  const Icon = section.icon;
-                  return (
-                    <button
-                      key={section.id}
-                      onClick={() => {
-                        setActiveSection(section.id);
-                        setMobileMenuOpen(false);
-                      }}
-                      className={cn(
-                        "w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200",
-                        activeSection === section.id 
-                          ? "bg-ion-500/10 text-ion-400 border border-ion-500/20" 
-                          : "text-muted-foreground hover:bg-accent hover:text-foreground border border-transparent"
-                      )}
-                    >
-                      <Icon className={cn("w-4 h-4", activeSection === section.id ? "text-ion-400" : "text-muted-foreground")} />
-                      {section.label}
-                    </button>
-                  );
-                })}
+              <div className="space-y-8">
+                {componentCategories.map((category) => (
+                  <div key={category.title}>
+                    <h4 className="text-sm font-semibold text-muted-foreground/80 mb-3 px-4">{category.title}</h4>
+                    <div className="space-y-1 relative before:absolute before:inset-y-1 before:left-[19px] before:w-[1px] before:bg-border/50">
+                      {category.items.map((section) => {
+                        const isActive = activeSection === section.id;
+                        return (
+                          <button
+                            key={section.id}
+                            onClick={() => {
+                              setActiveSection(section.id);
+                              setMobileMenuOpen(false);
+                            }}
+                            className={cn(
+                              "w-full flex items-center px-4 py-3 text-base font-medium transition-all duration-200 group relative",
+                              isActive 
+                                ? "text-foreground font-semibold" 
+                                : "text-muted-foreground hover:text-foreground"
+                            )}
+                          >
+                            {isActive && (
+                              <span className="absolute left-[18.5px] top-1/2 -translate-y-1/2 w-[2px] h-6 bg-ion-500 rounded-full" />
+                            )}
+                            <span className="ml-5 flex items-center gap-2">
+                              {section.label}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
