@@ -63,8 +63,6 @@ export function DecryptedText({
           continue;
         }
 
-        // Calculate when this specific character should lock
-        // Sequential mode delays the lock iteration based on the character's index
         const lockIteration = sequential ? (i * 1.5) + maxIterations : maxIterations;
 
         if (iteration >= lockIteration) {
@@ -88,14 +86,12 @@ export function DecryptedText({
     }, speed);
   }, [text, speed, maxIterations, sequential, isAnimating, getRandomChar, onComplete]);
 
-  // Cleanup on unmount
   useEffect(() => {
     return () => {
       if (intervalRef.current) clearInterval(intervalRef.current);
     };
   }, []);
 
-  // Mount trigger
   useEffect(() => {
     if (animateOn === "mount" && !hasAnimated) {
       const timer = setTimeout(() => animate(), 200);
@@ -103,7 +99,6 @@ export function DecryptedText({
     }
   }, [animateOn, hasAnimated, animate]);
 
-  // IntersectionObserver trigger
   useEffect(() => {
     if (animateOn !== "view" || hasAnimated) return;
 
@@ -125,10 +120,8 @@ export function DecryptedText({
 
   const handleMouseEnter = () => {
     if (animateOn === "hover") {
-      // Reset and replay
       setHasAnimated(false);
       setDisplayText(text.replace(/[^\s]/g, " "));
-      // Small delay before animating so the blank state is visible
       setTimeout(() => animate(), 50);
     }
   };

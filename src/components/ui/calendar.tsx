@@ -25,7 +25,6 @@ export function Calendar({
 
   const days = [];
   
-  // Previous month padding
   for (let i = firstDayOfMonth - 1; i >= 0; i--) {
     days.push({
       date: new Date(month.getFullYear(), month.getMonth() - 1, daysInPrevMonth - i),
@@ -33,7 +32,6 @@ export function Calendar({
     });
   }
 
-  // Current month
   for (let i = 1; i <= daysInMonth; i++) {
     days.push({
       date: new Date(month.getFullYear(), month.getMonth(), i),
@@ -41,7 +39,6 @@ export function Calendar({
     });
   }
 
-  // Next month padding (to complete the 42-cell grid)
   const remainingCells = 42 - days.length;
   for (let i = 1; i <= remainingCells; i++) {
     days.push({

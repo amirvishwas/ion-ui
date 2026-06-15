@@ -22,18 +22,17 @@ export function AsciiText({
   rows = 11,
   characters = "01",
   animate = true,
-}: AsciiTextProps) {
+  revealColor = "text-ion-400 drop-shadow-[0_0_10px_rgba(124,107,241,0.8)]",
+}: AsciiTextProps & { revealColor?: string }) {
   const [matrix, setMatrix] = useState<string[]>([]);
   const [isHovered, setIsHovered] = useState(false);
   const [revealedIndices, setRevealedIndices] = useState<Set<number>>(new Set());
   
-  // Calculate columns based on text length to ensure it fits nicely with padding
-  const cols = Math.max(text.length + 20, 40);
+  const cols = Math.max(text.length + 40, 60);
   
   const textRow = Math.floor(rows / 2);
   const textCol = Math.floor((cols - text.length) / 2);
 
-  // Initialize and animate matrix
   useEffect(() => {
     const updateMatrix = () => {
       const newMatrix: string[] = [];
@@ -55,10 +54,8 @@ export function AsciiText({
     }
   }, [rows, cols, characters, animate]);
 
-  // Handle reveal animation
   useEffect(() => {
     if (isHovered) {
-      // Sequentially reveal characters
       const interval = setInterval(() => {
         setRevealedIndices((prev) => {
           if (prev.size >= text.length) {
@@ -69,7 +66,7 @@ export function AsciiText({
           next.add(prev.size);
           return next;
         });
-      }, 40); // speed of reveal per character
+      }, 40);
       return () => clearInterval(interval);
     } else {
       setRevealedIndices(new Set());
@@ -79,7 +76,7 @@ export function AsciiText({
   return (
     <div 
       className={cn(
-        "relative flex items-center justify-center overflow-hidden", 
+        "relative flex items-center justify-center overflow-hidden w-full", 
         className
       )}
       onMouseEnter={() => setIsHovered(true)}
@@ -87,9 +84,8 @@ export function AsciiText({
       onTouchStart={() => setIsHovered(true)}
       onTouchEnd={() => setIsHovered(false)}
     >
-      <div className="font-mono text-sm leading-none tracking-[0.15em] sm:tracking-[0.2em] cursor-default select-none text-center">
+      <div className="font-mono leading-none tracking-[0.15em] sm:tracking-[0.2em] cursor-default select-none text-center transition-transform duration-500 hover:scale-105">
         {matrix.map((rowStr, i) => {
-          // Render the row that contains the target text
           if (i === textRow) {
             const pre = rowStr.substring(0, textCol);
             const post = rowStr.substring(textCol + text.length);
@@ -100,8 +96,6 @@ export function AsciiText({
                 <span className="flex">
                   {text.split("").map((char, j) => {
                     const isRevealed = revealedIndices.has(j);
-                    // Support spaces in the target text by just rendering them transparently
-                    // or keeping them empty. We'll render the space character normally.
                     const displayChar = char === " " 
                       ? " " 
                       : (isRevealed ? char : rowStr[textCol + j]);
@@ -112,7 +106,7 @@ export function AsciiText({
                         className={cn(
                           "transition-colors duration-100",
                           isRevealed && char !== " "
-                            ? "text-ion-400 font-bold drop-shadow-[0_0_10px_rgba(124,107,241,0.8)]" 
+                            ? revealColor
                             : "text-muted-foreground/20"
                         )}
                       >
@@ -126,7 +120,6 @@ export function AsciiText({
             );
           }
 
-          // Render normal rows
           return (
             <div key={i} className="text-muted-foreground/20 whitespace-nowrap">
               {rowStr}

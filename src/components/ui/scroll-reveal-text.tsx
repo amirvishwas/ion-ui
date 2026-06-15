@@ -26,7 +26,6 @@ export function ScrollRevealText({
 }: ScrollRevealTextProps) {
   const container = useRef<HTMLParagraphElement>(null);
   
-  // Track the scroll progress of this component relative to the viewport
   const { scrollYProgress } = useScroll({
     target: container,
     offset: ["start 85%", "end 50%"],
@@ -42,10 +41,8 @@ export function ScrollRevealText({
         return (
           <span key={i} className="flex">
             {word.split("").map((char, j) => {
-              // Calculate the range over which this specific character should animate.
-              // We use overlapping ranges to make the animation feel more fluid.
               const start = charIndex / totalChars;
-              const end = start + 1.5 / totalChars; // slight overlap
+              const end = start + 1.5 / totalChars;
               charIndex++;
 
               return (
@@ -61,7 +58,6 @@ export function ScrollRevealText({
                 </Character>
               );
             })}
-            {/* Add a space between words, but don't animate the space itself */}
             {i < words.length - 1 && <span className="inline-block w-[0.3em]">&nbsp;</span>}
           </span>
         );
@@ -83,7 +79,6 @@ function Character({ children, progress, range, baseOpacity, enableY, enableBlur
   const opacity = useTransform(progress, range, [baseOpacity, 1]);
   const y = useTransform(progress, range, [enableY ? 10 : 0, 0]);
   
-  // Transform strings directly for CSS filter
   const blurValue = useTransform(progress, range, [enableBlur ? 8 : 0, 0]);
   const filter = useTransform(blurValue, (v) => `blur(${v}px)`);
 

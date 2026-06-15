@@ -5,11 +5,8 @@ import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 interface CustomCursorProps {
-  /** Primary accent color — defaults to ion purple */
   accentColor?: string;
-  /** Whether to hide the default cursor globally — defaults to true */
   hideDefault?: boolean;
-  /** Additional className */
   className?: string;
 }
 

@@ -28,6 +28,7 @@ import { AnimatedStepper } from "@/components/ui/stepper";
 import { DecryptedText } from "@/components/ui/decrypted-text";
 import { ScrollRevealText } from "@/components/ui/scroll-reveal-text";
 import { AsciiText } from "@/components/ui/ascii-text";
+import { AnimatedTerminal } from "@/components/ui/animated-terminal";
 import { Calendar } from "@/components/ui/calendar";
 import {
   Zap, Search, Bell, Settings, Mail, User, AlertCircle, CheckCircle, Info,
@@ -78,6 +79,7 @@ const componentCategories: ComponentCategory[] = [
       { id: "custom-cursor", label: "Custom Cursor", icon: MousePointer2 },
       { id: "magnetic-element", label: "Magnetic Element", icon: Navigation },
       { id: "stepper", label: "Stepper", icon: Layers },
+      { id: "animated-terminal", label: "Terminal", icon: Code2 },
     ]
   },
   {
@@ -1556,40 +1558,98 @@ export default function AsciiDemo() {
     <div className="flex flex-col gap-12">
       <AsciiText 
         text="SYSTEM OVERRIDE" 
-        rows={11} 
+        rows={15} 
         characters="01" 
+        className="text-lg md:text-xl"
+        revealColor="text-green-500 drop-shadow-[0_0_12px_rgba(34,197,94,0.8)]"
       />
       <AsciiText 
         text="ACCESS PROTOCOL" 
-        rows={7} 
+        rows={15} 
         characters="ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890!@#$%^&*" 
+        className="text-lg md:text-xl"
       />
     </div>
   )
 }`}
       >
-        <div className="w-full max-w-3xl flex flex-col gap-16 p-8 bg-background/40 border border-border/50 rounded-xl backdrop-blur-sm overflow-hidden">
+        <div className="w-full max-w-4xl flex flex-col gap-16 p-8 bg-background/40 border border-border/50 rounded-xl backdrop-blur-sm overflow-hidden">
           <div>
-            <div className="text-xs font-semibold text-muted-foreground uppercase tracking-widest mb-6">Hover to Reveal (Binary)</div>
-            <div className="bg-black/40 border border-white/5 rounded-lg py-12 flex justify-center shadow-xl">
+            <div className="text-xs font-semibold text-muted-foreground uppercase tracking-widest mb-6">Hover to Reveal (Matrix Green)</div>
+            <div className="bg-black border border-white/10 rounded-lg py-16 flex justify-center shadow-2xl overflow-hidden">
               <AsciiText 
                 text="SYSTEM OVERRIDE" 
-                rows={11} 
+                rows={15} 
                 characters="01" 
+                className="text-lg md:text-xl"
+                revealColor="text-green-500 drop-shadow-[0_0_12px_rgba(34,197,94,0.8)]"
               />
             </div>
           </div>
 
           <div>
-            <div className="text-xs font-semibold text-muted-foreground uppercase tracking-widest mb-6">Hover to Reveal (ASCII Symbols)</div>
-            <div className="bg-black/40 border border-white/5 rounded-lg py-12 flex justify-center shadow-xl">
+            <div className="text-xs font-semibold text-muted-foreground uppercase tracking-widest mb-6">Hover to Reveal (Neon Purple)</div>
+            <div className="bg-black border border-white/10 rounded-lg py-16 flex justify-center shadow-2xl overflow-hidden">
               <AsciiText 
                 text="ACCESS PROTOCOL" 
-                rows={7} 
+                rows={15} 
                 characters="ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890!@#$%^&*" 
+                className="text-lg md:text-xl"
               />
             </div>
           </div>
+        </div>
+      </ComponentShowcase>
+    </div>
+  );
+}
+
+function AnimatedTerminalContent() {
+  return (
+    <div className="animate-fade-in">
+      <div className="inline-flex items-center gap-2 rounded-full bg-ion-500/[0.08] border border-ion-500/[0.15] px-3 py-1 mb-4">
+        <Sparkles className="w-3.5 h-3.5 text-ion-400" />
+        <span className="text-[11px] font-semibold text-ion-400 uppercase tracking-wider">New</span>
+      </div>
+      <h1 className="font-display text-3xl sm:text-4xl font-bold mb-4 tracking-tight">Animated Terminal</h1>
+      <p className="text-base sm:text-lg text-muted-foreground mb-8 max-w-2xl">
+        A highly detailed, animated pseudo-terminal component. Perfect for showcasing CLI tools, commands, or adding a developer aesthetic to your landing pages.
+      </p>
+
+      <ComponentShowcase
+        code={`import { AnimatedTerminal } from "@/components/ui/animated-terminal"
+
+export default function TerminalDemo() {
+  return (
+    <AnimatedTerminal
+      title="ion-ui - bash"
+      lines={[
+        { text: "npx create-ion-app@latest my-app", isCommand: true, delay: 500, typingSpeed: 30 },
+        { text: "Creating a new ion-ui app in ./my-app", delay: 400 },
+        { text: "Installing dependencies...", delay: 800 },
+        { text: "added 142 packages in 1.2s", className: "text-green-500", delay: 200 },
+        { text: "npm run dev", isCommand: true, delay: 1000, typingSpeed: 40 },
+        { text: "ready - started server on 0.0.0.0:3000", className: "text-blue-400", delay: 600 }
+      ]}
+    />
+  )
+}`}
+      >
+        <div className="flex flex-col p-6 sm:p-10 w-full max-w-3xl mx-auto">
+          <AnimatedTerminal
+            title="bash - installation"
+            className="w-full"
+            lines={[
+              { text: "npm install @ion-ui/react", isCommand: true, delay: 500, typingSpeed: 40 },
+              { text: "Resolving packages...", delay: 600, className: "text-muted-foreground" },
+              { text: "Fetching dependencies...", delay: 400, className: "text-muted-foreground" },
+              { text: "added 124 packages, and audited 125 packages in 0.8s", className: "text-green-500", delay: 300 },
+              { text: "ion-ui init", isCommand: true, delay: 1200, typingSpeed: 50 },
+              { text: "Initializing project configuration...", delay: 600, className: "text-muted-foreground" },
+              { text: "Success! ion-ui configuration written to components.json", className: "text-ion-400 drop-shadow-[0_0_8px_rgba(124,107,241,0.5)]", delay: 400 }
+            ]}
+          />
+          <p className="text-xs text-muted-foreground mt-6 text-center">Click the terminal to restart the animation</p>
         </div>
       </ComponentShowcase>
     </div>
@@ -1653,6 +1713,7 @@ export default function ComponentsPage() {
       case "decrypted-text": return <DecryptedTextContent />;
       case "scroll-reveal-text": return <ScrollRevealTextContent />;
       case "ascii-text": return <AsciiTextContent />;
+      case "animated-terminal": return <AnimatedTerminalContent />;
       case "calendar": return <CalendarContent />;
       case "spotlight-card": return <SpotlightCardContent />;
       case "magnetic-element": return <MagneticElementContent />;
