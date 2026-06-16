@@ -30,6 +30,7 @@ import { ScrollRevealText } from "@/components/ui/scroll-reveal-text";
 import { AsciiText } from "@/components/ui/ascii-text";
 import { AnimatedTerminal } from "@/components/ui/animated-terminal";
 import { Calendar } from "@/components/ui/calendar";
+import { DotMatrixBackground } from "@/components/ui/dot-matrix-background";
 import {
   Zap, Search, Bell, Settings, Mail, User, AlertCircle, CheckCircle, Info,
   Code2, Copy, Check, ChevronRight, Sparkles, Layers, Github, RefreshCw, BarChart3, Heart, MousePointerClick, LayoutDashboard, Users, CreditCard, LogOut, Menu, X, Stars, Maximize2, Minimize2, Navigation, Palette, Type, Highlighter, MousePointer2
@@ -62,6 +63,7 @@ const componentCategories: ComponentCategory[] = [
       { id: "aurora-background", label: "Aurora BG", icon: Stars },
       { id: "molecules-bg", label: "Molecules BG", icon: Maximize2 },
       { id: "space-background", label: "Space BG", icon: Stars },
+      { id: "dot-matrix-bg", label: "Dot Matrix BG", icon: Layers },
     ]
   },
   {
@@ -661,12 +663,8 @@ function AuroraBackgroundContent() {
               </div>
 
               <div className="absolute inset-0 flex flex-col items-center justify-center px-6 gap-6">
-                <div className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/20 bg-white/5 backdrop-blur-sm">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  <span className="text-white/70 text-xs font-medium tracking-wide">Live canvas animation</span>
-                </div>
                 <h2 className="text-5xl md:text-6xl font-bold text-white tracking-tight text-center leading-tight drop-shadow-lg">
-                  Discover<br />the Aurora
+                  aurora
                 </h2>
               </div>
             </AuroraBackground>
@@ -1701,6 +1699,65 @@ export default function CalendarDemo() {
   );
 }
 
+function DotMatrixBackgroundContent() {
+  return (
+    <div className="animate-fade-in">
+      <div className="inline-flex items-center gap-2 rounded-full bg-ion-500/[0.08] border border-ion-500/[0.15] px-3 py-1 mb-4">
+        <Sparkles className="w-3.5 h-3.5 text-ion-400" />
+        <span className="text-[11px] font-semibold text-ion-400 uppercase tracking-wider">New</span>
+      </div>
+      <h1 className="font-display text-3xl sm:text-4xl font-bold mb-4 tracking-tight">Dot Matrix Background</h1>
+      <p className="text-base sm:text-lg text-muted-foreground mb-8 max-w-2xl">
+        A premium LED/halftone style background. Features drifting gradient orbs behind a crisp dot matrix mask, with dynamic mouse tracking.
+      </p>
+
+      <ComponentShowcase
+        code={`import { DotMatrixBackground } from "@/components/ui/dot-matrix-background"
+
+export default function DotMatrixDemo() {
+  return (
+    <div className="w-full h-[500px] relative rounded-xl overflow-hidden">
+      <DotMatrixBackground
+        dotSize={3}
+        spacing={10}
+        glowColors={[
+          "rgba(255, 255, 255, 0.6)",
+          "rgba(124, 107, 241, 0.4)",
+          "rgba(255, 255, 255, 0.4)"
+        ]}
+      >
+        <div className="absolute inset-0 flex items-center justify-center">
+          <h2 className="text-6xl font-extrabold text-white tracking-tighter flex items-center gap-2">
+            miracle<Sparkles className="w-10 h-10" />
+          </h2>
+        </div>
+      </DotMatrixBackground>
+    </div>
+  )
+}`}
+      >
+        <div className="w-full h-[600px] relative rounded-xl overflow-hidden border border-border/50">
+          <DotMatrixBackground
+            dotSize={2}
+            spacing={8}
+            glowColors={[
+              "rgba(255, 255, 255, 0.6)",
+              "rgba(124, 107, 241, 0.5)",
+              "rgba(255, 255, 255, 0.4)"
+            ]}
+          >
+            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+              <h2 className="text-5xl sm:text-7xl font-extrabold text-white tracking-tighter flex items-start drop-shadow-[0_0_15px_rgba(255,255,255,0.2)]">
+                miracle<Sparkles className="w-8 h-8 sm:w-12 sm:h-12 ml-1" />
+              </h2>
+            </div>
+          </DotMatrixBackground>
+        </div>
+      </ComponentShowcase>
+    </div>
+  );
+}
+
 export default function ComponentsPage() {
   const [activeSection, setActiveSection] = useState("glassy-text");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -1718,6 +1775,7 @@ export default function ComponentsPage() {
       case "spotlight-card": return <SpotlightCardContent />;
       case "magnetic-element": return <MagneticElementContent />;
       case "aurora-background": return <AuroraBackgroundContent />;
+      case "dot-matrix-bg": return <DotMatrixBackgroundContent />;
       case "molecules-bg": return <MoleculesBackgroundContent />;
       case "space-background": return <SpaceBackgroundContent />;
       case "buttons": return <ButtonsContent />;

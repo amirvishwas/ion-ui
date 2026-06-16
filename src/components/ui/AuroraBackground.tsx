@@ -81,7 +81,6 @@ export function AuroraBackground({
     let stars: Star[] = [];
     let noiseImg: HTMLCanvasElement | null = null;
     let vigImg:   HTMLCanvasElement | null = null;
-    let forestImg: HTMLCanvasElement | null = null;
     let horizonImg: HTMLCanvasElement | null = null;
     let lastPalette = stateRef.current.palette;
 
@@ -125,28 +124,6 @@ export function AuroraBackground({
       return tmp;
     }
 
-    function buildForest(w: number, h: number) {
-      const tmp = document.createElement("canvas");
-      tmp.width = w; tmp.height = h;
-      const tc = tmp.getContext("2d", { alpha: true })!;
-      tc.fillStyle = "#010d1f";
-      tc.beginPath();
-      tc.moveTo(0, h);
-      const tw = 14;
-      const baseY = h * 0.975;
-      for (let x = 0; x <= w + tw; x += tw) {
-        const height = 35 + Math.abs(Math.sin(x * 0.08 + 1.2)) * 28 + 12;
-        const peak = baseY - height;
-        tc.lineTo(x, peak);
-        tc.lineTo(x + tw * 0.5, peak - 8 - Math.abs(Math.sin(x * 0.15)) * 6);
-        tc.lineTo(x + tw, peak);
-      }
-      tc.lineTo(w, h);
-      tc.closePath();
-      tc.fill();
-      return tmp;
-    }
-
     function buildHorizonGlow(w: number, h: number, pal: Palette) {
       const tmp = document.createElement("canvas");
       tmp.width = w; tmp.height = h;
@@ -173,7 +150,6 @@ export function AuroraBackground({
       initStars(W, H);
       noiseImg   = buildNoise(W, H);
       vigImg     = buildVignette(W, H);
-      forestImg  = buildForest(W, H);
       horizonImg = buildHorizonGlow(W, H, stateRef.current.palette);
     }
 
@@ -249,23 +225,6 @@ export function AuroraBackground({
       ctx.restore();
     }
 
-    function drawReflection() {
-      const { palette: pal } = stateRef.current;
-      ctx.save();
-      ctx.globalCompositeOperation = "screen";
-      
-      const colors = REFLECTION_COLORS[pal as Palette];
-      colors.forEach((c, i) => {
-        const xOff = W * (0.1 + i * 0.2) + Math.sin(t * 0.05 + i) * W * 0.03;
-        const g = ctx.createRadialGradient(xOff, H * 0.975, 0, xOff, H * 0.975, W * 0.12);
-        g.addColorStop(0, c.inner);
-        g.addColorStop(1, c.outer);
-        ctx.fillStyle = g;
-        ctx.fillRect(0, H * 0.94, W, H * 0.06);
-      });
-      ctx.restore();
-    }
-
     function frame() {
       t += 0.006 * stateRef.current.speed;
 
@@ -302,12 +261,6 @@ export function AuroraBackground({
 
       ctx.globalCompositeOperation = "source-over";
       ctx.globalAlpha = 1;
-      
-      if (forestImg) {
-        ctx.drawImage(forestImg, 0, 0, W, H);
-      }
-      
-      drawReflection();
 
       rafRef.current = requestAnimationFrame(frame);
     }
