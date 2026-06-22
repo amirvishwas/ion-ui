@@ -19,6 +19,7 @@ import { AuroraBackground } from "@/components/ui/AuroraBackground";
 import { MoleculesBackground } from "@/components/ui/molecules-bg";
 import { TiltedMarquee } from "@/components/ui/cardsmarquee";
 import { SpotlightCard } from "@/components/ui/spotlight-card";
+import { GlassCard } from "@/components/ui/glass-card";
 import { MagneticElement } from "@/components/ui/magnetic-element";
 import { GlassyText } from "@/components/ui/glassy-text";
 import { TextHighlighter, YellowHighlighter, PinkHighlighter, GreenHighlighter, IonHighlighter } from "@/components/ui/text-highlighter";
@@ -69,6 +70,7 @@ const componentCategories: ComponentCategory[] = [
   {
     title: "Cards & Layouts",
     items: [
+      { id: "glass-card", label: "Glass Card", icon: Layers },
       { id: "spotlight-card", label: "Spotlight Card", icon: Layers },
       { id: "cards", label: "Card", icon: Layers },
       { id: "tilted-marquee", label: "Cards Marquee", icon: Layers },
@@ -441,6 +443,99 @@ export default function TextHighlighterDemo() {
           </p>
         </div>
       </ComponentShowcase>
+    </div>
+  );
+}
+
+function GlassCardContent() {
+  const [size, setSize] = useState<"sm" | "md" | "lg">("md");
+  const [customWidth, setCustomWidth] = useState<number | undefined>(undefined);
+  const [variant, setVariant] = useState<"3d" | "2d">("3d");
+
+  return (
+    <div className="animate-fade-in">
+      <div className="inline-flex items-center gap-2 rounded-full bg-ion-500/[0.08] border border-ion-500/[0.15] px-3 py-1 mb-4">
+        <Sparkles className="w-3.5 h-3.5 text-ion-400" />
+        <span className="text-[11px] font-semibold text-ion-400 uppercase tracking-wider">New</span>
+      </div>
+      <h1 className="font-display text-3xl sm:text-4xl font-bold mb-4 tracking-tight">Glass Card</h1>
+      <p className="text-base sm:text-lg text-muted-foreground mb-8 max-w-2xl">
+        A highly realistic glass card featuring true physical refraction in WebGL, or an optimized lightweight CSS 2D backdrop-filter.
+      </p>
+
+      <ComponentShowcase
+        code={`import { GlassCard } from "@/components/ui/glass-card"\n\nexport default function GlassCardDemo() {\n  return (\n    <div className="h-[500px]">\n      <GlassCard size="${size}"${customWidth ? ` customWidth={${customWidth}}` : ""}${variant === "2d" ? ` variant="2d"` : ""}>\n        <h2 className="text-4xl font-bold mb-2">Glass</h2>\n        <p className="text-sm opacity-80">True physical refraction</p>\n      </GlassCard>\n    </div>\n  )\n}`}
+      >
+        <div className="w-full h-[500px]">
+          <GlassCard size={size} customWidth={customWidth} variant={variant}>
+            <h2 className="text-4xl font-bold mb-2 drop-shadow-md text-white">Glassmorphism</h2>
+            <p className="text-sm text-white/80 max-w-[200px] text-center drop-shadow-md">
+              {variant === "3d" ? "Highly realistic 3D glass card using MeshTransmissionMaterial" : "Optimized pure CSS glass card using backdrop-filter"}
+            </p>
+          </GlassCard>
+        </div>
+      </ComponentShowcase>
+
+      <div className="flex flex-col gap-6 mt-6 p-6 rounded-xl border border-border/40 bg-card/50">
+        
+        {/* Variant Toggle */}
+        <div className="flex items-center justify-between border-b border-border/40 pb-5">
+          <div>
+            <h3 className="text-sm font-semibold text-foreground">Rendering Mode</h3>
+            <p className="text-xs text-muted-foreground mt-1">
+              {variant === "3d" ? "High-fidelity WebGL 3D refraction" : "Lightweight CSS 2D backdrop filter"}
+            </p>
+          </div>
+          <div className="flex items-center gap-3 bg-background rounded-full px-3 py-2 border border-border/40 shadow-sm">
+            <span className={cn("text-xs font-semibold transition-colors", variant === "3d" ? "text-ion-500" : "text-muted-foreground")}>3D</span>
+            <Switch checked={variant === "2d"} onCheckedChange={(c) => setVariant(c ? "2d" : "3d")} />
+            <span className={cn("text-xs font-semibold transition-colors", variant === "2d" ? "text-ion-500" : "text-muted-foreground")}>2D</span>
+          </div>
+        </div>
+
+        <div>
+          <h3 className="text-sm font-semibold text-foreground mb-3">Card Size Preset</h3>
+          <div className="flex flex-wrap gap-3">
+            {(["sm", "md", "lg"] as const).map((s) => (
+              <button
+                key={s}
+                onClick={() => {
+                  setSize(s);
+                  setCustomWidth(undefined); // Reset custom width when clicking preset
+                }}
+                className={cn(
+                  "px-4 py-2 text-xs font-medium rounded-lg transition-all",
+                  size === s && customWidth === undefined
+                    ? "bg-ion-500 text-white shadow-md shadow-ion-500/20" 
+                    : "bg-muted/50 text-muted-foreground hover:bg-muted hover:text-foreground"
+                )}
+              >
+                {s.toUpperCase()}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="border-t border-border/40 pt-4">
+          <div className="flex items-center justify-between mb-3">
+            <h3 className="text-sm font-semibold text-foreground">Custom Width Overlay</h3>
+            <span className="text-xs text-muted-foreground font-mono">{customWidth ? customWidth.toFixed(1) : "Auto"}</span>
+          </div>
+          <input 
+            type="range" 
+            min="1.5" 
+            max="6.0" 
+            step="0.1" 
+            value={customWidth ?? (size === "sm" ? 2.0 : size === "md" ? 2.8 : 3.8)} 
+            onChange={(e) => setCustomWidth(parseFloat(e.target.value))}
+            className="w-full h-2 bg-muted rounded-lg appearance-none cursor-pointer accent-ion-500"
+          />
+          <div className="flex justify-between mt-2">
+            <span className="text-xs text-muted-foreground">Narrow</span>
+            <span className="text-xs text-muted-foreground">Wide</span>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
@@ -1772,6 +1867,7 @@ export default function ComponentsPage() {
       case "ascii-text": return <AsciiTextContent />;
       case "animated-terminal": return <AnimatedTerminalContent />;
       case "calendar": return <CalendarContent />;
+      case "glass-card": return <GlassCardContent />;
       case "spotlight-card": return <SpotlightCardContent />;
       case "magnetic-element": return <MagneticElementContent />;
       case "aurora-background": return <AuroraBackgroundContent />;
