@@ -1,7 +1,14 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useMemo } from "react";
 import Link from "next/link";
+import { Canvas, useFrame } from "@react-three/fiber";
+import * as THREE from "three";
+import {
+  motion,
+  useInView,
+  AnimatePresence,
+} from "framer-motion";
 import { Button } from "@/components/ui/button";
 import {
   Zap,
@@ -17,45 +24,84 @@ import {
   Puzzle,
   Sparkles,
   Terminal,
-  MousePointerClick,
 } from "lucide-react";
+import { useTheme } from "@/components/theme-provider";
+import { StringBackground } from "@/components/ui/string-background";
+
+const smooth = [0.25, 0.4, 0.25, 1] as const;
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 28 },
+  visible: (d: number = 0) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.7, delay: d, ease: smooth },
+  }),
+};
+
+const staggerContainer = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.07, delayChildren: 0.1 } },
+};
+
+const wordPop = {
+  hidden: { opacity: 0, y: 24, filter: "blur(6px)" },
+  visible: {
+    opacity: 1,
+    y: 0,
+    filter: "blur(0px)",
+    transition: { type: "spring" as const, damping: 22, stiffness: 120 },
+  },
+};
 
 const features = [
   {
     icon: Zap,
     title: "Zero Overhead",
-    description: "No runtime, no bundle bloat. Components are compiled into your app at build time.",
+    description:
+      "No runtime, no bundle bloat. Components compile directly into your app at build time.",
     accent: "from-amber-400 to-orange-500",
+    span: "md:col-span-4",
   },
   {
     icon: Palette,
     title: "Theme Everything",
-    description: "CSS variables drive the entire system. Swap palettes, radii, and typography in seconds.",
+    description:
+      "CSS variables drive the entire system. Swap palettes, radii, and typography in seconds.",
     accent: "from-pink-400 to-rose-500",
+    span: "md:col-span-2",
   },
   {
     icon: Shield,
     title: "Accessible First",
-    description: "WAI-ARIA patterns baked in. Keyboard navigation, focus management, screen reader tested.",
+    description:
+      "WAI-ARIA patterns baked in. Keyboard navigation, focus management, screen reader tested.",
     accent: "from-emerald-400 to-green-500",
+    span: "md:col-span-2",
   },
   {
     icon: Code2,
     title: "TypeScript Native",
-    description: "Precise generics, discriminated unions, and autocomplete that actually works.",
+    description:
+      "Precise generics, discriminated unions, and autocomplete that actually works.",
     accent: "from-blue-400 to-indigo-500",
+    span: "md:col-span-4",
   },
   {
     icon: Puzzle,
     title: "Composable",
-    description: "Primitives that snap together. Build complex layouts from simple, predictable pieces.",
+    description:
+      "Primitives that snap together. Build complex layouts from simple, predictable pieces.",
     accent: "from-violet-400 to-purple-500",
+    span: "md:col-span-3",
   },
   {
     icon: Gauge,
     title: "Battle Tested",
-    description: "Shipped in production across hundreds of apps. Trusted by teams who build seriously.",
+    description:
+      "Shipped in production across hundreds of apps. Trusted by teams who build seriously.",
     accent: "from-cyan-400 to-teal-500",
+    span: "md:col-span-3",
   },
 ];
 
@@ -74,25 +120,42 @@ const componentShowcase = [
   { name: "Select", category: "Forms", color: "bg-fuchsia-500/10 text-fuchsia-400 border-fuchsia-500/20" },
   { name: "Dropdown", category: "Overlay", color: "bg-sky-500/10 text-sky-400 border-sky-500/20" },
   { name: "Alert", category: "Feedback", color: "bg-red-500/10 text-red-400 border-red-500/20" },
-  { name: "Checkbox", category: "Forms", color: "bg-purple-500/10 text-purple-400 border-purple-500/20" },
+  { name: "Carousel", category: "Interactive", color: "bg-purple-500/10 text-purple-400 border-purple-500/20" },
+  { name: "String BG", category: "Backgrounds", color: "bg-fuchsia-500/10 text-fuchsia-400 border-fuchsia-500/20" },
 ];
 
-function useIntersection() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
+
+
+function AnimatedCounter({
+  target,
+  suffix = "",
+}: {
+  target: number;
+  suffix?: string;
+}) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const isInView = useInView(ref, { once: true, margin: "-80px" });
+  const [val, setVal] = useState(0);
+
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const obs = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setVisible(true);
-        obs.disconnect();
-      }
-    }, { threshold: 0.15 });
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, []);
-  return { ref, visible };
+    if (!isInView) return;
+    const duration = 2200;
+    const start = Date.now();
+    const tick = () => {
+      const p = Math.min((Date.now() - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - p, 4);
+      setVal(Math.round(eased * target));
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }, [isInView, target]);
+
+  return (
+    <span ref={ref}>
+      {val}
+      {suffix}
+    </span>
+  );
 }
 
 function TerminalBlock() {
@@ -102,7 +165,9 @@ function TerminalBlock() {
   useEffect(() => {
     const timers: NodeJS.Timeout[] = [];
     [0, 1, 2, 3].forEach((i) => {
-      timers.push(setTimeout(() => setLines((prev) => [...prev, i]), 300 + i * 500));
+      timers.push(
+        setTimeout(() => setLines((prev) => [...prev, i]), 400 + i * 600)
+      );
     });
     return () => timers.forEach(clearTimeout);
   }, []);
@@ -116,7 +181,7 @@ function TerminalBlock() {
   return (
     <div className="relative group">
       <div className="absolute -inset-px rounded-2xl bg-gradient-to-b from-ion-500/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-      <div className="relative rounded-2xl border border-border/60 bg-[#0a0a0b] shadow-2xl shadow-black/40 overflow-hidden">
+      <div className="relative rounded-2xl border border-border/60 bg-[#0a0a0b] shadow-2xl shadow-black/50 overflow-hidden">
         <div className="flex items-center justify-between px-4 py-3 border-b border-white/[0.06] bg-white/[0.02]">
           <div className="flex items-center gap-2">
             <div className="flex gap-1.5">
@@ -133,10 +198,14 @@ function TerminalBlock() {
             onClick={copyCommand}
             className="p-1.5 rounded-md hover:bg-white/[0.06] text-white/30 hover:text-white/60 transition-all duration-200"
           >
-            {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+            {copied ? (
+              <Check className="w-3.5 h-3.5 text-emerald-400" />
+            ) : (
+              <Copy className="w-3.5 h-3.5" />
+            )}
           </button>
         </div>
-        <div className="p-5 font-mono text-[13px] leading-relaxed min-h-[180px]">
+        <div className="p-5 font-mono text-[13px] leading-relaxed min-h-[160px]">
           {lines.includes(0) && (
             <div className="flex items-center gap-2 mb-1 animate-fade-in">
               <span className="text-ion-400">❯</span>
@@ -151,7 +220,9 @@ function TerminalBlock() {
           {lines.includes(2) && (
             <div className="flex items-center gap-2 mb-1 animate-fade-in">
               <span className="text-ion-400">❯</span>
-              <span className="text-white/90">npx ion-ui@latest add button card input</span>
+              <span className="text-white/90">
+                npx ion-ui@latest add button card input
+              </span>
             </div>
           )}
           {lines.includes(3) && (
@@ -159,7 +230,9 @@ function TerminalBlock() {
               <div className="w-4 h-4 rounded-full bg-emerald-500/20 flex items-center justify-center">
                 <Check className="w-2.5 h-2.5 text-emerald-400" />
               </div>
-              <span className="text-emerald-400/90 text-xs">Done. 3 components added to your project.</span>
+              <span className="text-emerald-400/90 text-xs">
+                Done. 3 components added to your project.
+              </span>
             </div>
           )}
         </div>
@@ -168,397 +241,622 @@ function TerminalBlock() {
   );
 }
 
-function ComponentShowcase() {
-  const { ref, visible } = useIntersection();
-  const [activeFilter, setActiveFilter] = useState("All");
-  const categories = ["All", ...Array.from(new Set(componentShowcase.map((c) => c.category)))];
-
-  const filtered = activeFilter === "All"
-    ? componentShowcase
-    : componentShowcase.filter((c) => c.category === activeFilter);
-
-  return (
-    <div ref={ref}>
-      <div className="flex items-center gap-2 mb-8 flex-wrap">
-        {categories.map((cat) => (
-          <button
-            key={cat}
-            onClick={() => setActiveFilter(cat)}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-300 border ${
-              activeFilter === cat
-                ? "bg-foreground text-background border-foreground shadow-lg"
-                : "bg-transparent text-muted-foreground border-border/50 hover:border-border hover:text-foreground"
-            }`}
-          >
-            {cat}
-          </button>
-        ))}
-      </div>
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
-        {filtered.map((comp, i) => (
-          <Link
-            href="/components"
-            key={comp.name}
-            className={`component-grid-item group relative px-4 py-3.5 rounded-xl border border-border/40 bg-card/50 hover:bg-card hover:border-border transition-all duration-400 cursor-pointer ${
-              visible ? "animate-fade-up" : "opacity-0"
-            }`}
-            style={{ animationDelay: `${i * 50}ms` }}
-          >
-            <div className="flex items-center gap-2.5">
-              <div className={`w-1.5 h-1.5 rounded-full ${comp.color.split(" ")[0].replace("/10", "")}`} />
-              <span className="text-sm font-medium text-foreground/90 group-hover:text-foreground transition-colors">
-                {comp.name}
-              </span>
-            </div>
-            <div className="mt-1 ml-4">
-              <span className="text-[10px] text-muted-foreground/60 uppercase tracking-wider font-medium">
-                {comp.category}
-              </span>
-            </div>
-          </Link>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function StatBlock({ value, label }: { value: string; label: string }) {
-  return (
-    <div className="text-center">
-      <div className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-foreground">{value}</div>
-      <div className="text-xs text-muted-foreground mt-1 font-medium uppercase tracking-wider">{label}</div>
-    </div>
-  );
-}
-
 export default function HomePage() {
-  const heroRef = useIntersection();
-  const featuresRef = useIntersection();
-  const codeRef = useIntersection();
-  const ctaRef = useIntersection();
+  const [activeFilter, setActiveFilter] = useState("All");
+  const categories = [
+    "All",
+    ...Array.from(new Set(componentShowcase.map((c) => c.category))),
+  ];
+  const filtered =
+    activeFilter === "All"
+      ? componentShowcase
+      : componentShowcase.filter((c) => c.category === activeFilter);
 
   return (
     <div className="relative overflow-hidden">
-      <div className="aurora-bg">
-        <div className="aurora-blob aurora-blob-1" />
-        <div className="aurora-blob aurora-blob-2" />
-        <div className="aurora-blob aurora-blob-3" />
+      {/* ─────────────── HERO ─────────────── */}
+      <section className="relative min-h-[100dvh] flex items-center justify-center overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <div className="absolute top-24 left-[15%] w-[500px] h-[500px] bg-violet-600/[0.07] rounded-full blur-[140px] pointer-events-none" />
+          <div className="absolute top-48 right-[10%] w-[400px] h-[400px] bg-fuchsia-500/[0.05] rounded-full blur-[130px] pointer-events-none" />
+          <div className="absolute bottom-0 left-[40%] w-[600px] h-[300px] bg-cyan-500/[0.04] rounded-full blur-[120px] pointer-events-none" />
+
+          <Canvas
+            camera={{ position: [0, 4, 10], fov: 50 }}
+            dpr={[1, 1.5]}
+            style={{ pointerEvents: "none" }}
+          >
+            <StringBackground />
+          </Canvas>
+        </div>
+
+        <div className="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-t from-background to-transparent z-[1]" />
+
+        <div className="relative z-10 mx-auto max-w-5xl px-6 text-center pt-28 pb-20">
+          <motion.div
+            initial={{ opacity: 0, y: 12, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.5, ease: smooth }}
+            className="inline-flex items-center gap-2 rounded-full bg-ion-500/[0.08] border border-ion-500/[0.15] px-4 py-1.5 mb-10"
+          >
+            <Sparkles className="w-3.5 h-3.5 text-ion-400" />
+            <span className="text-xs font-semibold text-ion-400 tracking-wide">
+              v1.0 — Now Available
+            </span>
+          </motion.div>
+
+          <motion.h1
+            variants={staggerContainer}
+            initial="hidden"
+            animate="visible"
+            className="font-display text-[clamp(2.6rem,7vw,5.2rem)] font-extrabold tracking-[-0.04em] leading-[1.05] mb-7"
+          >
+            {["Stop", "fighting"].map((w) => (
+              <motion.span
+                key={w}
+                variants={wordPop}
+                className="inline-block mr-[0.28em] text-foreground"
+              >
+                {w}
+              </motion.span>
+            ))}
+            <motion.span
+              variants={wordPop}
+              className="inline-block hero-gradient-text"
+            >
+              CSS.
+            </motion.span>
+            <br />
+            {["Start", "orchestrating"].map((w) => (
+              <motion.span
+                key={w}
+                variants={wordPop}
+                className="inline-block mr-[0.28em] text-foreground"
+              >
+                {w}
+              </motion.span>
+            ))}
+            <motion.span
+              variants={wordPop}
+              className="inline-block text-foreground"
+            >
+              physics.
+            </motion.span>
+          </motion.h1>
+
+          <motion.p
+            custom={0.55}
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+            className="text-lg sm:text-xl text-muted-foreground max-w-xl mx-auto leading-relaxed mb-12 font-light"
+          >
+            Copy-paste React primitives with built-in accessibility, complete
+            TypeScript coverage, and a design system that gets out of your way.
+          </motion.p>
+
+          <motion.div
+            custom={0.7}
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+            className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16"
+          >
+            <Button
+              size="lg"
+              asChild
+              className="w-full sm:w-auto h-12 px-8 font-semibold rounded-xl bg-gradient-to-r from-ion-500 to-ion-600 text-white shadow-xl shadow-ion-500/20 hover:shadow-ion-500/35 hover:from-ion-600 hover:to-ion-700 border-0 transition-all duration-300 group"
+            >
+              <Link
+                href="/components"
+                className="inline-flex items-center justify-center gap-2"
+              >
+                Browse Components
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+            </Button>
+
+            <Button
+              size="lg"
+              variant="outline"
+              asChild
+              className="w-full sm:w-auto h-12 px-8 font-semibold rounded-xl border-border/60 bg-background/50 backdrop-blur-sm hover:bg-accent/50 transition-all duration-300"
+            >
+              <a
+                href="https://github.com/amirvishwas/ion-ui"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center justify-center gap-2"
+              >
+                <Github className="h-5 w-5" />
+                Star on GitHub
+              </a>
+            </Button>
+          </motion.div>
+
+          <motion.div
+            custom={0.9}
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+            className="max-w-md mx-auto"
+          >
+            <TerminalBlock />
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ─────────────── STATS ─────────────── */}
+      <section className="relative py-14 border-y border-border/30 overflow-hidden">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-px bg-gradient-to-r from-transparent via-ion-500/30 to-transparent" />
+        <div className="mx-auto max-w-4xl px-6">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-8">
+            {[
+              { target: 30, suffix: "+", label: "Components" },
+              { target: 100, suffix: "%", label: "TypeScript" },
+              { target: 0, suffix: "kb", label: "Runtime", isZero: true },
+              { target: 0, suffix: "", label: "MIT License", isText: true },
+            ].map((s) => (
+              <div key={s.label} className="text-center">
+                <div className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
+                  {s.isText ? (
+                    "MIT"
+                  ) : s.isZero ? (
+                    "0kb"
+                  ) : (
+                    <AnimatedCounter target={s.target} suffix={s.suffix} />
+                  )}
+                </div>
+                <div className="text-xs text-muted-foreground mt-1.5 font-medium uppercase tracking-wider">
+                  {s.label}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ─────────────── FEATURES BENTO ─────────────── */}
+      <section className="py-24 lg:py-32">
+        <div className="mx-auto max-w-6xl px-6">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-100px" }}
+            variants={staggerContainer}
+            className="text-center mb-16"
+          >
+            <motion.h2
+              variants={fadeUp}
+              className="font-display font-bold text-2xl sm:text-3xl tracking-tight mb-3"
+            >
+              Why teams choose Ion
+            </motion.h2>
+            <motion.p
+              variants={fadeUp}
+              className="text-sm text-muted-foreground max-w-md mx-auto"
+            >
+              Engineered for real-world products, not toy demos.
+            </motion.p>
+          </motion.div>
+
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-60px" }}
+            variants={staggerContainer}
+            className="grid grid-cols-1 md:grid-cols-6 gap-4"
+          >
+            {features.map((f) => {
+              const Icon = f.icon;
+              return (
+                <motion.div
+                  key={f.title}
+                  variants={fadeUp}
+                  onMouseMove={(e) => {
+                    const r = e.currentTarget.getBoundingClientRect();
+                    e.currentTarget.style.setProperty(
+                      "--mx",
+                      `${e.clientX - r.left}px`
+                    );
+                    e.currentTarget.style.setProperty(
+                      "--my",
+                      `${e.clientY - r.top}px`
+                    );
+                  }}
+                  className={`${f.span} group relative p-7 rounded-2xl border border-border/40 bg-card/30 hover:bg-card/60 hover:border-border/60 transition-all duration-500 hover:-translate-y-1 overflow-hidden`}
+                >
+                  <div
+                    className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+                    style={{
+                      background:
+                        "radial-gradient(500px circle at var(--mx, 50%) var(--my, 50%), rgba(124, 58, 237, 0.06), transparent 40%)",
+                    }}
+                  />
+                  <div className="relative z-10">
+                    <div
+                      className={`w-11 h-11 rounded-xl bg-gradient-to-br ${f.accent} flex items-center justify-center mb-5 shadow-lg opacity-90 group-hover:opacity-100 transition-all duration-300 group-hover:scale-105`}
+                    >
+                      <Icon className="w-5 h-5 text-white" />
+                    </div>
+                    <h3 className="font-display font-bold text-base mb-2 tracking-tight">
+                      {f.title}
+                    </h3>
+                    <p className="text-muted-foreground text-sm leading-relaxed">
+                      {f.description}
+                    </p>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ─────────────── DIVIDER ─────────────── */}
+      <div className="mx-auto max-w-6xl px-6">
+        <div className="line-glow" />
       </div>
 
-      <div className="relative z-10">
-        <section className="relative pt-32 pb-16 lg:pt-44 lg:pb-24">
-          <div className="mx-auto max-w-6xl px-6">
-            <div
-              ref={heroRef.ref}
-              className={`max-w-3xl mx-auto text-center ${heroRef.visible ? "" : ""}`}
+      {/* ─────────────── CODE PHILOSOPHY ─────────────── */}
+      <section className="py-24 lg:py-32">
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <motion.div
+              initial={{ opacity: 0, x: -40 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.7, ease: smooth }}
             >
-              <div
-                className={`inline-flex items-center gap-2 rounded-full bg-ion-500/[0.08] border border-ion-500/[0.15] px-4 py-1.5 mb-8 ${
-                  heroRef.visible ? "animate-fade-up" : "opacity-0"
-                }`}
-              >
-                <Sparkles className="w-3.5 h-3.5 text-ion-400" />
-                <span className="text-xs font-semibold text-ion-400 tracking-wide">v1.0 — Now Available</span>
+              <div className="inline-flex items-center gap-2 rounded-full bg-emerald-500/[0.08] border border-emerald-500/[0.15] px-3 py-1 mb-6">
+                <Code2 className="w-3 h-3 text-emerald-400" />
+                <span className="text-[11px] font-semibold text-emerald-400 uppercase tracking-wider">
+                  Your Code
+                </span>
               </div>
 
-              <h1
-                className={`font-display text-[clamp(2.5rem,6vw,4.5rem)] font-extrabold tracking-[-0.035em] leading-[1.05] mb-6 ${
-                  heroRef.visible ? "animate-fade-up stagger-1" : "opacity-0"
-                }`}
-              >
-                <span className="text-foreground">Stop fighting </span>
-                <span className="hero-gradient-text">CSS.</span>
-                <br />
-                <span className="text-foreground">Start orchestrating physics.</span>
-              </h1>
-
-              <p
-                className={`text-lg text-muted-foreground max-w-xl mx-auto leading-relaxed mb-10 font-light ${
-                  heroRef.visible ? "animate-fade-up stagger-2" : "opacity-0"
-                }`}
-              >
-                Copy-paste React primitives with built-in accessibility,
-                complete TypeScript coverage, and a design system that
-                gets out of your way.
+              <h2 className="font-display font-bold text-2xl sm:text-3xl tracking-tight mb-4">
+                Copy. Paste. Own it.
+              </h2>
+              <p className="text-muted-foreground mb-8 leading-relaxed">
+                Ion UI is not a dependency. Every component lives in your
+                codebase — you have full control to modify, extend, or rip apart
+                anything you need.
               </p>
+              <div className="space-y-3.5 mb-9">
+                {[
+                  "Full ownership of every line of code",
+                  "No hidden abstractions or magic",
+                  "Tailwind CSS + Radix UI under the hood",
+                  "Complete TypeScript coverage",
+                ].map((point, i) => (
+                  <motion.div
+                    key={point}
+                    initial={{ opacity: 0, x: -16 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.3 + i * 0.1, ease: smooth }}
+                    className="flex items-center gap-3 text-sm"
+                  >
+                    <div className="w-5 h-5 rounded-md bg-ion-500/10 flex items-center justify-center flex-shrink-0">
+                      <Check className="w-3 h-3 text-ion-400" />
+                    </div>
+                    <span className="text-muted-foreground">{point}</span>
+                  </motion.div>
+                ))}
+              </div>
+              <Button
+                asChild
+                className="rounded-xl bg-foreground text-background hover:bg-foreground/90 transition-all duration-300 h-10 px-6 font-semibold text-sm"
+              >
+                <Link
+                  href="/components"
+                  className="inline-flex items-center justify-center gap-2"
+                >
+                  Browse Components
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </Button>
+            </motion.div>
 
-            <div
-                className={`flex flex-col sm:flex-row items-center justify-center gap-4 mb-16 ${
-                  heroRef.visible ? "animate-fade-up stagger-3" : "opacity-0"
+            <motion.div
+              initial={{ opacity: 0, x: 40 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.7, delay: 0.15, ease: smooth }}
+              className="relative"
+            >
+              <div className="relative rounded-2xl border border-border/60 bg-[#0a0a0b] overflow-hidden shadow-2xl shadow-black/30">
+                <div className="flex items-center gap-2 px-4 py-3 border-b border-white/[0.06] bg-white/[0.02]">
+                  <div className="flex gap-1.5">
+                    <div className="w-2.5 h-2.5 rounded-full bg-[#ff5f57]" />
+                    <div className="w-2.5 h-2.5 rounded-full bg-[#febc2e]" />
+                    <div className="w-2.5 h-2.5 rounded-full bg-[#28c840]" />
+                  </div>
+                  <span className="ml-3 text-[11px] text-white/25 font-mono">
+                    components/ui/button.tsx
+                  </span>
+                </div>
+                <pre className="p-5 text-[12px] sm:text-[13px] font-mono overflow-x-auto leading-relaxed">
+                  <code>
+                    <span className="text-violet-400">import</span>
+                    <span className="text-white/60"> * </span>
+                    <span className="text-violet-400">as</span>
+                    <span className="text-white/80"> React </span>
+                    <span className="text-violet-400">from</span>
+                    <span className="text-emerald-400">
+                      {" "}
+                      &quot;react&quot;
+                    </span>
+                    {"\n"}
+                    <span className="text-violet-400">import</span>
+                    <span className="text-white/60">{" { "}</span>
+                    <span className="text-white/80">cva</span>
+                    <span className="text-white/60">{", "}</span>
+                    <span className="text-violet-400">type</span>
+                    <span className="text-white/80"> VariantProps</span>
+                    <span className="text-white/60">{" } "}</span>
+                    <span className="text-violet-400">from</span>
+                    <span className="text-emerald-400">
+                      {" "}
+                      &quot;class-variance-authority&quot;
+                    </span>
+                    {"\n\n"}
+                    <span className="text-violet-400">const</span>
+                    <span className="text-blue-300"> buttonVariants</span>
+                    <span className="text-white/60"> = </span>
+                    <span className="text-yellow-300">cva</span>
+                    <span className="text-white/60">(</span>
+                    {"\n"}
+                    <span className="text-emerald-400">
+                      {"  "}&quot;inline-flex items-center justify-center
+                    </span>
+                    {"\n"}
+                    <span className="text-emerald-400">
+                      {"   "}rounded-md text-sm font-medium&quot;
+                    </span>
+                    <span className="text-white/60">,</span>
+                    {"\n"}
+                    <span className="text-white/60">{"  {"}</span>
+                    {"\n"}
+                    <span className="text-white/80">{"    "}variants</span>
+                    <span className="text-white/60">{": {"}</span>
+                    {"\n"}
+                    <span className="text-white/80">{"      "}variant</span>
+                    <span className="text-white/60">{": {"}</span>
+                    {"\n"}
+                    <span className="text-white/80">{"        "}default</span>
+                    <span className="text-white/60">: </span>
+                    <span className="text-emerald-400">
+                      &quot;bg-primary text-white&quot;
+                    </span>
+                    <span className="text-white/60">,</span>
+                    {"\n"}
+                    <span className="text-white/80">{"        "}outline</span>
+                    <span className="text-white/60">: </span>
+                    <span className="text-emerald-400">
+                      &quot;border bg-transparent&quot;
+                    </span>
+                    <span className="text-white/60">,</span>
+                    {"\n"}
+                    <span className="text-white/60">{"      }"},</span>
+                    {"\n"}
+                    <span className="text-white/60">{"    }"},</span>
+                    {"\n"}
+                    <span className="text-white/60">{"  }"},</span>
+                    {"\n"}
+                    <span className="text-white/60">)</span>
+                  </code>
+                </pre>
+              </div>
+              <div className="absolute -inset-4 bg-gradient-to-tr from-ion-500/[0.06] to-transparent rounded-3xl blur-2xl -z-10" />
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* ─────────────── DIVIDER ─────────────── */}
+      <div className="mx-auto max-w-6xl px-6">
+        <div className="line-glow" />
+      </div>
+
+      {/* ─────────────── COMPONENT SHOWCASE ─────────────── */}
+      <section className="py-24 lg:py-32">
+        <div className="mx-auto max-w-6xl px-6">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-80px" }}
+            variants={staggerContainer}
+            className="text-center mb-12"
+          >
+            <motion.h2
+              variants={fadeUp}
+              className="font-display font-bold text-2xl sm:text-3xl tracking-tight mb-3"
+            >
+              Explore the library
+            </motion.h2>
+            <motion.p variants={fadeUp} className="text-sm text-muted-foreground max-w-md mx-auto">
+              Every component is designed to be dropped in and customized.
+              Filter by category to find what you need.
+            </motion.p>
+          </motion.div>
+
+          <div className="flex items-center gap-2 mb-8 flex-wrap justify-center">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                onClick={() => setActiveFilter(cat)}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-300 border ${
+                  activeFilter === cat
+                    ? "bg-foreground text-background border-foreground shadow-lg"
+                    : "bg-transparent text-muted-foreground border-border/50 hover:border-border hover:text-foreground"
                 }`}
               >
+                {cat}
+              </button>
+            ))}
+          </div>
+
+          <motion.div
+            layout
+            className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3"
+          >
+            <AnimatePresence mode="popLayout">
+              {filtered.map((comp) => (
+                <motion.div
+                  key={comp.name}
+                  layout
+                  initial={{ opacity: 0, scale: 0.85 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.85 }}
+                  transition={{
+                    type: "spring",
+                    damping: 25,
+                    stiffness: 200,
+                    opacity: { duration: 0.2 },
+                  }}
+                >
+                  <Link
+                    href="/components"
+                    className="group relative px-4 py-3.5 rounded-xl border border-border/40 bg-card/50 hover:bg-card hover:border-border transition-all duration-400 cursor-pointer block"
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <div
+                        className={`w-1.5 h-1.5 rounded-full ${comp.color
+                          .split(" ")[0]
+                          .replace("/10", "")}`}
+                      />
+                      <span className="text-sm font-medium text-foreground/90 group-hover:text-foreground transition-colors">
+                        {comp.name}
+                      </span>
+                    </div>
+                    <div className="mt-1 ml-4">
+                      <span className="text-[10px] text-muted-foreground/60 uppercase tracking-wider font-medium">
+                        {comp.category}
+                      </span>
+                    </div>
+                  </Link>
+                </motion.div>
+              ))}
+            </AnimatePresence>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ─────────────── CTA ─────────────── */}
+      <section className="py-28 lg:py-36">
+        <div className="mx-auto max-w-6xl px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 32 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.8, ease: smooth }}
+            className="relative rounded-3xl border border-border/40 bg-card/30 p-14 sm:p-20 text-center overflow-hidden"
+          >
+            <div className="absolute inset-0 bg-gradient-to-br from-ion-500/[0.04] via-transparent to-pink-500/[0.03]" />
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-px bg-gradient-to-r from-transparent via-ion-500/40 to-transparent" />
+            <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[400px] h-[400px] bg-ion-500/[0.06] rounded-full blur-[100px] pointer-events-none" />
+
+            <div className="relative z-10">
+              <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-[2.75rem] tracking-tight mb-5 leading-tight">
+                Start building something
+                <br />
+                <span className="hero-gradient-text">great.</span>
+              </h2>
+              <p className="text-muted-foreground mb-11 max-w-md mx-auto text-sm leading-relaxed">
+                Open source, MIT licensed, and free forever. Grab the components
+                and make them yours.
+              </p>
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
                 <Button
                   size="lg"
                   asChild
-                  className="w-full sm:w-auto h-12 px-7 font-semibold rounded-xl bg-gradient-to-r from-ion-500 to-ion-600 text-white shadow-xl shadow-ion-500/20 hover:shadow-ion-500/30 hover:from-ion-600 hover:to-ion-700 border-0 transition-all duration-300 group"
+                  className="px-8 h-12 rounded-full bg-gradient-to-r from-ion-500 to-ion-600 text-white shadow-xl shadow-ion-500/20 hover:shadow-ion-500/35 border-0 font-semibold transition-all duration-300 group"
                 >
-                  <Link href="/components" className="inline-flex items-center justify-center gap-2">
-                    Browse Components
+                  <Link
+                    href="/components"
+                    className="inline-flex items-center justify-center gap-2"
+                  >
+                    Get Started
                     <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                   </Link>
                 </Button>
-                
+
                 <Button
-                  size="lg"
                   variant="outline"
+                  size="lg"
                   asChild
-                  className="w-full sm:w-auto h-12 px-7 font-semibold rounded-xl border-border/60 bg-background/50 backdrop-blur-sm hover:bg-accent/50 transition-all duration-300"
+                  className="px-8 h-12 rounded-full border-border/60 bg-background/50 backdrop-blur-sm font-semibold transition-all duration-300"
                 >
                   <a
                     href="https://github.com/amirvishwas/ion-ui"
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-2"
                   >
-                    <Github className="h-5 w-5" />
-                    Star on GitHub
+                    <Github className="w-4 h-4" />
+                    GitHub
                   </a>
                 </Button>
               </div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
 
-              <div
-                className={`max-w-md mx-auto ${heroRef.visible ? "animate-fade-up stagger-4" : "opacity-0"}`}
+      {/* ─────────────── FOOTER ─────────────── */}
+      <footer className="border-t border-border/30 py-10">
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="flex items-center gap-2.5">
+              <div className="w-6 h-6 rounded-md bg-gradient-to-br from-ion-500 to-ion-600 flex items-center justify-center">
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  className="text-white"
+                >
+                  <path
+                    d="M12 2L2 7L12 12L22 7L12 2Z"
+                    fill="currentColor"
+                    fillOpacity="0.9"
+                  />
+                  <path
+                    d="M2 17L12 22L22 17"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M2 12L12 17L22 12"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </div>
+              <span className="font-display font-bold text-sm tracking-tight">
+                Ion UI
+              </span>
+            </div>
+            <p className="text-xs text-muted-foreground">
+              Built for developers who care about craft.
+            </p>
+            <div className="flex items-center gap-4">
+              <a
+                href="https://github.com/amirvishwas/ion-ui"
+                className="text-muted-foreground hover:text-foreground transition-colors duration-200"
               >
-                <TerminalBlock />
-              </div>
+                <Github className="w-4 h-4" />
+              </a>
             </div>
           </div>
-        </section>
-
-        <section className="py-12 border-y border-border/30">
-          <div className="mx-auto max-w-4xl px-6">
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-8">
-              <StatBlock value="15+" label="Components" />
-              <StatBlock value="100%" label="TypeScript" />
-              <StatBlock value="A11y" label="Compliant" />
-              <StatBlock value="0kb" label="Runtime" />
-            </div>
-          </div>
-        </section>
-
-        <section className="py-20 lg:py-28">
-          <div className="mx-auto max-w-6xl px-6">
-            <div className="text-center mb-12">
-              <h2 className="font-display font-bold text-2xl sm:text-3xl tracking-tight mb-3">
-                Explore the library
-              </h2>
-              <p className="text-sm text-muted-foreground max-w-md mx-auto">
-                Every component is designed to be dropped in and customized. Filter by category to find what you need.
-              </p>
-            </div>
-            <ComponentShowcase />
-          </div>
-        </section>
-
-        <section className="py-2">
-          <div className="mx-auto max-w-6xl px-6">
-            <div className="line-glow" />
-          </div>
-        </section>
-
-        <section id="features" className="py-20 lg:py-28" ref={featuresRef.ref}>
-          <div className="mx-auto max-w-6xl px-6">
-            <div className="text-center mb-16">
-              <h2 className="font-display font-bold text-2xl sm:text-3xl tracking-tight mb-3">
-                Why teams choose Ion
-              </h2>
-              <p className="text-sm text-muted-foreground max-w-md mx-auto">
-                Engineered for real-world products, not toy demos.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {features.map((feature, i) => {
-                const Icon = feature.icon;
-                return (
-                  <div
-                    key={feature.title}
-                    className={`group relative p-6 rounded-2xl border border-border/40 bg-card/30 hover:bg-card/60 transition-all duration-500 hover:-translate-y-1 ${
-                      featuresRef.visible ? "animate-fade-up" : "opacity-0"
-                    }`}
-                    style={{ animationDelay: `${i * 80}ms` }}
-                  >
-                    <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-primary/[0.03] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-                    <div className="relative z-10">
-                      <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${feature.accent} flex items-center justify-center mb-5 shadow-lg opacity-90 group-hover:opacity-100 transition-opacity`}>
-                        <Icon className="w-5 h-5 text-white" />
-                      </div>
-                      <h3 className="font-display font-bold text-base mb-2 tracking-tight">
-                        {feature.title}
-                      </h3>
-                      <p className="text-muted-foreground text-sm leading-relaxed">
-                        {feature.description}
-                      </p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        <section className="py-2">
-          <div className="mx-auto max-w-6xl px-6">
-            <div className="line-glow" />
-          </div>
-        </section>
-
-        <section className="py-20 lg:py-28" ref={codeRef.ref}>
-          <div className="mx-auto max-w-6xl px-6">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-              <div className={codeRef.visible ? "animate-fade-up" : "opacity-0"}>
-                <div className="inline-flex items-center gap-2 rounded-full bg-emerald-500/[0.08] border border-emerald-500/[0.15] px-3 py-1 mb-6">
-                  <MousePointerClick className="w-3 h-3 text-emerald-400" />
-                  <span className="text-[11px] font-semibold text-emerald-400 uppercase tracking-wider">Your Code</span>
-                </div>
-
-                <h2 className="font-display font-bold text-2xl sm:text-3xl tracking-tight mb-4">
-                  Copy. Paste. Own it.
-                </h2>
-                <p className="text-muted-foreground mb-8 leading-relaxed">
-                  Ion UI is not a dependency. Every component lives in your codebase — you have full control to modify, extend, or rip apart anything you need.
-                </p>
-                <div className="space-y-3 mb-8">
-                  {[
-                    "Full ownership of every line of code",
-                    "No hidden abstractions or magic",
-                    "Tailwind CSS + Radix UI under the hood",
-                    "Complete TypeScript coverage",
-                  ].map((point) => (
-                    <div key={point} className="flex items-center gap-3 text-sm">
-                      <div className="w-5 h-5 rounded-md bg-ion-500/10 flex items-center justify-center flex-shrink-0">
-                        <Check className="w-3 h-3 text-ion-400" />
-                      </div>
-                      <span className="text-muted-foreground">{point}</span>
-                    </div>
-                  ))}
-                </div>
-                <Button 
-                    asChild 
-                    className="rounded-xl bg-foreground text-background hover:bg-foreground/90 transition-all duration-300 h-10 px-6 font-semibold text-sm"
-                  >
-                    <Link href="/components" className="inline-flex items-center justify-center gap-2">
-                      Browse Components 
-                      <ArrowRight className="w-4 h-4" />
-                    </Link>
-                  </Button>
-              </div>
-
-              <div className={`relative ${codeRef.visible ? "animate-fade-up stagger-2" : "opacity-0"}`}>
-                <div className="relative rounded-2xl border border-border/60 bg-[#0a0a0b] overflow-hidden shadow-2xl shadow-black/30">
-                  <div className="flex items-center gap-2 px-4 py-3 border-b border-white/[0.06] bg-white/[0.02]">
-                    <div className="flex gap-1.5">
-                      <div className="w-2.5 h-2.5 rounded-full bg-[#ff5f57]" />
-                      <div className="w-2.5 h-2.5 rounded-full bg-[#febc2e]" />
-                      <div className="w-2.5 h-2.5 rounded-full bg-[#28c840]" />
-                    </div>
-                    <span className="ml-3 text-[11px] text-white/25 font-mono">components/ui/button.tsx</span>
-                  </div>
-                  <pre className="p-5 text-[12px] sm:text-[13px] font-mono overflow-x-auto leading-relaxed">
-                    <code>
-                      <span className="text-violet-400">import</span><span className="text-white/60"> * </span><span className="text-violet-400">as</span><span className="text-white/80"> React </span><span className="text-violet-400">from</span><span className="text-emerald-400"> &quot;react&quot;</span>{"\n"}
-                      <span className="text-violet-400">import</span><span className="text-white/60"> {"{ "}</span><span className="text-white/80">cva</span><span className="text-white/60">{", "}</span><span className="text-violet-400">type</span><span className="text-white/80"> VariantProps</span><span className="text-white/60">{" }"} </span><span className="text-violet-400">from</span><span className="text-emerald-400"> &quot;class-variance-authority&quot;</span>{"\n"}
-                      {"\n"}
-                      <span className="text-violet-400">const</span><span className="text-blue-300"> buttonVariants</span><span className="text-white/60"> = </span><span className="text-yellow-300">cva</span><span className="text-white/60">(</span>{"\n"}
-                      <span className="text-emerald-400">  &quot;inline-flex items-center justify-center</span>{"\n"}
-                      <span className="text-emerald-400">   rounded-md text-sm font-medium&quot;</span><span className="text-white/60">,</span>{"\n"}
-                      <span className="text-white/60">  {"{"}</span>{"\n"}
-                      <span className="text-white/80">    variants</span><span className="text-white/60">: {"{"}</span>{"\n"}
-                      <span className="text-white/80">      variant</span><span className="text-white/60">: {"{"}</span>{"\n"}
-                      <span className="text-white/80">        default</span><span className="text-white/60">: </span><span className="text-emerald-400">&quot;bg-primary text-white&quot;</span><span className="text-white/60">,</span>{"\n"}
-                      <span className="text-white/80">        outline</span><span className="text-white/60">: </span><span className="text-emerald-400">&quot;border bg-transparent&quot;</span><span className="text-white/60">,</span>{"\n"}
-                      <span className="text-white/60">      {"}"},</span>{"\n"}
-                      <span className="text-white/60">    {"}"},</span>{"\n"}
-                      <span className="text-white/60">  {"}"},</span>{"\n"}
-                      <span className="text-white/60">)</span>
-                    </code>
-                  </pre>
-                </div>
-                <div className="absolute -inset-4 bg-gradient-to-tr from-ion-500/[0.06] to-transparent rounded-3xl blur-2xl -z-10" />
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="py-24 lg:py-32" ref={ctaRef.ref}>
-          <div className="mx-auto max-w-6xl px-6">
-            <div
-              className={`relative rounded-3xl border border-border/40 bg-card/30 p-12 sm:p-16 text-center overflow-hidden ${
-                ctaRef.visible ? "animate-fade-up" : "opacity-0"
-              }`}
-            >
-              <div className="absolute inset-0 bg-gradient-to-br from-ion-500/[0.04] via-transparent to-pink-500/[0.03]" />
-              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-px bg-gradient-to-r from-transparent via-ion-500/40 to-transparent" />
-
-              <div className="relative z-10">
-                <h2 className="font-display font-bold text-2xl sm:text-3xl lg:text-4xl tracking-tight mb-4">
-                  Start building something great.
-                </h2>
-                <p className="text-muted-foreground mb-10 max-w-md mx-auto text-sm leading-relaxed">
-                  Open source, MIT licensed, and free forever.
-                  Grab the components and make them yours.
-                </p>
-               <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-                  <Button 
-                    size="lg" 
-                    asChild 
-                    className="px-8 h-12 rounded-full bg-gradient-to-r from-ion-500 to-ion-600 text-white shadow-xl shadow-ion-500/20 hover:shadow-ion-500/30 border-0 font-semibold transition-all duration-300"
-                  >
-                    <Link href="/components" className="inline-flex items-center justify-center gap-2">
-                      Get Started
-                    </Link>
-                  </Button>
-                  
-                  <Button 
-                    variant="outline" 
-                    size="lg" 
-                    asChild 
-                    className="px-8 h-12 rounded-full border-border/60 bg-background/50 backdrop-blur-sm font-semibold transition-all duration-300"
-                  >
-                    <a 
-                      href="https://github.com/amirvishwas/ion-ui" 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2"
-                    >
-                      <Github className="w-4 h-4" /> 
-                      GitHub
-                    </a>
-                  </Button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <footer className="border-t border-border/30 py-10">
-          <div className="mx-auto max-w-6xl px-6">
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div className="flex items-center gap-2.5">
-                <div className="w-6 h-6 rounded-md bg-gradient-to-br from-ion-500 to-ion-600 flex items-center justify-center">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" className="text-white">
-                    <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="currentColor" fillOpacity="0.9"/>
-                    <path d="M2 17L12 22L22 17" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
-                    <path d="M2 12L12 17L22 12" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
-                  </svg>
-                </div>
-                <span className="font-display font-bold text-sm tracking-tight">Ion UI</span>
-              </div>
-
-              <p className="text-xs text-muted-foreground">
-                Built for developers who care about craft.
-              </p>
-
-              <div className="flex items-center gap-4">
-                <a href="https://github.com/amirvishwas/ion-ui" className="text-muted-foreground hover:text-foreground transition-colors duration-200">
-                  <Github className="w-4 h-4" />
-                </a>
-              </div>
-            </div>
-          </div>
-        </footer>
-      </div>
+        </div>
+      </footer>
     </div>
   );
 }

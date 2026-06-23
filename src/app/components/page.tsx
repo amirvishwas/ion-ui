@@ -25,6 +25,8 @@ import { GlassyText } from "@/components/ui/glassy-text";
 import { TextHighlighter, YellowHighlighter, PinkHighlighter, GreenHighlighter, IonHighlighter } from "@/components/ui/text-highlighter";
 import { CustomCursor, CircleCursor } from "@/components/ui/custom-cursor";
 import { SpaceBackground } from "@/components/ui/space-background";
+import { StringBackground } from "@/components/ui/string-background";
+import { Canvas } from "@react-three/fiber";
 import { AnimatedStepper } from "@/components/ui/stepper";
 import { DecryptedText } from "@/components/ui/decrypted-text";
 import { ScrollRevealText } from "@/components/ui/scroll-reveal-text";
@@ -63,6 +65,7 @@ const componentCategories: ComponentCategory[] = [
     title: "Backgrounds",
     items: [
       { id: "aurora-background", label: "Aurora BG", icon: Stars },
+      { id: "string-background", label: "String BG", icon: Layers },
       { id: "molecules-bg", label: "Molecules BG", icon: Maximize2 },
       { id: "space-background", label: "Space BG", icon: Stars },
       { id: "dot-matrix-bg", label: "Dot Matrix BG", icon: Layers },
@@ -892,6 +895,37 @@ function AuroraBackgroundContent() {
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+      </ComponentShowcase>
+    </div>
+  );
+}
+
+function StringBackgroundContent() {
+  return (
+    <div className="animate-fade-in">
+      <div className="inline-flex items-center gap-2 rounded-full bg-ion-500/[0.08] border border-ion-500/[0.15] px-3 py-1 mb-4">
+        <Sparkles className="w-3.5 h-3.5 text-ion-400" />
+        <span className="text-[11px] font-semibold text-ion-400 uppercase tracking-wider">New</span>
+      </div>
+      <h1 className="font-display text-3xl sm:text-4xl font-bold mb-4 tracking-tight">String Background</h1>
+      <p className="text-base sm:text-lg text-muted-foreground mb-8 max-w-2xl">
+        A highly interactive 3D string wave mesh using Three.js and React Three Fiber. Adapts natively to light and dark modes.
+      </p>
+
+      <ComponentShowcase
+        code={`import { Canvas } from "@react-three/fiber"\nimport { StringBackground } from "@/components/ui/string-background"\n\nexport default function StringDemo() {\n  return (\n    <div className="relative w-full h-[400px] bg-background border border-border/60 rounded-2xl overflow-hidden">\n      <Canvas\n        camera={{ position: [0, 4, 10], fov: 50 }}\n        dpr={[1, 1.5]}\n        style={{ pointerEvents: "none" }}\n      >\n        <StringBackground />\n      </Canvas>\n    </div>\n  )\n}`}
+      >
+        <div className="w-full relative rounded-2xl overflow-hidden min-h-[400px] border border-border/60 bg-background/50">
+          <div className="absolute inset-0">
+            <Canvas
+              camera={{ position: [0, 4, 10], fov: 50 }}
+              dpr={[1, 1.5]}
+              style={{ pointerEvents: "none" }}
+            >
+              <StringBackground />
+            </Canvas>
           </div>
         </div>
       </ComponentShowcase>
@@ -1975,6 +2009,7 @@ export default function ComponentsPage() {
       case "spotlight-card": return <SpotlightCardContent />;
       case "magnetic-element": return <MagneticElementContent />;
       case "aurora-background": return <AuroraBackgroundContent />;
+      case "string-background": return <StringBackgroundContent />;
       case "dot-matrix-bg": return <DotMatrixBackgroundContent />;
       case "molecules-bg": return <MoleculesBackgroundContent />;
       case "space-background": return <SpaceBackgroundContent />;
