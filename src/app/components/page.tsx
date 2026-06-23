@@ -31,10 +31,11 @@ import { ScrollRevealText } from "@/components/ui/scroll-reveal-text";
 import { AsciiText } from "@/components/ui/ascii-text";
 import { AnimatedTerminal } from "@/components/ui/animated-terminal";
 import { Calendar } from "@/components/ui/calendar";
+import { Carousel } from "@/components/ui/carousel";
 import { DotMatrixBackground } from "@/components/ui/dot-matrix-background";
 import {
   Zap, Search, Bell, Settings, Mail, User, AlertCircle, CheckCircle, Info,
-  Code2, Copy, Check, ChevronRight, Sparkles, Layers, Github, RefreshCw, BarChart3, Heart, MousePointerClick, LayoutDashboard, Users, CreditCard, LogOut, Menu, X, Stars, Maximize2, Minimize2, Navigation, Palette, Type, Highlighter, MousePointer2
+  Code2, Copy, Check, ChevronRight, Sparkles, Layers, Github, RefreshCw, BarChart3, Heart, MousePointerClick, LayoutDashboard, Users, CreditCard, LogOut, Menu, X, Stars, Maximize2, Minimize2, Navigation, Palette, Type, Highlighter, MousePointer2, GalleryHorizontal
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -80,6 +81,7 @@ const componentCategories: ComponentCategory[] = [
   {
     title: "Interactive UI",
     items: [
+      { id: "carousel", label: "Carousel", icon: GalleryHorizontal },
       { id: "custom-cursor", label: "Custom Cursor", icon: MousePointer2 },
       { id: "magnetic-element", label: "Magnetic Element", icon: Navigation },
       { id: "stepper", label: "Stepper", icon: Layers },
@@ -178,6 +180,107 @@ function ComponentShowcase({ children, code }: { children: React.ReactNode, code
           <CodeBlock code={code} />
         </TabsContent>
       </Tabs>
+    </div>
+  );
+}
+
+function CarouselContent() {
+  const [autoPlay, setAutoPlay] = useState(false);
+  const [perspective, setPerspective] = useState(false);
+  const [showArrows, setShowArrows] = useState(true);
+  const [showDots, setShowDots] = useState(true);
+
+  const demoSlides = [
+    {
+      title: "Performance First",
+      desc: "Zero dependencies. Buttery smooth 60fps animations powered by CSS transforms and spring physics.",
+      gradient: "from-violet-600 to-indigo-600",
+      icon: <Zap className="w-8 h-8" />,
+    },
+    {
+      title: "Touch & Drag",
+      desc: "Native-feeling swipe gestures with momentum scrolling. Works beautifully on mobile and desktop.",
+      gradient: "from-fuchsia-600 to-pink-600",
+      icon: <MousePointerClick className="w-8 h-8" />,
+    },
+    {
+      title: "Perspective Mode",
+      desc: "Enable 3D perspective transforms for a stunning carousel with depth and rotation.",
+      gradient: "from-cyan-500 to-blue-600",
+      icon: <Layers className="w-8 h-8" />,
+    },
+    {
+      title: "Fully Customizable",
+      desc: "Control every aspect — autoplay, arrows, dots, gap, and perspective. Make it yours.",
+      gradient: "from-amber-500 to-orange-600",
+      icon: <Settings className="w-8 h-8" />,
+    },
+  ];
+
+  return (
+    <div className="animate-fade-in">
+      <div className="inline-flex items-center gap-2 rounded-full bg-ion-500/[0.08] border border-ion-500/[0.15] px-3 py-1 mb-4">
+        <Sparkles className="w-3.5 h-3.5 text-ion-400" />
+        <span className="text-[11px] font-semibold text-ion-400 uppercase tracking-wider">New</span>
+      </div>
+      <h1 className="font-display text-3xl sm:text-4xl font-bold mb-4 tracking-tight">Carousel</h1>
+      <p className="text-base sm:text-lg text-muted-foreground mb-8 max-w-2xl">
+        A beautifully smooth animated carousel with drag-to-swipe, auto-play, perspective 3D mode, and spring-based transitions.
+      </p>
+
+      <ComponentShowcase
+        code={`import { Carousel } from "@/components/ui/carousel"\n\nexport default function CarouselDemo() {\n  return (\n    <Carousel\n      autoPlay={${autoPlay}}\n      perspective={${perspective}}\n      showArrows={${showArrows}}\n      showDots={${showDots}}\n    >\n      <div className="h-[300px] bg-gradient-to-br from-violet-600 to-indigo-600 rounded-2xl p-10 flex flex-col justify-end">\n        <h3 className="text-2xl font-bold text-white">Slide 1</h3>\n        <p className="text-white/70 mt-2">Your content here</p>\n      </div>\n      <div className="h-[300px] bg-gradient-to-br from-fuchsia-600 to-pink-600 rounded-2xl p-10 flex flex-col justify-end">\n        <h3 className="text-2xl font-bold text-white">Slide 2</h3>\n        <p className="text-white/70 mt-2">Your content here</p>\n      </div>\n    </Carousel>\n  )\n}`}
+      >
+        <div className="w-full max-w-3xl mx-auto">
+          <Carousel
+            autoPlay={autoPlay}
+            perspective={perspective}
+            showArrows={showArrows}
+            showDots={showDots}
+          >
+            {demoSlides.map((slide, i) => (
+              <div
+                key={i}
+                className={cn(
+                  "h-[300px] bg-gradient-to-br rounded-2xl p-10 flex flex-col justify-end relative overflow-hidden",
+                  slide.gradient
+                )}
+              >
+                <div className="absolute top-8 right-8 w-16 h-16 rounded-2xl bg-white/10 backdrop-blur-md flex items-center justify-center text-white/90 border border-white/10">
+                  {slide.icon}
+                </div>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent pointer-events-none" />
+                <div className="relative z-10">
+                  <h3 className="text-2xl font-bold text-white mb-2">{slide.title}</h3>
+                  <p className="text-white/70 text-sm max-w-md leading-relaxed">{slide.desc}</p>
+                </div>
+              </div>
+            ))}
+          </Carousel>
+        </div>
+      </ComponentShowcase>
+
+      <div className="flex flex-col gap-5 mt-6 p-6 rounded-xl border border-border/40 bg-card/50">
+        <h3 className="text-sm font-semibold text-foreground">Options</h3>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div className="flex items-center justify-between gap-3 p-3 rounded-lg bg-muted/30 border border-border/30">
+            <span className="text-xs font-medium text-foreground">Auto Play</span>
+            <Switch checked={autoPlay} onCheckedChange={setAutoPlay} />
+          </div>
+          <div className="flex items-center justify-between gap-3 p-3 rounded-lg bg-muted/30 border border-border/30">
+            <span className="text-xs font-medium text-foreground">Perspective</span>
+            <Switch checked={perspective} onCheckedChange={setPerspective} />
+          </div>
+          <div className="flex items-center justify-between gap-3 p-3 rounded-lg bg-muted/30 border border-border/30">
+            <span className="text-xs font-medium text-foreground">Arrows</span>
+            <Switch checked={showArrows} onCheckedChange={setShowArrows} />
+          </div>
+          <div className="flex items-center justify-between gap-3 p-3 rounded-lg bg-muted/30 border border-border/30">
+            <span className="text-xs font-medium text-foreground">Dots</span>
+            <Switch checked={showDots} onCheckedChange={setShowDots} />
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
@@ -1782,7 +1885,7 @@ export default function CalendarDemo() {
         <div className="flex flex-col items-center justify-center p-10 min-h-[400px]">
           <Calendar
             selected={date}
-            onSelect={setDate}
+            onSelect={((d: Date) => setDate(d)) as any}
             className="w-full max-w-[340px]"
           />
           <div className="mt-8 text-sm text-muted-foreground font-mono">
@@ -1859,6 +1962,7 @@ export default function ComponentsPage() {
 
   const renderContent = () => {
     switch (activeSection) {
+      case "carousel": return <CarouselContent />;
       case "custom-cursor": return <CustomCursorContent />;
       case "glassy-text": return <GlassyTextContent />;
       case "text-highlighter": return <TextHighlighterContent />;
