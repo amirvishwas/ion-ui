@@ -1,0 +1,35 @@
+---
+title: Dock
+description: A highly interactive, physics-driven floating dock component.
+---
+
+# Floating Dock
+
+A macOS-like floating dock with physics-based magnification.
+
+## Installation
+
+```bash
+ion-ui add dock
+```
+
+## Preview
+
+<ComponentPreview name="dock" />
+
+## Usage
+
+```tsx
+import { Dock } from "@/components/ui/dock";
+import { Home, Settings, User } from "lucide-react";
+
+export default function App() {
+  const items = [
+    { icon: <Home className="w-5 h-5" />, label: "Home", onClick: () => console.log("Home") },
+    { icon: <User className="w-5 h-5" />, label: "Profile", onClick: () => console.log("Profile") },
+    { icon: <Settings className="w-5 h-5" />, label: "Settings", onClick: () => console.log("Settings") },
+  ];
+
+  return <Dock items={items} />;
+}
+```
