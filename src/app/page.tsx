@@ -273,18 +273,6 @@ export default function HomePage() {
         <div className="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-t from-background to-transparent z-[1]" />
 
         <div className="relative z-10 mx-auto max-w-5xl px-6 text-center pt-28 pb-20">
-          <motion.div
-            initial={{ opacity: 0, y: 12, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.5, ease: smooth }}
-            className="inline-flex items-center gap-2 rounded-full bg-ion-500/[0.08] border border-ion-500/[0.15] px-4 py-1.5 mb-10"
-          >
-            <Sparkles className="w-3.5 h-3.5 text-ion-400" />
-            <span className="text-xs font-semibold text-ion-400 tracking-wide">
-              v1.0 — Now Available
-            </span>
-          </motion.div>
-
           <motion.h1
             variants={staggerContainer}
             initial="hidden"

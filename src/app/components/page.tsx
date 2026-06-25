@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
-import { Button, RippleButton, ExpandButton, LiftButton, PillButton } from "@/components/ui/button";
+import { Button, PremiumGlowButton, FluidButton, GlassReflectionButton, ElasticButton, HolographicButton } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -15,8 +15,6 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { CardStack } from "@/components/ui/cardstack";
 import { AnimatedDropdown } from "@/components/ui/dropdown";
-import { AuroraBackground } from "@/components/ui/AuroraBackground";
-import { MoleculesBackground } from "@/components/ui/molecules-bg";
 import { TiltedMarquee } from "@/components/ui/cardsmarquee";
 import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { GlassCard } from "@/components/ui/glass-card";
@@ -27,6 +25,7 @@ import { CustomCursor, CircleCursor } from "@/components/ui/custom-cursor";
 import { SpaceBackground } from "@/components/ui/space-background";
 import { StringBackground } from "@/components/ui/string-background";
 import { Canvas } from "@react-three/fiber";
+import { Dock } from "@/components/ui/dock";
 import { AnimatedStepper } from "@/components/ui/stepper";
 import { DecryptedText } from "@/components/ui/decrypted-text";
 import { ScrollRevealText } from "@/components/ui/scroll-reveal-text";
@@ -37,7 +36,7 @@ import { Carousel } from "@/components/ui/carousel";
 import { DotMatrixBackground } from "@/components/ui/dot-matrix-background";
 import {
   Zap, Search, Bell, Settings, Mail, User, AlertCircle, CheckCircle, Info,
-  Code2, Copy, Check, ChevronRight, Sparkles, Layers, Github, RefreshCw, BarChart3, Heart, MousePointerClick, LayoutDashboard, Users, CreditCard, LogOut, Menu, X, Stars, Maximize2, Minimize2, Navigation, Palette, Type, Highlighter, MousePointer2, GalleryHorizontal
+  Code2, Copy, Check, ChevronRight, Sparkles, Layers, Github, RefreshCw, BarChart3, Heart, MousePointerClick, LayoutDashboard, Users, CreditCard, LogOut, Menu, X, Stars, Maximize2, Minimize2, Navigation, Palette, Type, Highlighter, MousePointer2, GalleryHorizontal, Terminal, Folder
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -64,9 +63,7 @@ const componentCategories: ComponentCategory[] = [
   {
     title: "Backgrounds",
     items: [
-      { id: "aurora-background", label: "Aurora BG", icon: Stars },
       { id: "string-background", label: "String BG", icon: Layers },
-      { id: "molecules-bg", label: "Molecules BG", icon: Maximize2 },
       { id: "space-background", label: "Space BG", icon: Stars },
       { id: "dot-matrix-bg", label: "Dot Matrix BG", icon: Layers },
     ]
@@ -85,6 +82,7 @@ const componentCategories: ComponentCategory[] = [
     title: "Interactive UI",
     items: [
       { id: "carousel", label: "Carousel", icon: GalleryHorizontal },
+      { id: "dock", label: "Floating Dock", icon: LayoutDashboard },
       { id: "custom-cursor", label: "Custom Cursor", icon: MousePointer2 },
       { id: "magnetic-element", label: "Magnetic Element", icon: Navigation },
       { id: "stepper", label: "Stepper", icon: Layers },
@@ -803,104 +801,6 @@ export default function SpaceDemo() {
   );
 }
 
-function AuroraBackgroundContent() {
-  const [activePalette, setActivePalette] = useState<"premium" | "violet" | "sunset" | "arctic">("premium");
-  const [isFullscreen, setIsFullscreen] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const handleFullscreenChange = () => {
-      setIsFullscreen(!!document.fullscreenElement);
-    };
-    document.addEventListener("fullscreenchange", handleFullscreenChange);
-    return () => document.removeEventListener("fullscreenchange", handleFullscreenChange);
-  }, []);
-
-  const toggleFullscreen = async () => {
-    if (!containerRef.current) return;
-    try {
-      if (!document.fullscreenElement) {
-        await containerRef.current.requestFullscreen();
-      } else {
-        await document.exitFullscreen();
-      }
-    } catch (err) {
-      console.error("Error attempting to enable fullscreen:", err);
-    }
-  };
-
-  return (
-    <div className="animate-fade-in">
-      <h1 className="font-display text-3xl sm:text-4xl font-bold mb-4 tracking-tight">Aurora Background</h1>
-      <p className="text-base sm:text-lg text-muted-foreground mb-8 max-w-2xl">
-        A highly realistic, animated aurora borealis background effect using HTML Canvas. Perfect for hero sections.
-      </p>
-
-      <ComponentShowcase
-        code={`import { AuroraBackground } from "@/components/ui/AuroraBackground"\n\nexport default function AuroraDemo() {\n  return (\n    <AuroraBackground\n      className="h-[400px] rounded-xl"\n      palette="${activePalette}"\n      speed={1}\n      intensity={1}\n    >\n      <div className="flex flex-col items-center justify-center h-full px-4">\n        <h2 className="text-4xl md:text-6xl font-bold text-white text-center tracking-tight drop-shadow-lg">\n          Hello, World.\n        </h2>\n      </div>\n    </AuroraBackground>\n  )\n}`}
-      >
-        <div className="w-full">
-          <div 
-            ref={containerRef}
-            className={cn(
-              "transition-all duration-500 z-50",
-              isFullscreen ? "fixed inset-0 bg-black" : "relative w-full h-[420px] rounded-2xl overflow-hidden border border-white/10 shadow-2xl"
-            )}
-          >
-            <AuroraBackground
-              className="w-full h-full"
-              palette={activePalette}
-              speed={1}
-              intensity={1}
-              starCount={140}
-            >
-              <div className="absolute top-4 right-4 z-20">
-                <button 
-                  onClick={toggleFullscreen}
-                  className="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white backdrop-blur-md transition-colors border border-white/10"
-                >
-                  {isFullscreen ? <Minimize2 className="w-5 h-5" /> : <Maximize2 className="w-5 h-5" />}
-                </button>
-              </div>
-
-              <div className="absolute inset-0 flex flex-col items-center justify-center px-6 gap-6">
-                <h2 className="text-5xl md:text-6xl font-bold text-white tracking-tight text-center leading-tight drop-shadow-lg">
-                  aurora
-                </h2>
-              </div>
-            </AuroraBackground>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-3">
-            {(["premium", "violet", "sunset", "arctic"] as const).map((p) => (
-              <div 
-                key={p} 
-                onClick={() => setActivePalette(p)}
-                className={cn(
-                  "h-24 rounded-xl cursor-pointer relative overflow-hidden ring-2 transition-all",
-                  activePalette === p ? "ring-ion-500 ring-offset-2 ring-offset-background" : "ring-transparent hover:ring-ion-500/50"
-                )}
-              >
-                <AuroraBackground
-                  className="w-full h-full"
-                  palette={p}
-                  speed={0.5}
-                  intensity={1}
-                  starCount={20}
-                />
-                <div className="absolute inset-0 flex items-end justify-start p-3 bg-gradient-to-t from-black/50 to-transparent">
-                  <span className="text-white text-xs font-medium capitalize tracking-wide drop-shadow-md">
-                    {p}
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </ComponentShowcase>
-    </div>
-  );
-}
 
 function StringBackgroundContent() {
   return (
@@ -933,103 +833,49 @@ function StringBackgroundContent() {
   );
 }
 
-function MoleculesBackgroundContent() {
-  const [isFullscreen, setIsFullscreen] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const handleFullscreenChange = () => {
-      setIsFullscreen(!!document.fullscreenElement);
-    };
-    document.addEventListener("fullscreenchange", handleFullscreenChange);
-    return () => document.removeEventListener("fullscreenchange", handleFullscreenChange);
-  }, []);
-
-  const toggleFullscreen = async () => {
-    if (!containerRef.current) return;
-    try {
-      if (!document.fullscreenElement) {
-        await containerRef.current.requestFullscreen();
-      } else {
-        await document.exitFullscreen();
-      }
-    } catch (err) {
-      console.error("Error attempting to enable fullscreen:", err);
-    }
-  };
-
-  return (
-    <div className="animate-fade-in">
-      <div className="inline-flex items-center gap-2 rounded-full bg-ion-500/[0.08] border border-ion-500/[0.15] px-3 py-1 mb-4">
-        <Sparkles className="w-3.5 h-3.5 text-ion-400" />
-        <span className="text-[11px] font-semibold text-ion-400 uppercase tracking-wider">New</span>
-      </div>
-      <h1 className="font-display text-3xl sm:text-4xl font-bold mb-4 tracking-tight">Molecules Background</h1>
-      <p className="text-base sm:text-lg text-muted-foreground mb-8 max-w-2xl">
-        An interactive, physics-based network of particles that connect to each other and react organically to your cursor movement.
-      </p>
-
-      <ComponentShowcase
-        code={`import { MoleculesBackground } from "@/components/ui/molecules-bg"\n\nexport default function MoleculesDemo() {\n  return (\n    <div className="relative h-[400px] w-full rounded-xl overflow-hidden">\n      <MoleculesBackground\n        particleCount={70}\n        particleColor="rgba(124, 107, 241, 0.6)"\n        lineColor="rgba(124, 107, 241, 0.2)"\n      />\n      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">\n        <h2 className="text-4xl font-bold text-white drop-shadow-lg">Connect</h2>\n      </div>\n    </div>\n  )\n}`}
-      >
-        <div className="w-full">
-          <div 
-            ref={containerRef}
-            className={cn(
-              "transition-all duration-500 z-50",
-              isFullscreen ? "fixed inset-0 bg-[#0a0a0b]" : "relative w-full h-[420px] rounded-2xl overflow-hidden border border-white/10 shadow-2xl"
-            )}
-          >
-            <MoleculesBackground
-              className="w-full h-full absolute inset-0"
-              particleCount={80}
-              particleColor="rgba(124, 107, 241, 0.8)"
-              lineColor="rgba(124, 107, 241, 0.25)"
-            />
-            <div className="absolute top-4 right-4 z-20">
-              <button 
-                onClick={toggleFullscreen}
-                className="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white backdrop-blur-md transition-colors border border-white/10"
-              >
-                {isFullscreen ? <Minimize2 className="w-5 h-5" /> : <Maximize2 className="w-5 h-5" />}
-              </button>
-            </div>
-
-            <div className="absolute inset-0 flex flex-col items-center justify-center px-6 gap-4 pointer-events-none">
-              <div className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/20 bg-black/40 backdrop-blur-md">
-                <MousePointerClick className="w-4 h-4 text-ion-400" />
-                <span className="text-white/80 text-xs font-medium tracking-wide">Hover to interact</span>
-              </div>
-              <h2 className="text-5xl md:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-br from-white to-white/40 tracking-tight text-center leading-tight drop-shadow-2xl">
-                Network
-              </h2>
-            </div>
-          </div>
-        </div>
-      </ComponentShowcase>
-    </div>
-  );
-}
 
 function ButtonsContent() {
   return (
     <div className="animate-fade-in">
-      <h1 className="font-display text-3xl sm:text-4xl font-bold mb-4 tracking-tight">Button</h1>
+      <div className="inline-flex items-center gap-2 rounded-full bg-ion-500/[0.08] border border-ion-500/[0.15] px-3 py-1 mb-4">
+        <Sparkles className="w-3.5 h-3.5 text-ion-400" />
+        <span className="text-[11px] font-semibold text-ion-400 uppercase tracking-wider">Premium</span>
+      </div>
+      <h1 className="font-display text-3xl sm:text-4xl font-bold mb-4 tracking-tight">Interactive Buttons</h1>
       <p className="text-base sm:text-lg text-muted-foreground mb-8 max-w-2xl">
-        Displays a button or a component that looks like a button. Used to trigger an action or event.
+        A masterclass in interaction design. Five incredibly polished, physics-driven, and visually stunning buttons for modern web apps.
       </p>
       
       <ComponentShowcase 
-        code={`import { Button, RippleButton, ExpandButton, LiftButton, PillButton } from "@/components/ui/button"\n\nexport default function ButtonDemo() {\n  return (\n    <div className="flex flex-wrap gap-4 items-center justify-center">\n      <Button variant="ion">Ion Primary</Button>\n      <ExpandButton>Hover Me !</ExpandButton>\n      <PillButton>Continue</PillButton>\n      <LiftButton>LEARN MORE</LiftButton>\n      <RippleButton variant="ion">Ripple Effect</RippleButton>\n      <Button variant="outline">Outline</Button>\n      <Button variant="glass">Glassmorphism</Button>\n    </div>\n  )\n}`}
+        code={`import { 
+  PremiumGlowButton, 
+  FluidButton, 
+  GlassReflectionButton, 
+  ElasticButton, 
+  HolographicButton 
+} from "@/components/ui/button"
+
+export default function ButtonDemo() {
+  return (
+    <div className="flex flex-wrap gap-8 items-center justify-center p-8 bg-zinc-950/50 rounded-xl">
+      <PremiumGlowButton>Premium Glow</PremiumGlowButton>
+      <FluidButton>Fluid Aura</FluidButton>
+      <GlassReflectionButton>Glass Reflect</GlassReflectionButton>
+      <ElasticButton>Elastic Physics</ElasticButton>
+      <HolographicButton>Holographic</HolographicButton>
+    </div>
+  )
+}`}
       >
-        <div className="flex flex-wrap gap-4 items-center justify-center">
-          <Button variant="ion">Ion Primary</Button>
-          <ExpandButton>Hover Me !</ExpandButton>
-          <PillButton>Continue</PillButton>
-          <LiftButton>LEARN MORE</LiftButton>
-          <RippleButton variant="ion">Ripple Effect</RippleButton>
-          <Button variant="outline">Outline</Button>
-          <Button variant="glass">Glassmorphism</Button>
+        <div className="flex flex-wrap gap-12 items-center justify-center w-full min-h-[400px] p-10 bg-[#050505] rounded-xl border border-white/10 relative overflow-hidden">
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-white/[0.03] to-transparent pointer-events-none" />
+          <div className="relative z-10 flex flex-wrap gap-10 items-center justify-center w-full">
+            <PremiumGlowButton>Premium Glow</PremiumGlowButton>
+            <FluidButton>Fluid Aura</FluidButton>
+            <GlassReflectionButton>Glass Reflect</GlassReflectionButton>
+            <ElasticButton>Elastic Physics</ElasticButton>
+            <HolographicButton>Holographic</HolographicButton>
+          </div>
         </div>
       </ComponentShowcase>
     </div>
@@ -1990,6 +1836,58 @@ export default function DotMatrixDemo() {
   );
 }
 
+
+function DockContent() {
+  return (
+    <div className="animate-fade-in">
+      <div className="inline-flex items-center gap-2 rounded-full bg-ion-500/[0.08] border border-ion-500/[0.15] px-3 py-1 mb-4">
+        <Sparkles className="w-3.5 h-3.5 text-ion-400" />
+        <span className="text-[11px] font-semibold text-ion-400 uppercase tracking-wider">New</span>
+      </div>
+      <h1 className="font-display text-3xl sm:text-4xl font-bold mb-4 tracking-tight">Floating Dock</h1>
+      <p className="text-base sm:text-lg text-muted-foreground mb-8 max-w-2xl">
+        A highly interactive floating dock component that magnifies on hover, replicating the iconic macOS dock feel using Framer Motion physics.
+      </p>
+
+      <ComponentShowcase
+        code={`import { Dock } from "@/components/ui/dock"
+import { LayoutDashboard, Terminal, User, Folder, Settings } from "lucide-react"
+
+export default function DockDemo() {
+  return (
+    <div className="flex h-[400px] items-center justify-center bg-[#050505]">
+      <Dock 
+        items={[
+          { icon: <LayoutDashboard className="w-5 h-5" />, label: "Dashboard", onClick: () => console.log("Dashboard") },
+          { icon: <Terminal className="w-5 h-5" />, label: "Terminal", onClick: () => console.log("Terminal") },
+          { icon: <Folder className="w-5 h-5" />, label: "Projects", onClick: () => console.log("Star") },
+          { icon: <User className="w-5 h-5" />, label: "Profile", onClick: () => console.log("Heart") },
+          { icon: <Settings className="w-5 h-5" />, label: "Settings", onClick: () => console.log("Settings") },
+        ]}
+      />
+    </div>
+  )
+}`}
+      >
+        <div className="w-full relative rounded-2xl overflow-hidden min-h-[400px] border border-border/60 bg-black flex flex-col justify-end p-6 pb-12">
+          <div className="absolute inset-0 bg-gradient-to-t from-ion-500/10 to-transparent" />
+          <div className="relative z-10 flex items-center justify-center">
+            <Dock 
+              items={[
+                { icon: <LayoutDashboard className="w-5 h-5" />, label: "Dashboard" },
+                { icon: <Terminal className="w-5 h-5" />, label: "Terminal" },
+                { icon: <Folder className="w-5 h-5" />, label: "Projects" },
+                { icon: <User className="w-5 h-5" />, label: "Profile" },
+                { icon: <Settings className="w-5 h-5" />, label: "Settings" },
+              ]}
+            />
+          </div>
+        </div>
+      </ComponentShowcase>
+    </div>
+  );
+}
+
 export default function ComponentsPage() {
   const [activeSection, setActiveSection] = useState("glassy-text");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -1997,6 +1895,7 @@ export default function ComponentsPage() {
   const renderContent = () => {
     switch (activeSection) {
       case "carousel": return <CarouselContent />;
+      case "dock": return <DockContent />;
       case "custom-cursor": return <CustomCursorContent />;
       case "glassy-text": return <GlassyTextContent />;
       case "text-highlighter": return <TextHighlighterContent />;
@@ -2008,10 +1907,8 @@ export default function ComponentsPage() {
       case "glass-card": return <GlassCardContent />;
       case "spotlight-card": return <SpotlightCardContent />;
       case "magnetic-element": return <MagneticElementContent />;
-      case "aurora-background": return <AuroraBackgroundContent />;
       case "string-background": return <StringBackgroundContent />;
       case "dot-matrix-bg": return <DotMatrixBackgroundContent />;
-      case "molecules-bg": return <MoleculesBackgroundContent />;
       case "space-background": return <SpaceBackgroundContent />;
       case "buttons": return <ButtonsContent />;
       case "badges": return <BadgesContent />;

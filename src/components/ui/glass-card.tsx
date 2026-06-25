@@ -21,20 +21,16 @@ const sizeMap = {
   lg: { args: [3.8, 3.8, 0.05], html: "w-[380px] h-[380px]" }
 };
 
-/* ────────────────────────────────────────────────────────────
-   3D WEBGL IMPLEMENTATION
-────────────────────────────────────────────────────────────── */
+
 function GlassObject3D({ size = "md", customWidth, isHovered, children }: { size?: "sm" | "md" | "lg"; customWidth?: number; isHovered: boolean; children?: React.ReactNode }) {
   const meshRef = useRef<THREE.Mesh>(null);
 
   useFrame((state) => {
     if (!meshRef.current) return;
     
-    // Only rotate if hovering over the main container. Otherwise, return to flat.
     const targetX = isHovered ? state.pointer.x * 0.4 : 0;
     const targetY = isHovered ? state.pointer.y * -0.4 : 0;
 
-    // Lerp towards target rotation for smooth movement
     meshRef.current.rotation.y = THREE.MathUtils.lerp(meshRef.current.rotation.y, targetX, 0.08);
     meshRef.current.rotation.x = THREE.MathUtils.lerp(meshRef.current.rotation.x, targetY, 0.08);
   });
@@ -126,9 +122,7 @@ function GlassCard3D({ className, bgImage, size = "md", customWidth, children }:
   );
 }
 
-/* ────────────────────────────────────────────────────────────
-   2D CSS IMPLEMENTATION
-────────────────────────────────────────────────────────────── */
+
 function GlassCard2D({ className, bgImage, size = "md", customWidth, children }: GlassCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const currentSize = sizeMap[size];
@@ -142,7 +136,7 @@ function GlassCard2D({ className, bgImage, size = "md", customWidth, children }:
     const y = e.clientY - rect.top;
     const centerX = rect.width / 2;
     const centerY = rect.height / 2;
-    const rotateX = ((y - centerY) / centerY) * -12; // Max 12deg
+    const rotateX = ((y - centerY) / centerY) * -12; 
     const rotateY = ((x - centerX) / centerX) * 12;
     
     cardRef.current.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
@@ -191,9 +185,6 @@ function GlassCard2D({ className, bgImage, size = "md", customWidth, children }:
   );
 }
 
-/* ────────────────────────────────────────────────────────────
-   MAIN EXPORT
-────────────────────────────────────────────────────────────── */
 export function GlassCard(props: GlassCardProps) {
   if (props.variant === "2d") {
     return <GlassCard2D {...props} />;
