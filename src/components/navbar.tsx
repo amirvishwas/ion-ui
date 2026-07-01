@@ -10,7 +10,7 @@ import { Moon, Sun, Menu, X, Github, Search, Command } from "lucide-react";
 const navLinks = [
   { href: "/docs", label: "Docs" },
   { href: "/components", label: "Components" },
-  { href: "#features", label: "Features" },
+  { href: "/showcase", label: "Showcase" },
 ];
 
 export function Navbar() {

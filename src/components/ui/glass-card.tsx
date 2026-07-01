@@ -130,6 +130,7 @@ function GlassCard2D({ className, bgImage, size = "md", customWidth, children }:
   const finalHeight = currentSize.args[1] * 100;
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches) return;
     if (!cardRef.current) return;
     const rect = cardRef.current.getBoundingClientRect();
     const x = e.clientX - rect.left;

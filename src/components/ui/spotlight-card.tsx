@@ -23,6 +23,7 @@ export function SpotlightCard({
   // Update CSS custom properties directly — zero re-renders on mouse move
   const handleMouseMove = useCallback(
     (e: React.MouseEvent<HTMLDivElement>) => {
+      if (typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches) return;
       const el = overlayRef.current;
       if (!el) return;
       const rect = divRef.current!.getBoundingClientRect();

@@ -64,6 +64,7 @@ const PremiumGlowButton = React.forwardRef<HTMLButtonElement, MotionButtonProps>
     const mouseY = useMotionValue(0);
 
     function handleMouseMove({ currentTarget, clientX, clientY }: React.MouseEvent) {
+      if (typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches) return;
       const { left, top } = currentTarget.getBoundingClientRect();
       mouseX.set(clientX - left);
       mouseY.set(clientY - top);
@@ -181,6 +182,7 @@ const ElasticButton = React.forwardRef<HTMLButtonElement, MotionButtonProps>(
     const ySpring = useSpring(y, { stiffness: 300, damping: 10 });
 
     const handleMouseMove = (e: React.MouseEvent<HTMLButtonElement>) => {
+      if (typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches) return;
       const rect = e.currentTarget.getBoundingClientRect();
       const hX = (e.clientX - rect.left - rect.width / 2) * 0.4;
       const hY = (e.clientY - rect.top - rect.height / 2) * 0.4;
@@ -223,6 +225,7 @@ const HolographicButton = React.forwardRef<HTMLButtonElement, MotionButtonProps>
     const mouseY = useMotionValue(0);
 
     const handleMouseMove = (e: React.MouseEvent<HTMLButtonElement>) => {
+      if (typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches) return;
       const rect = e.currentTarget.getBoundingClientRect();
       const xPos = (e.clientX - rect.left) / rect.width;
       const yPos = (e.clientY - rect.top) / rect.height;

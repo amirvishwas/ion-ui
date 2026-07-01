@@ -19,8 +19,14 @@ export function Dock({ items, className, itemClassName }: DockProps) {
 
   return (
     <motion.div
-      onMouseMove={(e) => mouseX.set(e.pageX)}
-      onMouseLeave={() => mouseX.set(Infinity)}
+      onMouseMove={(e) => {
+        if (typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches) return;
+        mouseX.set(e.pageX);
+      }}
+      onMouseLeave={() => {
+        if (typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches) return;
+        mouseX.set(Infinity);
+      }}
       className={cn(
         "mx-auto flex h-[72px] items-end gap-3 rounded-[32px] bg-[#0a0a0b]/80 border border-white/[0.08] px-4 pb-3 backdrop-blur-xl shadow-2xl shadow-black/50 ring-1 ring-white/[0.02]",
         className
