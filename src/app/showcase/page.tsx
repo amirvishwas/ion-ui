@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef } from "react";
-import { motion, useScroll, useTransform, useMotionTemplate, useMotionValue, useSpring } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { ExternalLink, ArrowRight, Github } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -64,105 +64,64 @@ const SHOWCASE_PROJECTS = [
   }
 ];
 
-function BentoCard({ project, index }: { project: typeof SHOWCASE_PROJECTS[0], index: number }) {
-  const cardRef = useRef<HTMLDivElement>(null);
-  
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  
-  const mouseXSpring = useSpring(x, { stiffness: 300, damping: 40 });
-  const mouseYSpring = useSpring(y, { stiffness: 300, damping: 40 });
-
-  const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ["5deg", "-5deg"]);
-  const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ["-5deg", "5deg"]);
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches) return;
-    if (!cardRef.current) return;
-    
-    const rect = cardRef.current.getBoundingClientRect();
-    const width = rect.width;
-    const height = rect.height;
-    
-    const mouseX = e.clientX - rect.left;
-    const mouseY = e.clientY - rect.top;
-    
-    const xPct = mouseX / width - 0.5;
-    const yPct = mouseY / height - 0.5;
-    
-    x.set(xPct);
-    y.set(yPct);
-  };
-
-  const handleMouseLeave = () => {
-    x.set(0);
-    y.set(0);
-  };
-
+function ProjectCard({ project, index }: { project: typeof SHOWCASE_PROJECTS[0], index: number }) {
   return (
     <motion.div
-      ref={cardRef}
-      initial={{ opacity: 0, y: 40 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8, delay: index * 0.1, ease: [0.21, 0.47, 0.32, 0.98] }}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      style={{
-        rotateX,
-        rotateY,
-        transformStyle: "preserve-3d"
-      }}
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6, delay: index * 0.1, ease: [0.21, 0.47, 0.32, 0.98] }}
       className={cn(
-        "group relative rounded-[2rem] overflow-hidden bg-white/[0.01] border border-white/[0.05] perspective-1000",
-        project.featured ? "md:col-span-2 md:aspect-[21/9]" : "md:col-span-1 md:aspect-[4/5]",
-        "aspect-[4/5]"
+        "group relative rounded-[2rem] overflow-hidden bg-black border border-white/10 hover:border-white/30 transition-colors duration-500",
+        project.featured ? "md:col-span-2 lg:col-span-2 aspect-square md:aspect-[2/1]" : "col-span-1 aspect-square md:aspect-[4/5]"
       )}
     >
-      {/* Background Image with Monochrome to Color Reveal */}
-      <div 
-        className="absolute inset-0 w-full h-full transform-gpu transition-all duration-700 ease-out group-hover:scale-105"
-        style={{ transform: "translateZ(-20px)" }}
-      >
-        <div className="absolute inset-0 bg-black/40 mix-blend-multiply z-10 transition-opacity duration-500 group-hover:opacity-0" />
+      {/* Background Image */}
+      <div className="absolute inset-0 w-full h-full overflow-hidden">
         <img 
           src={project.image} 
           alt={project.name}
-          className="object-cover w-full h-full grayscale-[0.8] opacity-60 transition-all duration-700 ease-out group-hover:grayscale-0 group-hover:opacity-100"
+          className="object-cover w-full h-full transform transition-transform duration-[1.5s] ease-out group-hover:scale-110 opacity-70 group-hover:opacity-100"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent z-20" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
       </div>
 
-      {/* Content overlay */}
-      <div 
-        className="absolute inset-0 z-30 p-8 md:p-10 flex flex-col justify-end"
-        style={{ transform: "translateZ(30px)" }}
-      >
-        <div className="flex flex-col gap-2 transform transition-transform duration-500 group-hover:-translate-y-4">
-          <div className="flex items-center gap-3 mb-2">
-            {project.tags.map(tag => (
-              <span key={tag} className="text-[10px] uppercase tracking-widest font-bold text-white/50 bg-white/10 px-2 py-1 rounded-sm backdrop-blur-md">
-                {tag}
-              </span>
-            ))}
-          </div>
-          <h3 className="text-3xl md:text-4xl font-display font-bold text-white tracking-tight">
-            {project.name}
-          </h3>
-          <p className="text-white/60 text-sm md:text-base max-w-lg line-clamp-2 mt-1">
+      {/* Floating Pill Link (Top Right) */}
+      <div className="absolute top-6 right-6 z-30 opacity-0 transform translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500">
+        <a 
+          href={project.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white px-4 py-2 rounded-full text-xs font-semibold shadow-2xl transition-colors duration-300"
+        >
+          Visit Site <ExternalLink className="w-3 h-3" />
+        </a>
+      </div>
+
+      {/* Content Section (Bottom) */}
+      <div className="absolute inset-0 z-20 flex flex-col justify-end p-6 md:p-8">
+        <div className="flex flex-wrap gap-2 mb-4 transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
+          {project.tags.map(tag => (
+            <span key={tag} className="text-[9px] uppercase tracking-widest font-bold text-white bg-white/20 backdrop-blur-sm border border-white/10 px-2 py-1 rounded-sm">
+              {tag}
+            </span>
+          ))}
+        </div>
+        
+        <h3 className="text-2xl md:text-3xl font-display font-bold text-white tracking-tight mb-2 group-hover:text-ion-300 transition-colors duration-300">
+          {project.name}
+        </h3>
+        
+        <div className="overflow-hidden">
+          <p className="text-white/60 text-sm md:text-base leading-relaxed transform translate-y-8 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 delay-75">
             {project.description}
           </p>
         </div>
 
-        {/* Floating Action Button - Appears on hover */}
-        <div className="absolute bottom-8 right-8 md:bottom-10 md:right-10 opacity-0 transform translate-y-4 transition-all duration-500 group-hover:opacity-100 group-hover:translate-y-0">
-          <a 
-            href={project.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-center w-12 h-12 rounded-full bg-white text-black hover:scale-110 transition-transform duration-300"
-          >
-            <ArrowRight className="w-5 h-5 -rotate-45" />
-          </a>
+        <div className="flex items-center justify-between pt-4 mt-4 border-t border-white/[0.05] transform translate-y-8 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 delay-150">
+          <span className="text-xs font-medium text-white/50 uppercase tracking-widest">
+            Developed by <span className="text-white font-bold">{project.developer}</span>
+          </span>
         </div>
       </div>
     </motion.div>
@@ -207,11 +166,11 @@ export default function ShowcasePage() {
         </motion.p>
       </motion.div>
 
-      {/* Bento Grid */}
+      {/* Grid */}
       <div className="max-w-7xl mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
           {SHOWCASE_PROJECTS.map((project, i) => (
-            <BentoCard key={project.id} project={project} index={i} />
+            <ProjectCard key={project.id} project={project} index={i} />
           ))}
         </div>
       </div>
