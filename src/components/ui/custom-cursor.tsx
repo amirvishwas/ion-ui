@@ -40,6 +40,10 @@ export function CustomCursor({
   const clickScale = useMotionValue(1);
   const springClick = useSpring(clickScale, { stiffness: 500, damping: 20 });
 
+  const crosshairHeight = useTransform(springHover, [0, 1], [5, 8]);
+  const crosshairOpacity = useTransform(springHover, [0, 1], [0.5, 0.8]);
+  const crosshairTop = useTransform(springHover, [0, 1], ["15%", "5%"]);
+
   const containerRef = useRef<HTMLDivElement>(null);
   const isVisible = useRef(false);
 
@@ -125,7 +129,6 @@ export function CustomCursor({
       ref={containerRef}
       className={cn("pointer-events-none fixed inset-0 z-[9999] opacity-0 transition-opacity duration-300", className)}
     >
-      {/* Trailing glow — soft radial blur that follows loosely */}
       <motion.div
         className="absolute rounded-full"
         style={{
@@ -143,7 +146,6 @@ export function CustomCursor({
         }}
       />
 
-      {/* Center dot — small sharp point */}
       <motion.div
         className="absolute rounded-full"
         style={{
@@ -161,7 +163,6 @@ export function CustomCursor({
         }}
       />
 
-      {/* Crosshair wrapper — optimized to track coreX/Y on a single element */}
       <motion.div
         className="absolute"
         style={{
@@ -175,18 +176,17 @@ export function CustomCursor({
           willChange: "transform",
         }}
       >
-        {/* Crosshair lines — 4 dashes that expand on hover */}
         {[0, 90, 180, 270].map((angle) => (
           <motion.div
             key={angle}
             className="absolute"
             style={{
               width: "1px",
-              height: useTransform(springHover, [0, 1], [5, 8]),
+              height: crosshairHeight,
               backgroundColor: "#fff",
-              opacity: useTransform(springHover, [0, 1], [0.5, 0.8]),
+              opacity: crosshairOpacity,
               left: "50%",
-              top: useTransform(springHover, [0, 1], ["15%", "5%"]),
+              top: crosshairTop,
               translateX: "-50%",
               rotate: `${angle}deg`,
               transformOrigin: `50% ${angle === 0 || angle === 180 ? "200%" : "200%"}`,

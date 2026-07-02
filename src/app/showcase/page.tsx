@@ -76,7 +76,6 @@ function ProjectCard({ project, index }: { project: typeof SHOWCASE_PROJECTS[0],
         project.featured ? "md:col-span-2 lg:col-span-2 aspect-square md:aspect-[2/1]" : "col-span-1 aspect-square md:aspect-[4/5]"
       )}
     >
-      {/* Background Image */}
       <div className="absolute inset-0 w-full h-full overflow-hidden">
         <img 
           src={project.image} 
@@ -86,7 +85,6 @@ function ProjectCard({ project, index }: { project: typeof SHOWCASE_PROJECTS[0],
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
       </div>
 
-      {/* Floating Pill Link (Top Right) */}
       <div className="absolute top-6 right-6 z-30 opacity-0 transform translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500">
         <a 
           href={project.link}
@@ -98,7 +96,6 @@ function ProjectCard({ project, index }: { project: typeof SHOWCASE_PROJECTS[0],
         </a>
       </div>
 
-      {/* Content Section (Bottom) */}
       <div className="absolute inset-0 z-20 flex flex-col justify-end p-6 md:p-8">
         <div className="flex flex-wrap gap-2 mb-4 transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
           {project.tags.map(tag => (
@@ -140,7 +137,6 @@ export default function ShowcasePage() {
 
   return (
     <div ref={containerRef} className="min-h-screen bg-[#030303] selection:bg-white/20 pb-32">
-      {/* Dynamic Header */}
       <motion.div 
         style={{ y: headerY, opacity: headerOpacity }}
         className="pt-40 pb-20 px-6 max-w-7xl mx-auto flex flex-col items-center text-center"
@@ -166,7 +162,6 @@ export default function ShowcasePage() {
         </motion.p>
       </motion.div>
 
-      {/* Grid */}
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
           {SHOWCASE_PROJECTS.map((project, i) => (
@@ -175,7 +170,6 @@ export default function ShowcasePage() {
         </div>
       </div>
 
-      {/* CTA Footer */}
       <motion.div 
         initial={{ opacity: 0, y: 40 }}
         whileInView={{ opacity: 1, y: 0 }}
