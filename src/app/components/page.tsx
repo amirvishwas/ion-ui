@@ -108,38 +108,140 @@ const componentCategories: ComponentCategory[] = [
   }
 ];
 
-function CodeBlock({ code }: { code: string }) {
+function CodeBlock({ code, compact = false }: { code: string, compact?: boolean }) {
   const [copied, setCopied] = useState(false);
   return (
-    <div className="relative group rounded-2xl overflow-hidden border border-border/60 shadow-2xl">
-      <div className="absolute top-4 right-4 flex items-center gap-2 z-10">
+    <div className={cn("relative group overflow-hidden shadow-2xl", compact ? "rounded-xl border border-border/30" : "rounded-2xl border border-border/60")}>
+      <div className={cn("absolute flex items-center gap-2 z-10", compact ? "top-3 right-3" : "top-4 right-4")}>
         <button
           onClick={() => {
             navigator.clipboard?.writeText(code);
             setCopied(true);
             setTimeout(() => setCopied(false), 2000);
           }}
-          className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/5 backdrop-blur-md text-white/60 hover:bg-white/10 hover:text-white transition-all border border-white/10"
+          className={cn("flex items-center justify-center rounded-lg transition-all", compact ? "w-7 h-7 text-white/30 hover:text-white/80 hover:bg-white/5" : "h-8 w-8 bg-white/5 backdrop-blur-md text-white/60 hover:bg-white/10 hover:text-white border border-white/10")}
         >
-          {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+          {copied ? <Check className={cn(compact ? "w-3 h-3" : "w-4 h-4", "text-emerald-400")} /> : <Copy className={compact ? "w-3 h-3" : "w-4 h-4"} />}
         </button>
       </div>
-      <div className="flex items-center px-4 py-3 border-b border-white/[0.06] bg-[#0a0a0b]">
-        <div className="flex gap-1.5">
-          <div className="w-2.5 h-2.5 rounded-full bg-[#ff5f57]" />
-          <div className="w-2.5 h-2.5 rounded-full bg-[#febc2e]" />
-          <div className="w-2.5 h-2.5 rounded-full bg-[#28c840]" />
+      
+      {!compact && (
+        <div className="flex items-center px-4 py-3 border-b border-white/[0.06] bg-[#0a0a0b]">
+          <div className="flex gap-1.5">
+            <div className="w-2.5 h-2.5 rounded-full bg-[#ff5f57]" />
+            <div className="w-2.5 h-2.5 rounded-full bg-[#febc2e]" />
+            <div className="w-2.5 h-2.5 rounded-full bg-[#28c840]" />
+          </div>
+          <div className="ml-3 text-[11px] text-white/30 font-mono">code</div>
         </div>
-        <div className="ml-3 text-[11px] text-white/30 font-mono">code</div>
-      </div>
-      <pre className="bg-[#0a0a0b] p-6 text-[13px] font-mono overflow-x-auto min-h-[350px]">
+      )}
+      <pre className={cn("bg-[#0a0a0b] font-mono overflow-x-auto", compact ? "px-4 py-4 pr-12 text-[12px]" : "p-6 text-[13px] min-h-[350px]")}>
         <code className="text-[#a9b1d6] leading-relaxed">{code}</code>
       </pre>
     </div>
   );
 }
 
-function ComponentShowcase({ children, code }: { children: React.ReactNode, code: string }) {
+type PackageManager = "pnpm" | "npm" | "yarn" | "bun";
+
+function InstallSnippet({ componentName }: { componentName: string }) {
+  const [copied, setCopied] = useState(false);
+  const [pm, setPm] = useState<PackageManager>("npm");
+
+  const commands = {
+    npm: `npx ion-ui-cli add ${componentName}`,
+    pnpm: `pnpm dlx ion-ui-cli add ${componentName}`,
+    yarn: `yarn dlx ion-ui-cli add ${componentName}`,
+    bun: `bunx ion-ui-cli add ${componentName}`
+  };
+
+  const code = commands[pm];
+
+  return (
+    <div className="rounded-xl border border-border/40 bg-[#09090b] shadow-sm flex flex-col overflow-hidden">
+      <div className="flex items-center justify-between px-4 py-3 border-b border-white/[0.04]">
+        <div className="flex items-center gap-4 text-[13px] font-sans text-white/40">
+          <div className="flex items-center justify-center bg-white/10 text-[10px] px-1.5 py-0.5 rounded text-white/70 tracking-tighter font-mono">&gt;_</div>
+          <div className="flex items-center gap-3">
+            {(["pnpm", "npm", "yarn", "bun"] as PackageManager[]).map((manager) => (
+              <span
+                key={manager}
+                onClick={() => setPm(manager)}
+                className={cn(
+                  "cursor-pointer transition-colors px-2 py-0.5 rounded",
+                  pm === manager ? "bg-white/10 text-white" : "hover:text-white"
+                )}
+              >
+                {manager}
+              </span>
+            ))}
+          </div>
+        </div>
+        <button
+          onClick={() => {
+            navigator.clipboard?.writeText(code);
+            setCopied(true);
+            setTimeout(() => setCopied(false), 2000);
+          }}
+          className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-white/40 transition-all hover:bg-white/10 hover:text-white"
+        >
+          {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+        </button>
+      </div>
+      <div className="px-4 py-4 overflow-x-auto text-[13px] font-mono text-white/70">
+        <code className="whitespace-nowrap">{code}</code>
+      </div>
+    </div>
+  );
+}
+
+function UsageSnippet({ componentName }: { componentName: string }) {
+  const [copied, setCopied] = useState(false);
+  const componentNamePascal = componentName.split('-').map(p => p.charAt(0).toUpperCase() + p.slice(1)).join('');
+  const code = `import { ${componentNamePascal} } from "@/components/ui/${componentName}"`;
+  
+  return (
+    <div className="relative group flex items-center justify-between rounded-xl border border-border/40 bg-[#09090b] px-4 py-4 shadow-sm">
+      <div className="flex items-center gap-6 overflow-x-auto scrollbar-hide text-[13px] font-mono">
+        <span className="text-white/30 select-none">1</span>
+        <code className="whitespace-nowrap leading-none">
+          <span className="text-[#ff7b72]">import</span> {"{ "}
+          <span className="text-white">{componentNamePascal}</span>
+          {" }"} <span className="text-[#ff7b72]">from</span> <span className="text-[#a5d6ff]">&quot;@/components/ui/{componentName}&quot;</span>
+        </code>
+      </div>
+      <button
+        onClick={() => {
+          navigator.clipboard?.writeText(code);
+          setCopied(true);
+          setTimeout(() => setCopied(false), 2000);
+        }}
+        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-white/40 transition-all hover:bg-white/10 hover:text-white"
+      >
+        {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+      </button>
+    </div>
+  );
+}
+
+interface PropDef {
+  prop: string;
+  type: string;
+  default: string;
+  desc: string;
+}
+
+function ComponentShowcase({ 
+  children, 
+  code, 
+  componentName, 
+  propsData 
+}: { 
+  children: React.ReactNode, 
+  code: string, 
+  componentName?: string, 
+  propsData?: PropDef[] 
+}) {
   const [refreshKey, setRefreshKey] = useState(0);
 
   return (
@@ -181,6 +283,48 @@ function ComponentShowcase({ children, code }: { children: React.ReactNode, code
           <CodeBlock code={code} />
         </TabsContent>
       </Tabs>
+
+      {componentName && (
+        <div className="mt-16 space-y-10">
+          <div className="space-y-4">
+            <h3 className="text-xl font-display font-semibold tracking-tight">Installation</h3>
+            <InstallSnippet componentName={componentName} />
+          </div>
+
+          <div className="space-y-4">
+            <h3 className="text-xl font-display font-semibold tracking-tight">Usage</h3>
+            <UsageSnippet componentName={componentName} />
+          </div>
+
+          {propsData && propsData.length > 0 && (
+            <div className="space-y-6">
+              <h3 className="text-xl font-display font-bold tracking-tight">Props</h3>
+              <div className="overflow-x-auto rounded-2xl border border-border/40 glass-card">
+                <table className="w-full text-sm">
+                  <thead>
+                    <tr className="border-b border-border/40 bg-black/20">
+                      <th className="text-left py-4 px-6 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">Prop</th>
+                      <th className="text-left py-4 px-6 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">Type</th>
+                      <th className="text-left py-4 px-6 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">Default</th>
+                      <th className="text-left py-4 px-6 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">Description</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {propsData.map((row) => (
+                      <tr key={row.prop} className="border-b border-border/30 hover:bg-white/[0.02] transition-colors">
+                        <td className="py-4 px-6"><code className="text-[12px] font-mono px-1.5 py-0.5 rounded-md bg-white/10 text-white">{row.prop}</code></td>
+                        <td className="py-4 px-6"><code className="text-[12px] font-mono text-ion-400">{row.type}</code></td>
+                        <td className="py-4 px-6"><code className="text-[12px] font-mono text-white/50">{row.default}</code></td>
+                        <td className="py-4 px-6 text-muted-foreground text-[13px] leading-relaxed">{row.desc}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 }
@@ -229,7 +373,7 @@ function CarouselContent() {
         A beautifully smooth animated carousel with drag-to-swipe, auto-play, perspective 3D mode, and spring-based transitions.
       </p>
 
-      <ComponentShowcase
+      <ComponentShowcase componentName="carousel" propsData={[]} 
         code={`import { Carousel } from "@/components/ui/carousel"\n\nexport default function CarouselDemo() {\n  return (\n    <Carousel\n      autoPlay={${autoPlay}}\n      perspective={${perspective}}\n      showArrows={${showArrows}}\n      showDots={${showDots}}\n    >\n      <div className="h-[300px] bg-gradient-to-br from-violet-600 to-indigo-600 rounded-2xl p-10 flex flex-col justify-end">\n        <h3 className="text-2xl font-bold text-white">Slide 1</h3>\n        <p className="text-white/70 mt-2">Your content here</p>\n      </div>\n      <div className="h-[300px] bg-gradient-to-br from-fuchsia-600 to-pink-600 rounded-2xl p-10 flex flex-col justify-end">\n        <h3 className="text-2xl font-bold text-white">Slide 2</h3>\n        <p className="text-white/70 mt-2">Your content here</p>\n      </div>\n    </Carousel>\n  )\n}`}
       >
         <div className="w-full max-w-3xl mx-auto">
@@ -307,7 +451,7 @@ function CustomCursorContent() {
         <CircleCursor />
       )}
 
-      <ComponentShowcase
+      <ComponentShowcase componentName="custom-cursor" propsData={[]} 
         code={variant === "crosshair"
           ? `import { CustomCursor } from "@/components/ui/custom-cursor"
 
@@ -406,7 +550,7 @@ function GlassyTextContent() {
         A glossy, glass-like text component that shines and tilts on hover. The cursor-tracking reflection and 3D tilt give text a premium, physical feel.
       </p>
 
-      <ComponentShowcase
+      <ComponentShowcase componentName="glassy-text" propsData={[]} 
         code={`import { GlassyText } from "@/components/ui/glassy-text"
 
 export default function GlassyTextDemo() {
@@ -473,7 +617,7 @@ function TextHighlighterContent() {
         A flat 2D animated text highlight effect that mimics a real highlighter pen. Sweeps across text on scroll with clean, crisp edges.
       </p>
 
-      <ComponentShowcase
+      <ComponentShowcase componentName="text-highlighter" propsData={[]} 
         code={`import {
   TextHighlighter,
   YellowHighlighter,
@@ -567,7 +711,7 @@ function GlassCardContent() {
         A highly realistic glass card featuring true physical refraction in WebGL, or an optimized lightweight CSS 2D backdrop-filter.
       </p>
 
-      <ComponentShowcase
+      <ComponentShowcase componentName="glass-card" propsData={[]} 
         code={`import { GlassCard } from "@/components/ui/glass-card"\n\nexport default function GlassCardDemo() {\n  return (\n    <div className="h-[500px]">\n      <GlassCard size="${size}"${customWidth ? ` customWidth={${customWidth}}` : ""}${variant === "2d" ? ` variant="2d"` : ""}>\n        <h2 className="text-4xl font-bold mb-2">Glass</h2>\n        <p className="text-sm opacity-80">True physical refraction</p>\n      </GlassCard>\n    </div>\n  )\n}`}
       >
         <div className="w-full h-[500px]">
@@ -656,7 +800,7 @@ function SpotlightCardContent() {
         A highly interactive card that uses radial gradients to track cursor movement, creating a beautiful realistic lighting effect.
       </p>
 
-      <ComponentShowcase
+      <ComponentShowcase componentName="spotlight-card" propsData={[]} 
         code={`import { SpotlightCard } from "@/components/ui/spotlight-card"\n\nexport default function SpotlightDemo() {\n  return (\n    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full max-w-3xl">\n      <SpotlightCard>\n        <h3 className="font-bold text-xl mb-2">Hover me</h3>\n        <p className="text-muted-foreground text-sm">A spotlight effect will follow your cursor over this card.</p>\n      </SpotlightCard>\n      <SpotlightCard spotlightColor="rgba(59, 130, 246, 0.25)">\n        <h3 className="font-bold text-xl mb-2">Custom Color</h3>\n        <p className="text-muted-foreground text-sm">Pass a custom spotlightColor prop to change the gradient.</p>\n      </SpotlightCard>\n    </div>\n  )\n}`}
       >
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-3xl">
@@ -692,7 +836,7 @@ function MagneticElementContent() {
         A wrapper component that creates a physics-based magnetic attraction effect on hover. Perfect for CTA buttons or icons.
       </p>
 
-      <ComponentShowcase
+      <ComponentShowcase componentName="magnetic-element" propsData={[]} 
         code={`import { MagneticElement } from "@/components/ui/magnetic-element"\nimport { Button } from "@/components/ui/button"\n\nexport default function MagneticDemo() {\n  return (\n    <div className="flex gap-8 items-center justify-center">\n      <MagneticElement intensity={0.4}>\n        <Button size="lg" className="rounded-full h-14 px-8 text-lg">\n          Catch Me\n        </Button>\n      </MagneticElement>\n\n      <MagneticElement intensity={0.2} springiness={0.3}>\n        <div className="w-16 h-16 rounded-2xl bg-primary flex items-center justify-center shadow-lg">\n          <Zap className="text-white w-6 h-6" />\n        </div>\n      </MagneticElement>\n    </div>\n  )\n}`}
       >
         <div className="flex gap-12 items-center justify-center">
@@ -749,7 +893,7 @@ function SpaceBackgroundContent() {
         A highly detailed HTML Canvas space scene featuring hundreds of slowly blinking stars that drift randomly in all directions.
       </p>
 
-      <ComponentShowcase
+      <ComponentShowcase componentName="space-background" propsData={[]} 
         code={`import { SpaceBackground } from "@/components/ui/space-background"
 
 export default function SpaceDemo() {
@@ -814,7 +958,7 @@ function StringBackgroundContent() {
         A highly interactive 3D string wave mesh using Three.js and React Three Fiber. Adapts natively to light and dark modes.
       </p>
 
-      <ComponentShowcase
+      <ComponentShowcase componentName="string-background" propsData={[]} 
         code={`import { Canvas } from "@react-three/fiber"\nimport { StringBackground } from "@/components/ui/string-background"\n\nexport default function StringDemo() {\n  return (\n    <div className="relative w-full h-[400px] bg-background border border-border/60 rounded-2xl overflow-hidden">\n      <Canvas\n        camera={{ position: [0, 4, 10], fov: 50 }}\n        dpr={[1, 1.5]}\n        style={{ pointerEvents: "none" }}\n      >\n        <StringBackground />\n      </Canvas>\n    </div>\n  )\n}`}
       >
         <div className="w-full relative rounded-2xl overflow-hidden min-h-[400px] border border-border/60 bg-background/50">
@@ -846,7 +990,7 @@ function ButtonsContent() {
         A masterclass in interaction design. Five incredibly polished, physics-driven, and visually stunning buttons for modern web apps.
       </p>
       
-      <ComponentShowcase 
+      <ComponentShowcase componentName="button" propsData={[]}  
         code={`import { 
   PremiumGlowButton, 
   FluidButton, 
@@ -886,7 +1030,7 @@ function BadgesContent() {
   return (
     <div className="animate-fade-in">
       <h1 className="font-display text-3xl sm:text-4xl font-bold mb-4 tracking-tight">Badge</h1>
-      <ComponentShowcase 
+      <ComponentShowcase componentName="badge" propsData={[]}  
         code={`<Badge>Default</Badge>\n<Badge variant="ion">Ion</Badge>\n<Badge variant="glass">Glass</Badge>\n<Badge variant="glow">Glow</Badge>\n<Badge variant="brutal">Brutal</Badge>\n<Badge variant="gradient">Gradient</Badge>\n<Badge variant="neon">Neon</Badge>`}
       >
         <div className="flex flex-wrap gap-4 items-center justify-center">
@@ -913,7 +1057,7 @@ function CardsContent() {
         Displays a card with header, content, and footer. Used to group related information and actions in a structured format.
       </p>
       
-      <ComponentShowcase 
+      <ComponentShowcase componentName="card" propsData={[]}  
         code={`import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card"\nimport { Button } from "@/components/ui/button"\nimport { BarChart3, Layers, Heart } from "lucide-react"\n\nexport default function CardDemo() {\n  return (\n    <div className="flex flex-wrap gap-6 justify-center">\n      {/* Card Content */}\n    </div>\n  )\n}`}
       >
         <div className="flex flex-wrap gap-6 justify-center">
@@ -1050,7 +1194,7 @@ function TiltedMarqueeContent() {
         A seamless, diagonal scrolling marquee with a hover-pause effect and 3D card interactions.
       </p>
       
-      <ComponentShowcase 
+      <ComponentShowcase componentName="cardsmarquee" propsData={[]}  
         code={`import { TiltedMarquee } from "@/components/ui/cardsmarquee"\n\nexport default function MarqueeDemo() {\n  return (\n    <div className="w-full h-[600px] overflow-hidden rounded-xl border border-white/10">\n      <TiltedMarquee />\n    </div>\n  )\n}`}
       >
         <div className="w-full h-[600px] overflow-hidden rounded-xl relative shadow-2xl border-none">
@@ -1117,7 +1261,7 @@ function CardStackContent() {
         Cards that automatically animate to cycle through content. Great for testimonials or feature highlights.
       </p>
       
-      <ComponentShowcase 
+      <ComponentShowcase componentName="cardstack" propsData={[]}  
         code={`import { CardStack } from "@/components/ui/cardstack"\n\nconst SPACE_CARDS = [\n  {\n    id: 0,\n    name: "Neil Armstrong",\n    designation: "NASA Astronaut",\n    content: <p>That's one small step for man...</p>,\n  }\n];\n\nexport default function CardStackDemo() {\n  return (\n    <div className="flex items-center justify-center w-full h-[350px]">\n      <CardStack items={SPACE_CARDS} />\n    </div>\n  )\n}`}
       >
         <div className="flex items-center justify-center w-full h-[320px] pt-8">
@@ -1172,7 +1316,7 @@ function InputsContent() {
         A collection of beautiful, animated input fields inspired by modern design trends.
       </p>
       
-      <ComponentShowcase 
+      <ComponentShowcase componentName="input" propsData={[]}  
         code={`import { Input } from "@/components/ui/input"\nimport { Search, Mail } from "lucide-react"\n\nexport default function InputDemo() {\n  return (\n    <div className="w-full max-w-sm space-y-4">\n      <Input variant="default" placeholder="Default Input" />\n      <Input variant="filled" placeholder="Filled Input" />\n      <Input variant="glow" placeholder="Glowing Input" />\n      <Input variant="underline" placeholder="Underline Input" />\n      <Input variant="neobrutal" placeholder="Neobrutal Input" />\n    </div>\n  )\n}`}
       >
         <div className="w-full max-w-sm space-y-6">
@@ -1213,7 +1357,7 @@ function AvatarsContent() {
         An image element with a fallback for representing the user.
       </p>
       
-      <ComponentShowcase 
+      <ComponentShowcase componentName="avatar" propsData={[]}  
         code={`import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"\n\nexport default function AvatarDemo() {\n  return (\n    <div className="flex gap-4 items-center justify-center">\n      <Avatar>\n        <AvatarImage src="https://github.com/shadcn.png" />\n        <AvatarFallback>CN</AvatarFallback>\n      </Avatar>\n    </div>\n  )\n}`}
       >
         <div className="flex flex-wrap gap-6 items-center justify-center">
@@ -1241,7 +1385,7 @@ function SwitchesContent() {
         A control that allows the user to toggle between checked and not checked.
       </p>
       
-      <ComponentShowcase 
+      <ComponentShowcase componentName="switch" propsData={[]}  
         code={`import { Switch } from "@/components/ui/switch"\nimport { Bell } from "lucide-react"\n\nexport default function SwitchDemo() {\n  return (\n    <div className="flex items-center justify-between p-4 border rounded-lg w-full max-w-sm bg-background">\n      <div className="flex items-center gap-4">\n        <Bell className="w-5 h-5 text-muted-foreground" />\n        <div className="flex flex-col">\n          <span className="text-sm font-medium">Push Notifications</span>\n          <span className="text-xs text-muted-foreground">Receive alerts on activity.</span>\n        </div>\n      </div>\n      <Switch defaultChecked />\n    </div>\n  )\n}`}
       >
         <div className="flex items-center justify-between p-5 border border-border/60 rounded-xl w-full max-w-sm bg-black/20 backdrop-blur-sm shadow-xl">
@@ -1267,7 +1411,7 @@ function ProgressContent() {
         Displays an indicator showing the completion progress of a task, typically displayed as a progress bar.
       </p>
       
-      <ComponentShowcase 
+      <ComponentShowcase componentName="progress" propsData={[]}  
         code={`import { Progress } from "@/components/ui/progress"\n\nexport default function ProgressDemo() {\n  return (\n    <div className="w-full max-w-md space-y-4">\n      <div className="flex justify-between text-sm">\n        <span className="font-medium">Uploading data...</span>\n        <span className="text-muted-foreground">65%</span>\n      </div>\n      <Progress value={65} className="h-2" />\n    </div>\n  )\n}`}
       >
         <div className="w-full max-w-md space-y-8">
@@ -1291,7 +1435,7 @@ function TabsContentArea() {
         A set of layered sections of content—known as tab panels—that are displayed one at a time.
       </p>
       
-      <ComponentShowcase 
+      <ComponentShowcase componentName="tabs" propsData={[]}  
         code={`import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"\n\nexport default function TabsDemo() {\n  return (\n    <Tabs defaultValue="account" className="w-[400px]">\n      <TabsList className="w-full">\n        <TabsTrigger value="account" className="flex-1">Account</TabsTrigger>\n        <TabsTrigger value="password" className="flex-1">Password</TabsTrigger>\n      </TabsList>\n      <TabsContent value="account" className="p-4 border rounded-xl mt-2 bg-background">\n        Make changes to your account here.\n      </TabsContent>\n    </Tabs>\n  )\n}`}
       >
         <Tabs defaultValue="account" className="w-full max-w-md">
@@ -1321,7 +1465,7 @@ function AccordionContentArea() {
         A vertically stacked set of interactive headings that each reveal a section of content.
       </p>
       
-      <ComponentShowcase 
+      <ComponentShowcase componentName="accordion" propsData={[]}  
         code={`import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion"\n\nexport default function AccordionDemo() {\n  return (\n    <Accordion type="single" defaultValue="item-1" className="w-full max-w-lg bg-background p-4 rounded-xl border">\n      <AccordionItem value="item-1">\n        <AccordionTrigger>Is it accessible?</AccordionTrigger>\n        <AccordionContent>\n          Yes. It adheres to the WAI-ARIA design pattern.\n        </AccordionContent>\n      </AccordionItem>\n    </Accordion>\n  )\n}`}
       >
         <Accordion type="single" defaultValue="item-1" className="w-full max-w-lg bg-card/40 backdrop-blur-sm p-4 px-6 rounded-2xl border border-border/50 shadow-xl">
@@ -1357,7 +1501,7 @@ function TooltipContentArea() {
         A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it.
       </p>
       
-      <ComponentShowcase 
+      <ComponentShowcase componentName="tooltip" propsData={[]}  
         code={`import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from "@/components/ui/tooltip"\nimport { Button } from "@/components/ui/button"\n\nexport default function TooltipDemo() {\n  return (\n    <TooltipProvider>\n      <Tooltip>\n        <TooltipTrigger asChild>\n          <Button variant="outline">Hover</Button>\n        </TooltipTrigger>\n        <TooltipContent>\n          <p>Add to library</p>\n        </TooltipContent>\n      </Tooltip>\n    </TooltipProvider>\n  )\n}`}
       >
         <TooltipProvider>
@@ -1395,7 +1539,7 @@ function AlertsContentArea() {
         Displays a callout for user attention.
       </p>
       
-      <ComponentShowcase 
+      <ComponentShowcase componentName="alert" propsData={[]}  
         code={`import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert"\nimport { Zap, AlertCircle } from "lucide-react"\n\nexport default function AlertDemo() {\n  return (\n    <div className="space-y-4 w-full max-w-xl">\n      <Alert variant="info">\n        <Zap className="h-4 w-4" />\n        <AlertTitle>Update Available</AlertTitle>\n      </Alert>\n    </div>\n  )\n}`}
       >
         <div className="w-full max-w-xl space-y-4">
@@ -1438,7 +1582,7 @@ function StepperContentArea() {
         A highly interactive step-by-step progress component. Features fluid line animations, glowing active states, and a beautiful success screen upon completion.
       </p>
 
-      <ComponentShowcase 
+      <ComponentShowcase componentName="stepper" propsData={[]}  
         code={`import { AnimatedStepper } from "@/components/ui/stepper"
 
 const steps = [
@@ -1486,7 +1630,7 @@ function DecryptedTextContent() {
         A hacker-style text decryption effect that cycles through characters before revealing the final text.
       </p>
 
-      <ComponentShowcase
+      <ComponentShowcase componentName="decrypted-text" propsData={[]} 
         code={`import { DecryptedText } from "@/components/ui/decrypted-text"
 
 export default function DecryptedTextDemo() {
@@ -1573,7 +1717,7 @@ function ScrollRevealTextContent() {
         A premium scroll-triggered text animation that reveals content character by character as it enters the viewport. Perfect for hero sections and dramatic copy.
       </p>
 
-      <ComponentShowcase
+      <ComponentShowcase componentName="scroll-reveal-text" propsData={[]} 
         code={`import { ScrollRevealText } from "@/components/ui/scroll-reveal-text"
 
 export default function ScrollRevealDemo() {
@@ -1626,7 +1770,7 @@ function AsciiTextContent() {
         A block of constantly shifting ASCII and binary characters that parts to reveal a hidden message on hover.
       </p>
 
-      <ComponentShowcase
+      <ComponentShowcase componentName="ascii-text" propsData={[]} 
         code={`import { AsciiText } from "@/components/ui/ascii-text"
 
 export default function AsciiDemo() {
@@ -1692,7 +1836,7 @@ function AnimatedTerminalContent() {
         A highly detailed, animated pseudo-terminal component. Perfect for showcasing CLI tools, commands, or adding a developer aesthetic to your landing pages.
       </p>
 
-      <ComponentShowcase
+      <ComponentShowcase componentName="animated-terminal" propsData={[]} 
         code={`import { AnimatedTerminal } from "@/components/ui/animated-terminal"
 
 export default function TerminalDemo() {
@@ -1746,7 +1890,7 @@ function CalendarContent() {
         A sleek and highly customizable calendar component. Completely native, lightweight, and built without heavy date libraries.
       </p>
 
-      <ComponentShowcase
+      <ComponentShowcase componentName="calendar" propsData={[]} 
         code={`import { Calendar } from "@/components/ui/calendar"
 import { useState } from "react"
 
@@ -1789,7 +1933,7 @@ function DotMatrixBackgroundContent() {
         A premium LED/halftone style background. Features drifting gradient orbs behind a crisp dot matrix mask, with dynamic mouse tracking.
       </p>
 
-      <ComponentShowcase
+      <ComponentShowcase componentName="dot-matrix-background" propsData={[]} 
         code={`import { DotMatrixBackground } from "@/components/ui/dot-matrix-background"
 
 export default function DotMatrixDemo() {
@@ -1849,7 +1993,7 @@ function DockContent() {
         A highly interactive floating dock component that magnifies on hover, replicating the iconic macOS dock feel using Framer Motion physics.
       </p>
 
-      <ComponentShowcase
+      <ComponentShowcase componentName="dock" propsData={[]} 
         code={`import { Dock } from "@/components/ui/dock"
 import { LayoutDashboard, Terminal, User, Folder, Settings } from "lucide-react"
 

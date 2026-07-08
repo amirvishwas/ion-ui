@@ -27,23 +27,9 @@ export async function add(componentName: string) {
       fs.mkdirSync(uiDir, { recursive: true });
     }
 
-    // In a real published CLI, this would point to the production URL:
-    // e.g. "https://ion-ui.com/registry/components.json"
-    // For local testing, we fallback to localhost or a relative file if server is down.
-    let registry: any[] = [];
-    try {
-      const res = await fetch("http://localhost:3000/registry/components.json");
-      if (!res.ok) throw new Error("Failed to fetch from localhost");
-      registry = await res.json();
-    } catch (e) {
-      // Fallback to local file for dev testing if Next.js isn't running
-      const localRegistryPath = path.join(__dirname, "../../../../public/registry/components.json");
-      if (fs.existsSync(localRegistryPath)) {
-        registry = JSON.parse(fs.readFileSync(localRegistryPath, "utf8"));
-      } else {
-        throw new Error("Could not reach registry server and local fallback failed.");
-      }
-    }
+    // We bundle the registry directly inside the CLI to ensure it works anywhere
+    // without relying on the website's uptime or localhost.
+    const registry = (await import("../registry.json")).default;
 
     const component = registry.find((c: any) => c.name === componentName);
 
