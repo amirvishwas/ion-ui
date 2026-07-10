@@ -3,9 +3,11 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useTheme } from "@/components/theme-provider";
+import { useSearch } from "@/components/search-provider";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Moon, Sun, Menu, X, Github, Search, Command } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 
 const navLinks = [
   { href: "/docs", label: "Docs" },
@@ -15,6 +17,7 @@ const navLinks = [
 
 export function Navbar() {
   const { theme, setTheme } = useTheme();
+  const { setIsOpen } = useSearch();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -30,9 +33,18 @@ export function Navbar() {
     setTheme(theme === "dark" ? "light" : "dark");
   };
 
+  const [isMac, setIsMac] = useState(true);
+
+  useEffect(() => {
+    if (typeof navigator !== "undefined") {
+      setIsMac(navigator.userAgent.indexOf("Mac") !== -1);
+    }
+  }, []);
+
   if (!mounted) return null;
 
   return (
+    <>
     <header
       className={cn(
         "fixed top-0 inset-x-0 z-50 transition-all duration-500",
@@ -71,11 +83,14 @@ export function Navbar() {
           </div>
 
           <div className="flex items-center gap-3">
-            <button className="hidden lg:flex items-center gap-2 bg-muted/40 hover:bg-muted/60 border border-border/50 rounded-lg px-3 py-1.5 text-sm text-muted-foreground transition-all duration-200 w-56 group">
-              <Search className="w-3.5 h-3.5 opacity-50" />
-              <span className="flex-1 text-left text-xs">Search components...</span>
-              <kbd className="hidden sm:inline-flex h-5 items-center gap-0.5 rounded border border-border bg-background/80 px-1.5 font-mono text-[10px] font-medium text-muted-foreground/70">
-                <Command className="w-2.5 h-2.5" />K
+            <button 
+              onClick={() => setIsOpen(true)}
+              className="hidden lg:flex items-center gap-2 bg-muted/40 hover:bg-muted/60 border border-border/50 rounded-lg px-3 py-1.5 text-sm text-muted-foreground transition-all duration-200 w-56 group"
+            >
+              <Search className="w-3.5 h-3.5 opacity-50 shrink-0" />
+              <span className="flex-1 text-left text-xs truncate">Search components...</span>
+              <kbd className="hidden sm:inline-flex h-5 items-center gap-0.5 rounded border border-border bg-background/80 px-1.5 font-mono text-[10px] font-medium text-muted-foreground/70 shrink-0 whitespace-nowrap">
+                {isMac ? <Command className="w-2.5 h-2.5" /> : "Ctrl "}K
               </kbd>
             </button>
 
@@ -111,38 +126,52 @@ export function Navbar() {
           </div>
         </div>
 
-        {mobileOpen && (
-          <div className="md:hidden py-4 border-t border-border/50 animate-fade-in">
-            <div className="flex flex-col gap-1">
-              <div className="mb-3">
-                <div className="flex items-center gap-2 bg-muted/40 border border-border/50 rounded-lg px-3 py-2 text-sm text-muted-foreground w-full">
-                  <Search className="w-4 h-4 opacity-50" />
-                  <input
-                    type="text"
-                    placeholder="Search..."
-                    className="bg-transparent border-none outline-none w-full text-foreground placeholder:text-muted-foreground text-sm"
-                  />
-                </div>
-              </div>
+      </nav>
+    </header>
+
+    <AnimatePresence>
+      {mobileOpen && (
+        <motion.div
+          initial={{ x: "100%" }}
+          animate={{ x: 0 }}
+          exit={{ x: "100%" }}
+          transition={{ type: "spring", bounce: 0, duration: 0.3 }}
+          className="fixed inset-0 top-16 z-50 bg-background border-t border-border/50 p-6 md:hidden overflow-y-auto shadow-2xl"
+        >
+          <div className="flex flex-col gap-6">
+            <button 
+              onClick={() => {
+                setIsOpen(true);
+                setMobileOpen(false);
+              }}
+              className="flex items-center gap-3 bg-muted/40 hover:bg-muted/60 transition-colors border border-border/50 rounded-xl px-4 py-3.5 text-base text-muted-foreground w-full text-left shadow-sm"
+            >
+              <Search className="w-5 h-5 opacity-50" />
+              <span>Search components, docs...</span>
+            </button>
+            
+            <div className="flex flex-col gap-2">
               {navLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className="px-3 py-2.5 text-sm font-medium text-muted-foreground hover:text-foreground rounded-lg hover:bg-accent/50 transition-colors"
+                  className="block px-4 py-3.5 text-lg font-medium text-muted-foreground hover:text-foreground hover:bg-accent/50 rounded-xl transition-colors"
                 >
                   {link.label}
                 </Link>
               ))}
-              <div className="mt-3 pt-3 border-t border-border/50">
-                <Button className="w-full bg-gradient-to-r from-ion-500 to-ion-600 text-white border-0" asChild>
-                  <Link href="/components">Get Started</Link>
-                </Button>
-              </div>
+            </div>
+            
+            <div className="mt-4 pt-6 border-t border-border/50">
+              <Button className="w-full bg-gradient-to-r from-ion-500 to-ion-600 text-white border-0 shadow-lg shadow-ion-500/20 py-6 text-lg" asChild>
+                <Link href="/components" onClick={() => setMobileOpen(false)}>Get Started</Link>
+              </Button>
             </div>
           </div>
-        )}
-      </nav>
-    </header>
+        </motion.div>
+      )}
+    </AnimatePresence>
+    </>
   );
 }

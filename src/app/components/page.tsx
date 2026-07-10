@@ -2036,6 +2036,22 @@ export default function ComponentsPage() {
   const [activeSection, setActiveSection] = useState("glassy-text");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  // Sync active section with URL hash
+  useEffect(() => {
+    const handleHashChange = () => {
+      const hash = window.location.hash.replace("#", "");
+      if (hash) {
+        setActiveSection(hash);
+      }
+    };
+
+    // Run on initial load
+    handleHashChange();
+
+    window.addEventListener("hashchange", handleHashChange);
+    return () => window.removeEventListener("hashchange", handleHashChange);
+  }, []);
+
   const renderContent = () => {
     switch (activeSection) {
       case "carousel": return <CarouselContent />;
@@ -2095,7 +2111,9 @@ export default function ComponentsPage() {
                       return (
                         <button
                           key={section.id}
-                          onClick={() => setActiveSection(section.id)}
+                          onClick={() => {
+                            window.location.hash = section.id;
+                          }}
                           className={cn(
                             "w-full flex items-center px-4 py-2 text-sm font-medium transition-all duration-200 group relative",
                             isActive 
@@ -2148,7 +2166,7 @@ export default function ComponentsPage() {
                           <button
                             key={section.id}
                             onClick={() => {
-                              setActiveSection(section.id);
+                              window.location.hash = section.id;
                               setMobileMenuOpen(false);
                             }}
                             className={cn(

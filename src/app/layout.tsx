@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
+import { SearchProvider } from "@/components/search-provider";
+import { SearchDialog } from "@/components/search-dialog";
 import { Navbar } from "@/components/navbar";
 
 export const metadata: Metadata = {
@@ -29,8 +31,11 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange={false}
         >
-          <Navbar />
-          <main>{children}</main>
+          <SearchProvider>
+            <Navbar />
+            <main>{children}</main>
+            <SearchDialog />
+          </SearchProvider>
         </ThemeProvider>
       </body>
     </html>
