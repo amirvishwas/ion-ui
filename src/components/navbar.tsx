@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Moon, Sun, Menu, X, Github, Search, Command } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Logo } from "@/components/logo";
 
 const navLinks = [
   { href: "/docs", label: "Docs" },
@@ -57,15 +58,12 @@ export function Navbar() {
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center gap-10">
             <Link href="/" className="flex items-center gap-2.5 group">
-              <div className="relative w-8 h-8 rounded-lg bg-gradient-to-br from-ion-500 via-ion-600 to-ion-700 flex items-center justify-center shadow-lg shadow-ion-500/20 group-hover:shadow-ion-500/40 transition-all duration-300 group-hover:scale-105">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" className="text-white">
-                  <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="currentColor" fillOpacity="0.9"/>
-                  <path d="M2 17L12 22L22 17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                  <path d="M2 12L12 17L22 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                </svg>
+              <div className="relative w-8 h-8 rounded-lg flex items-center justify-center transition-all duration-300 group-hover:scale-105">
+                <Logo className="w-8 h-8 text-ion-500" />
               </div>
-              <span className="font-display font-bold text-lg tracking-tight">
-                Ion UI
+              <span className="font-display text-xl tracking-tight flex items-center">
+                <span className="font-bold">ion</span>
+                <span className="text-ion-500 font-medium ml-[1px]">ui</span>
               </span>
             </Link>
 
@@ -113,7 +111,7 @@ export function Navbar() {
 
             <div className="hidden md:block pl-2 border-l border-border/50">
               <Button size="sm" asChild className="h-8 px-4 text-xs font-semibold rounded-lg bg-gradient-to-r from-ion-500 to-ion-600 text-white shadow-lg shadow-ion-500/20 hover:shadow-ion-500/30 hover:from-ion-600 hover:to-ion-700 border-0 transition-all duration-300">
-                <Link href="/components">Get Started</Link>
+                <Link href="/docs">Get Started</Link>
               </Button>
             </div>
 
@@ -125,7 +123,6 @@ export function Navbar() {
             </button>
           </div>
         </div>
-
       </nav>
     </header>
 
@@ -165,7 +162,7 @@ export function Navbar() {
             
             <div className="mt-4 pt-6 border-t border-border/50">
               <Button className="w-full bg-gradient-to-r from-ion-500 to-ion-600 text-white border-0 shadow-lg shadow-ion-500/20 py-6 text-lg" asChild>
-                <Link href="/components" onClick={() => setMobileOpen(false)}>Get Started</Link>
+                <Link href="/docs" onClick={() => setMobileOpen(false)}>Get Started</Link>
               </Button>
             </div>
           </div>

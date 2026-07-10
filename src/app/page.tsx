@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useState, useEffect, useRef, useMemo } from "react";
+import { cn } from "@/lib/utils";
+import { Logo } from "@/components/logo";
 import Link from "next/link";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
@@ -798,37 +800,12 @@ export default function HomePage() {
         <div className="mx-auto max-w-6xl px-6">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-2.5">
-              <div className="w-6 h-6 rounded-md bg-gradient-to-br from-ion-500 to-ion-600 flex items-center justify-center">
-                <svg
-                  width="12"
-                  height="12"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  className="text-white"
-                >
-                  <path
-                    d="M12 2L2 7L12 12L22 7L12 2Z"
-                    fill="currentColor"
-                    fillOpacity="0.9"
-                  />
-                  <path
-                    d="M2 17L12 22L22 17"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="M2 12L12 17L22 12"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
+              <div className="w-6 h-6 flex items-center justify-center">
+                <Logo className="w-6 h-6 text-ion-500" />
               </div>
-              <span className="font-display font-bold text-sm tracking-tight">
-                Ion UI
+              <span className="font-display text-base tracking-tight flex items-center">
+                <span className="font-bold">ion</span>
+                <span className="text-ion-500 font-medium ml-[1px]">ui</span>
               </span>
             </div>
             <p className="text-xs text-muted-foreground">
