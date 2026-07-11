@@ -1,8 +1,11 @@
 {
   "name": "ion-ui-cli",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "CLI for Ion UI",
   "main": "dist/index.js",
+  "files": [
+    "dist"
+  ],
   "bin": {
     "ion-ui": "./dist/index.js"
   },
@@ -20,6 +23,7 @@
   },
   "devDependencies": {
     "@types/node": "^20.0.0",
+    "@types/node-fetch": "^2.6.13",
     "@types/prompts": "^2.4.9",
     "typescript": "^5.0.0"
   }

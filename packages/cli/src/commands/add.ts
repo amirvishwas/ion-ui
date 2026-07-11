@@ -3,6 +3,8 @@ import path from "path";
 import chalk from "chalk";
 import ora from "ora";
 import { execSync } from "child_process";
+import fetch from "node-fetch";
+import registryData from "../registry.json";
 
 export async function add(componentName: string) {
   if (!componentName) {
@@ -27,9 +29,16 @@ export async function add(componentName: string) {
       fs.mkdirSync(uiDir, { recursive: true });
     }
 
-    // We bundle the registry directly inside the CLI to ensure it works anywhere
-    // without relying on the website's uptime or localhost.
-    const registry = (await import("../registry.json")).default;
+    // Attempt to fetch the live registry from the website so users always get the latest components
+    let registry: any[] = registryData;
+    try {
+      const res = await fetch("https://ion-ui.com/registry/components.json");
+      if (res.ok) {
+        registry = (await res.json()) as any[];
+      }
+    } catch (error) {
+      // Silently fallback to the local bundled registry if offline or website is down
+    }
 
     const component = registry.find((c: any) => c.name === componentName);
 
