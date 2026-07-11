@@ -12,9 +12,8 @@ export function SearchDialog() {
   const { isOpen, setIsOpen, toggleSearch } = useSearch();
   const router = useRouter();
 
-  // Cmd+K shortcut is handled globally in SearchProvider
 
-  const onSelect = (href: string) => {
+  const handleSelect = (href: string) => {
     setIsOpen(false);
     const [path, hash] = href.split("#");
     if (window.location.pathname === path && hash) {
@@ -54,29 +53,37 @@ export function SearchDialog() {
             
             <Command.Group heading="Documentation" className="px-2 py-1.5 text-xs font-medium text-muted-foreground [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5">
               <Command.Item
-                onSelect={() => onSelect("/docs#introduction")}
-                className="relative flex cursor-pointer select-none items-center rounded-sm px-2 py-2.5 text-sm outline-none aria-selected:bg-accent aria-selected:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50"
+                value="Introduction"
+                onSelect={() => handleSelect("/docs#introduction")}
+                onPointerUp={() => handleSelect("/docs#introduction")}
+                className="relative flex cursor-pointer select-none items-center rounded-sm px-2 py-2.5 text-sm text-foreground outline-none aria-selected:bg-accent aria-selected:text-accent-foreground"
               >
                 <FileText className="mr-2 h-4 w-4 text-ion-500" />
                 <span>Introduction</span>
               </Command.Item>
               <Command.Item
-                onSelect={() => onSelect("/docs#getting-started")}
-                className="relative flex cursor-pointer select-none items-center rounded-sm px-2 py-2.5 text-sm outline-none aria-selected:bg-accent aria-selected:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50"
+                value="Getting Started"
+                onSelect={() => handleSelect("/docs#getting-started")}
+                onPointerUp={() => handleSelect("/docs#getting-started")}
+                className="relative flex cursor-pointer select-none items-center rounded-sm px-2 py-2.5 text-sm text-foreground outline-none aria-selected:bg-accent aria-selected:text-accent-foreground"
               >
                 <ArrowRight className="mr-2 h-4 w-4 text-ion-500" />
                 <span>Getting Started</span>
               </Command.Item>
               <Command.Item
-                onSelect={() => onSelect("/docs#installation")}
-                className="relative flex cursor-pointer select-none items-center rounded-sm px-2 py-2.5 text-sm outline-none aria-selected:bg-accent aria-selected:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50"
+                value="Installation"
+                onSelect={() => handleSelect("/docs#installation")}
+                onPointerUp={() => handleSelect("/docs#installation")}
+                className="relative flex cursor-pointer select-none items-center rounded-sm px-2 py-2.5 text-sm text-foreground outline-none aria-selected:bg-accent aria-selected:text-accent-foreground"
               >
                 <ArrowRight className="mr-2 h-4 w-4 text-ion-500" />
                 <span>Installation</span>
               </Command.Item>
               <Command.Item
-                onSelect={() => onSelect("/docs#cli")}
-                className="relative flex cursor-pointer select-none items-center rounded-sm px-2 py-2.5 text-sm outline-none aria-selected:bg-accent aria-selected:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50"
+                value="CLI Usage"
+                onSelect={() => handleSelect("/docs#cli")}
+                onPointerUp={() => handleSelect("/docs#cli")}
+                className="relative flex cursor-pointer select-none items-center rounded-sm px-2 py-2.5 text-sm text-foreground outline-none aria-selected:bg-accent aria-selected:text-accent-foreground"
               >
                 <ArrowRight className="mr-2 h-4 w-4 text-ion-500" />
                 <span>CLI Usage</span>
@@ -105,8 +112,9 @@ export function SearchDialog() {
                   <Command.Item
                     key={component.name}
                     value={component.name}
-                    onSelect={() => onSelect(`/components#${hash}`)}
-                    className="relative flex cursor-pointer select-none items-center rounded-sm px-2 py-2.5 text-sm outline-none aria-selected:bg-accent aria-selected:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50"
+                    onSelect={() => handleSelect(`/components#${hash}`)}
+                    onPointerUp={() => handleSelect(`/components#${hash}`)}
+                    className="relative flex cursor-pointer select-none items-center rounded-sm px-2 py-2.5 text-sm text-foreground outline-none aria-selected:bg-accent aria-selected:text-accent-foreground"
                   >
                     <Component className="mr-2 h-4 w-4 text-ion-400" />
                     <span className="capitalize">{component.name.replace(/-/g, ' ')}</span>

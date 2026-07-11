@@ -15,7 +15,6 @@ export function SearchProvider({ children }: { children: React.ReactNode }) {
 
   const toggleSearch = () => setIsOpen((prev) => !prev);
 
-  // Handle Cmd+K global shortcut
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
