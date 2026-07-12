@@ -111,7 +111,7 @@ const componentCategories: ComponentCategory[] = [
 function CodeBlock({ code, compact = false }: { code: string, compact?: boolean }) {
   const [copied, setCopied] = useState(false);
   return (
-    <div className={cn("relative group overflow-hidden shadow-2xl", compact ? "rounded-xl border border-border/30" : "rounded-2xl border border-border/60")}>
+    <div className={cn("relative group overflow-hidden shadow-xl", compact ? "rounded-xl border border-white/10 dark:border-white/10" : "rounded-2xl border border-white/10 dark:border-white/10")}>
       <div className={cn("absolute flex items-center gap-2 z-10", compact ? "top-3 right-3" : "top-4 right-4")}>
         <button
           onClick={() => {
@@ -158,8 +158,8 @@ function InstallSnippet({ componentName }: { componentName: string }) {
   const code = commands[pm];
 
   return (
-    <div className="rounded-xl border border-border/40 bg-[#09090b] shadow-sm flex flex-col overflow-hidden">
-      <div className="flex items-center justify-between px-4 py-3 border-b border-white/[0.04]">
+    <div className="rounded-xl border border-white/10 dark:border-white/10 bg-[#09090b] shadow-md flex flex-col overflow-hidden">
+      <div className="flex items-center justify-between px-4 py-3 border-b border-white/[0.06]">
         <div className="flex items-center gap-4 text-[13px] font-sans text-white/40">
           <div className="flex items-center justify-center bg-white/10 text-[10px] px-1.5 py-0.5 rounded text-white/70 tracking-tighter font-mono">&gt;_</div>
           <div className="flex items-center gap-3">
@@ -201,7 +201,7 @@ function UsageSnippet({ componentName }: { componentName: string }) {
   const code = `import { ${componentNamePascal} } from "@/components/ui/${componentName}"`;
   
   return (
-    <div className="relative group flex items-center justify-between rounded-xl border border-border/40 bg-[#09090b] px-4 py-4 shadow-sm">
+    <div className="relative group flex items-center justify-between rounded-xl border border-white/10 dark:border-white/10 bg-[#09090b] px-4 py-4 shadow-md">
       <div className="flex items-center gap-6 overflow-x-auto scrollbar-hide text-[13px] font-mono">
         <span className="text-white/30 select-none">1</span>
         <code className="whitespace-nowrap leading-none">
@@ -263,12 +263,12 @@ function ComponentShowcase({
         </TabsList>
         
         <TabsContent value="preview" className="mt-8">
-          <div className="relative flex min-h-[400px] w-full items-center justify-center rounded-2xl border border-border/60 bg-black/20 backdrop-blur-sm p-4 sm:p-10 ring-offset-background overflow-hidden shadow-2xl">
-            <div className="absolute inset-0 grid-pattern opacity-[0.15] pointer-events-none" />
+          <div className="relative flex min-h-[400px] w-full items-center justify-center rounded-2xl border border-border/60 bg-zinc-50/50 dark:bg-black/20 backdrop-blur-sm p-4 sm:p-10 ring-offset-background overflow-hidden shadow-sm dark:shadow-2xl">
+            <div className="absolute inset-0 grid-pattern opacity-[0.05] dark:opacity-[0.15] pointer-events-none" />
             <div className="absolute top-4 right-4 z-10">
                <button 
                  onClick={() => setRefreshKey(prev => prev + 1)}
-                 className="flex items-center justify-center w-8 h-8 rounded-lg bg-white/5 backdrop-blur-md border border-white/10 text-white/60 hover:bg-white/10 hover:text-white transition-all shadow-sm"
+                 className="flex items-center justify-center w-8 h-8 rounded-lg bg-foreground/5 dark:bg-white/5 backdrop-blur-md border border-foreground/10 dark:border-white/10 text-foreground/60 hover:bg-foreground/10 dark:hover:bg-white/10 hover:text-foreground dark:hover:text-white transition-all shadow-sm"
                  title="Refresh preview"
                >
                  <RefreshCw className="w-4 h-4" />
@@ -302,7 +302,7 @@ function ComponentShowcase({
               <div className="overflow-x-auto rounded-2xl border border-border/40 glass-card">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="border-b border-border/40 bg-black/20">
+                    <tr className="border-b border-border/40 bg-muted/50 dark:bg-black/20">
                       <th className="text-left py-4 px-6 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">Prop</th>
                       <th className="text-left py-4 px-6 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">Type</th>
                       <th className="text-left py-4 px-6 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">Default</th>
@@ -311,10 +311,10 @@ function ComponentShowcase({
                   </thead>
                   <tbody>
                     {propsData.map((row) => (
-                      <tr key={row.prop} className="border-b border-border/30 hover:bg-white/[0.02] transition-colors">
-                        <td className="py-4 px-6"><code className="text-[12px] font-mono px-1.5 py-0.5 rounded-md bg-white/10 text-white">{row.prop}</code></td>
-                        <td className="py-4 px-6"><code className="text-[12px] font-mono text-ion-400">{row.type}</code></td>
-                        <td className="py-4 px-6"><code className="text-[12px] font-mono text-white/50">{row.default}</code></td>
+                      <tr key={row.prop} className="border-b border-border/30 hover:bg-muted/30 dark:hover:bg-white/[0.02] transition-colors">
+                        <td className="py-4 px-6"><code className="text-[12px] font-mono px-1.5 py-0.5 rounded-md bg-foreground/5 dark:bg-white/10 text-foreground dark:text-white">{row.prop}</code></td>
+                        <td className="py-4 px-6"><code className="text-[12px] font-mono text-ion-600 dark:text-ion-400">{row.type}</code></td>
+                        <td className="py-4 px-6"><code className="text-[12px] font-mono text-muted-foreground">{row.default}</code></td>
                         <td className="py-4 px-6 text-muted-foreground text-[13px] leading-relaxed">{row.desc}</td>
                       </tr>
                     ))}
@@ -1864,7 +1864,7 @@ export default function TerminalDemo() {
               { text: "Resolving packages...", delay: 600, className: "text-muted-foreground" },
               { text: "Fetching dependencies...", delay: 400, className: "text-muted-foreground" },
               { text: "added 124 packages, and audited 125 packages in 0.8s", className: "text-green-500", delay: 300 },
-              { text: "ion-ui init", isCommand: true, delay: 1200, typingSpeed: 50 },
+              { text: "npx ion-ui-cli init", isCommand: true, delay: 1200, typingSpeed: 50 },
               { text: "Initializing project configuration...", delay: 600, className: "text-muted-foreground" },
               { text: "Success! ion-ui configuration written to components.json", className: "text-ion-400 drop-shadow-[0_0_8px_rgba(124,107,241,0.5)]", delay: 400 }
             ]}

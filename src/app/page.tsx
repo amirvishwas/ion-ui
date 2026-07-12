@@ -175,7 +175,7 @@ function TerminalBlock() {
   }, []);
 
   const copyCommand = () => {
-    navigator.clipboard?.writeText("npx ion-ui@latest init");
+    navigator.clipboard?.writeText("npx ion-ui-cli init");
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -211,7 +211,7 @@ function TerminalBlock() {
           {lines.includes(0) && (
             <div className="flex items-center gap-2 mb-1 animate-fade-in">
               <span className="text-ion-400">❯</span>
-              <span className="text-white/90">npx ion-ui@latest init</span>
+              <span className="text-white/90">npx ion-ui-cli init</span>
             </div>
           )}
           {lines.includes(1) && (
@@ -223,7 +223,7 @@ function TerminalBlock() {
             <div className="flex items-center gap-2 mb-1 animate-fade-in">
               <span className="text-ion-400">❯</span>
               <span className="text-white/90">
-                npx ion-ui@latest add button card input
+                npx ion-ui-cli add button card input
               </span>
             </div>
           )}

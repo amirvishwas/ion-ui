@@ -494,7 +494,7 @@ function InstallationSection() {
         <CodeBlock
           language="bash"
           filename="terminal"
-          code="npx ion-ui init"
+          code="npx ion-ui-cli init"
         />
       </div>
 
@@ -509,7 +509,7 @@ function InstallationSection() {
         <CodeBlock
           language="bash"
           filename="terminal"
-          code="npx ion-ui add button"
+          code="npx ion-ui-cli add button"
         />
       </div>
 
@@ -1010,10 +1010,10 @@ function CLISection() {
       <CodeBlock
         filename="terminal"
         code={`# Initialize Ion UI in an existing Next.js project
-npx ion-ui init
+npx ion-ui-cli init
 
 # Add a specific component (e.g., dock)
-npx ion-ui add dock
+npx ion-ui-cli add dock
 
 # The CLI will automatically pull the code, install dependencies
 # like framer-motion, and place it in your components directory.`}
