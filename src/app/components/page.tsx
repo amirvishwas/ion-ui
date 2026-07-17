@@ -29,8 +29,8 @@ import { Dock } from "@/components/ui/dock";
 import { AnimatedStepper } from "@/components/ui/stepper";
 import { DecryptedText } from "@/components/ui/decrypted-text";
 import { ScrollRevealText } from "@/components/ui/scroll-reveal-text";
-import { AsciiText } from "@/components/ui/ascii-text";
 import { AnimatedTerminal } from "@/components/ui/animated-terminal";
+import { BentoGrid, BentoCard } from "@/components/ui/bento-grid";
 import { Calendar } from "@/components/ui/calendar";
 import { Carousel } from "@/components/ui/carousel";
 import { DotMatrixBackground } from "@/components/ui/dot-matrix-background";
@@ -57,7 +57,6 @@ const componentCategories: ComponentCategory[] = [
       { id: "text-highlighter", label: "Text Highlighter", icon: Highlighter },
       { id: "decrypted-text", label: "Decrypted Text", icon: Type },
       { id: "scroll-reveal-text", label: "Scroll Reveal", icon: Type },
-      { id: "ascii-text", label: "ASCII Reveal", icon: Type },
     ]
   },
   {
@@ -75,6 +74,7 @@ const componentCategories: ComponentCategory[] = [
       { id: "spotlight-card", label: "Spotlight Card", icon: Layers },
       { id: "cards", label: "Card", icon: Layers },
       { id: "tilted-marquee", label: "Cards Marquee", icon: Layers },
+      { id: "bento-grid", label: "Bento Grid", icon: LayoutDashboard },
       { id: "card-stack", label: "Card Stack", icon: Copy },
     ]
   },
@@ -1757,71 +1757,226 @@ export default function ScrollRevealDemo() {
   );
 }
 
-function AsciiTextContent() {
+function BentoGridContent() {
+  const [variant, setVariant] = React.useState<any>("solid");
+  const [gap, setGap] = React.useState(16);
+  const [radius, setRadius] = React.useState(12);
+
   return (
     <div className="animate-fade-in">
       <div className="inline-flex items-center gap-2 rounded-full bg-ion-500/[0.08] border border-ion-500/[0.15] px-3 py-1 mb-4">
         <Sparkles className="w-3.5 h-3.5 text-ion-400" />
         <span className="text-[11px] font-semibold text-ion-400 uppercase tracking-wider">New</span>
       </div>
-      <h1 className="font-display text-3xl sm:text-4xl font-bold mb-4 tracking-tight">ASCII Reveal Text</h1>
+      <h1 className="font-display text-3xl sm:text-4xl font-bold mb-4 tracking-tight">Bento Grid</h1>
       <p className="text-base sm:text-lg text-muted-foreground mb-8 max-w-2xl">
-        A block of constantly shifting ASCII and binary characters that parts to reveal a hidden message on hover.
+        A highly responsive, animated bento box grid layout. Perfect for feature highlights, dashboards, and structured data presentation.
       </p>
 
-      <ComponentShowcase componentName="ascii-text" propsData={[]} 
-        code={`import { AsciiText } from "@/components/ui/ascii-text"
+      <ComponentShowcase componentName="bento-grid" propsData={[]} 
+        code={`import { BentoGrid, BentoCard } from "@/components/ui/bento-grid"
+import { BarChart3, Layers, Zap, User } from "lucide-react"
 
-export default function AsciiDemo() {
+export default function BentoDemo() {
   return (
-    <div className="flex flex-col gap-12">
-      <AsciiText 
-        text="SYSTEM OVERRIDE" 
-        rows={15} 
-        characters="01" 
-        className="text-lg md:text-xl"
-        revealColor="text-green-500 drop-shadow-[0_0_12px_rgba(34,197,94,0.8)]"
-      />
-      <AsciiText 
-        text="ACCESS PROTOCOL" 
-        rows={15} 
-        characters="ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890!@#$%^&*" 
-        className="text-lg md:text-xl"
-      />
-    </div>
+    <BentoGrid variant="neo-brutalism" className="max-w-4xl mx-auto">
+      <BentoCard index={0} className="col-span-1 md:col-span-2 lg:col-span-2 row-span-2 p-8 bg-pink-500 text-white">
+        <Zap className="w-10 h-10 mb-4 text-white" />
+        <h3 className="text-2xl font-black mb-2">BOLD & BRUTAL</h3>
+        <p className="font-medium text-white/90">Neo brutalism design language with sharp shadows and thick borders.</p>
+      </BentoCard>
+      
+      <BentoCard index={1} className="col-span-1 md:col-span-2 lg:col-span-2 p-6 bg-yellow-400 text-black">
+        <Layers className="w-8 h-8 mb-3" />
+        <h3 className="font-bold text-xl mb-1">Stand Out</h3>
+        <p className="font-medium text-black/80">Make an impact with vibrant colors.</p>
+      </BentoCard>
+      
+      <BentoCard index={2} className="col-span-1 p-6 bg-cyan-400 text-black flex flex-col items-center justify-center">
+        <div className="text-4xl font-black">100%</div>
+        <div className="font-bold uppercase tracking-wider mt-1">Impact</div>
+      </BentoCard>
+      
+      <BentoCard index={3} className="col-span-1 p-6 bg-white text-black flex flex-col items-center justify-center">
+        <div className="text-4xl font-black">0%</div>
+        <div className="font-bold uppercase tracking-wider mt-1">Boring</div>
+      </BentoCard>
+    </BentoGrid>
   )
 }`}
       >
-        <div className="w-full max-w-4xl flex flex-col gap-16 p-8 bg-background/40 border border-border/50 rounded-xl backdrop-blur-sm overflow-hidden">
-          <div>
-            <div className="text-xs font-semibold text-muted-foreground uppercase tracking-widest mb-6">Hover to Reveal (Matrix Green)</div>
-            <div className="bg-black border border-white/10 rounded-lg py-16 flex justify-center shadow-2xl overflow-hidden">
-              <AsciiText 
-                text="SYSTEM OVERRIDE" 
-                rows={15} 
-                characters="01" 
-                className="text-lg md:text-xl"
-                revealColor="text-green-500 drop-shadow-[0_0_12px_rgba(34,197,94,0.8)]"
-              />
+        <div className="w-full flex flex-col p-4 sm:p-8 bg-background/50 rounded-xl overflow-hidden">
+          
+          {/* Controls Bar */}
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 pb-8 border-b border-white/10 mb-8">
+            <div className="flex bg-black/40 p-1 rounded-lg border border-white/10">
+              <button 
+                onClick={() => { setVariant("glass"); setRadius(24); }}
+                className={cn("px-4 py-1.5 text-sm font-medium rounded-md transition-all", variant === "glass" ? "bg-white/10 text-white" : "text-muted-foreground hover:text-white")}
+              >
+                Default
+              </button>
+              <button 
+                onClick={() => { setVariant("neo-brutalism"); setRadius(12); }}
+                className={cn("px-4 py-1.5 text-sm font-medium rounded-md transition-all", variant === "neo-brutalism" ? "bg-white/10 text-white" : "text-muted-foreground hover:text-white")}
+              >
+                Brutalism
+              </button>
+              <button 
+                onClick={() => { setVariant("solid"); setRadius(20); }}
+                className={cn("px-4 py-1.5 text-sm font-medium rounded-md transition-all", variant === "solid" ? "bg-white/10 text-white" : "text-muted-foreground hover:text-white")}
+              >
+                Solid
+              </button>
+            </div>
+
+            <div className="flex items-center gap-6">
+              <div className="flex flex-col gap-2">
+                <div className="flex justify-between text-xs text-muted-foreground">
+                  <span>Gap Size</span>
+                  <span>{gap}px</span>
+                </div>
+                <input 
+                  type="range" 
+                  min="4" 
+                  max="32" 
+                  step="4" 
+                  value={gap} 
+                  onChange={(e) => setGap(Number(e.target.value))} 
+                  className="w-24 accent-ion-500" 
+                />
+              </div>
+              <div className="flex flex-col gap-2">
+                <div className="flex justify-between text-xs text-muted-foreground">
+                  <span>Roundness</span>
+                  <span>{radius}px</span>
+                </div>
+                <input 
+                  type="range" 
+                  min="0" 
+                  max="40" 
+                  step="4" 
+                  value={radius} 
+                  onChange={(e) => setRadius(Number(e.target.value))} 
+                  className="w-24 accent-ion-500" 
+                />
+              </div>
             </div>
           </div>
 
-          <div>
-            <div className="text-xs font-semibold text-muted-foreground uppercase tracking-widest mb-6">Hover to Reveal (Neon Purple)</div>
-            <div className="bg-black border border-white/10 rounded-lg py-16 flex justify-center shadow-2xl overflow-hidden">
-              <AsciiText 
-                text="ACCESS PROTOCOL" 
-                rows={15} 
-                characters="ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890!@#$%^&*" 
-                className="text-lg md:text-xl"
-              />
-            </div>
+          <div className="w-full relative">
+            {variant === "glass" ? (
+              <BentoGrid style={{ gap: `${gap}px` }} className="max-w-4xl mx-auto">
+                <BentoCard style={{ borderRadius: `${radius}px` }} index={0} className="col-span-1 md:col-span-2 lg:col-span-2 row-span-2 p-8 flex flex-col justify-between">
+                  <div>
+                    <Zap className="w-10 h-10 text-ion-400 mb-4" />
+                    <h3 className="text-xl font-semibold text-white mb-2">Lightning Fast</h3>
+                    <p className="text-muted-foreground">Built on Next.js with React Server Components for maximum performance.</p>
+                  </div>
+                  <div className="h-32 mt-6 rounded-lg bg-gradient-to-r from-ion-500/20 to-purple-500/20 border border-white/10 flex items-center justify-center">
+                    <span className="text-white/40 font-mono text-sm">Dashboard Preview</span>
+                  </div>
+                </BentoCard>
+  
+                <BentoCard style={{ borderRadius: `${radius}px` }} index={1} className="col-span-1 md:col-span-2 lg:col-span-2 p-6">
+                  <Layers className="w-6 h-6 text-blue-400 mb-3" />
+                  <h3 className="font-medium text-white mb-1">Modular Design</h3>
+                  <p className="text-sm text-muted-foreground">Easily compose and customize your layouts.</p>
+                </BentoCard>
+  
+                <BentoCard style={{ borderRadius: `${radius}px` }} index={2} className="col-span-1 md:col-span-1 lg:col-span-1 p-6 flex flex-col items-center justify-center text-center">
+                  <BarChart3 className="w-8 h-8 text-green-400 mb-2" />
+                  <div className="text-2xl font-bold text-white">99.9%</div>
+                  <div className="text-xs text-muted-foreground">Uptime</div>
+                </BentoCard>
+  
+                <BentoCard style={{ borderRadius: `${radius}px` }} index={3} className="col-span-1 md:col-span-1 lg:col-span-1 p-6 flex flex-col items-center justify-center text-center">
+                  <User className="w-8 h-8 text-purple-400 mb-2" />
+                  <div className="text-2xl font-bold text-white">100k+</div>
+                  <div className="text-xs text-muted-foreground">Users</div>
+                </BentoCard>
+              </BentoGrid>
+            ) : variant === "neo-brutalism" ? (
+              <BentoGrid variant="neo-brutalism" style={{ gap: `${gap}px` }} className="max-w-4xl mx-auto">
+                <BentoCard style={{ borderRadius: `${radius}px` }} index={0} className="col-span-1 md:col-span-2 lg:col-span-2 row-span-2 p-8 bg-pink-500 text-white">
+                  <Zap className="w-10 h-10 mb-4 text-white" />
+                  <h3 className="text-2xl font-black mb-2">BOLD & BRUTAL</h3>
+                  <p className="font-medium text-white/90">Neo brutalism design language with sharp shadows and thick borders.</p>
+                </BentoCard>
+                <BentoCard style={{ borderRadius: `${radius}px` }} index={1} className="col-span-1 md:col-span-2 lg:col-span-2 p-6 bg-yellow-400 text-black">
+                  <Layers className="w-8 h-8 mb-3" />
+                  <h3 className="font-bold text-xl mb-1">Stand Out</h3>
+                  <p className="font-medium text-black/80">Make an impact with vibrant colors.</p>
+                </BentoCard>
+                <BentoCard style={{ borderRadius: `${radius}px` }} index={2} className="col-span-1 p-6 bg-cyan-400 text-black flex flex-col items-center justify-center">
+                  <div className="text-4xl font-black">100%</div>
+                  <div className="font-bold uppercase tracking-wider mt-1">Impact</div>
+                </BentoCard>
+                <BentoCard style={{ borderRadius: `${radius}px` }} index={3} className="col-span-1 p-6 bg-white text-black flex flex-col items-center justify-center">
+                  <div className="text-4xl font-black">0%</div>
+                  <div className="font-bold uppercase tracking-wider mt-1">Boring</div>
+                </BentoCard>
+              </BentoGrid>
+            ) : (
+              <BentoGrid variant="solid" style={{ gap: `${gap}px` }} className="max-w-4xl mx-auto">
+                <BentoCard style={{ borderRadius: `${radius}px` }} index={0} className="col-span-1 md:col-span-1 lg:col-span-1 p-6 bg-ion-500 text-white flex flex-col items-center justify-center">
+                  <h3 className="text-3xl font-black tracking-tight mb-2">nue</h3>
+                  <div className="w-2 h-2 rounded-full bg-white opacity-50" />
+                </BentoCard>
+                <BentoCard style={{ borderRadius: `${radius}px` }} index={1} className="col-span-1 md:col-span-1 lg:col-span-1 p-6 bg-white dark:bg-zinc-100 text-black flex flex-col items-center justify-center">
+                  <div className="flex gap-2 mb-2">
+                    <span className="p-1.5 rounded-md bg-black/5"><Zap className="w-4 h-4" /></span>
+                    <span className="p-1.5 rounded-md bg-black/5"><User className="w-4 h-4" /></span>
+                  </div>
+                  <div className="font-semibold text-sm">App icon</div>
+                </BentoCard>
+                <BentoCard style={{ borderRadius: `${radius}px` }} index={2} className="col-span-1 md:col-span-2 lg:col-span-2 row-span-2 p-0 bg-ion-500 overflow-hidden relative">
+                  <div className="absolute inset-0 p-8 flex flex-col items-end">
+                    <div className="text-white/80 font-medium mb-1">Revenue</div>
+                    <div className="text-4xl font-bold text-white">$230,545</div>
+                  </div>
+                  <div className="absolute -bottom-10 -left-10 w-48 h-48 rounded-full bg-white/10" />
+                  <div className="absolute top-10 -left-10 w-32 h-32 rounded-full bg-white/10" />
+                </BentoCard>
+                <BentoCard style={{ borderRadius: `${radius}px` }} index={3} className="col-span-1 md:col-span-1 lg:col-span-1 p-6 bg-ion-100 dark:bg-zinc-900 text-black dark:text-white">
+                  <div className="text-sm font-medium text-muted-foreground mb-2">New users</div>
+                  <div className="text-4xl font-bold mb-1">78K</div>
+                  <div className="text-sm font-medium text-green-500">+10%</div>
+                </BentoCard>
+                <BentoCard style={{ borderRadius: `${radius}px` }} index={4} className="col-span-1 md:col-span-1 lg:col-span-1 p-6 bg-white dark:bg-zinc-800 text-black dark:text-white flex flex-col items-center justify-center">
+                  <div className="text-4xl font-bold mb-4">4.9</div>
+                  <div className="flex -space-x-2">
+                    <div className="w-8 h-8 rounded-full bg-blue-500 border-2 border-white dark:border-zinc-800" />
+                    <div className="w-8 h-8 rounded-full bg-red-500 border-2 border-white dark:border-zinc-800" />
+                    <div className="w-8 h-8 rounded-full bg-yellow-500 border-2 border-white dark:border-zinc-800" />
+                  </div>
+                </BentoCard>
+                <BentoCard style={{ borderRadius: `${radius}px` }} index={5} className="col-span-1 md:col-span-4 lg:col-span-4 p-8 bg-ion-600 text-white flex flex-col justify-end min-h-[160px] overflow-hidden relative">
+                   <div className="absolute top-0 left-0 w-full h-full opacity-30">
+                     {/* Decorative waves */}
+                     <div className="absolute bottom-0 left-0 w-[150%] h-[40%] bg-white/20 rounded-[100%]" />
+                     <div className="absolute bottom-0 left-0 w-[120%] h-[60%] bg-white/10 rounded-[100%]" />
+                   </div>
+                   <div className="relative z-10 flex justify-between items-end w-full">
+                     <div className="flex gap-4">
+                       <div className="flex items-center gap-1.5"><div className="w-2 h-2 rounded-full bg-blue-300" /><span className="text-sm">Basic</span></div>
+                       <div className="flex items-center gap-1.5"><div className="w-2 h-2 rounded-full bg-white" /><span className="text-sm">Enterprise</span></div>
+                     </div>
+                     <div className="text-right">
+                       <div className="text-sm text-white/70">MRR</div>
+                       <div className="text-3xl font-bold">$24,414</div>
+                     </div>
+                   </div>
+                </BentoCard>
+              </BentoGrid>
+            )}
           </div>
         </div>
       </ComponentShowcase>
     </div>
   );
 }
+
 
 function AnimatedTerminalContent() {
   return (
@@ -2060,9 +2215,9 @@ export default function ComponentsPage() {
       case "text-highlighter": return <TextHighlighterContent />;
       case "decrypted-text": return <DecryptedTextContent />;
       case "scroll-reveal-text": return <ScrollRevealTextContent />;
-      case "ascii-text": return <AsciiTextContent />;
       case "animated-terminal": return <AnimatedTerminalContent />;
       case "calendar": return <CalendarContent />;
+      case "bento-grid": return <BentoGridContent />;
       case "glass-card": return <GlassCardContent />;
       case "spotlight-card": return <SpotlightCardContent />;
       case "magnetic-element": return <MagneticElementContent />;

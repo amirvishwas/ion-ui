@@ -95,8 +95,10 @@ function GlassCardIOS({ className, bgImage, size = "md", customWidth, children }
     >
       <div className="absolute inset-0 pointer-events-none">
         {bgImage ? (
+          /* eslint-disable-next-line @next/next/no-img-element */
           <img src={bgImage} alt="Background" className="w-full h-full object-cover" />
         ) : (
+          /* eslint-disable-next-line @next/next/no-img-element */
           <img src="/coconut-leaf-bg.png" alt="Tropical Background" className="w-full h-full object-cover" />
         )}
       </div>
@@ -210,6 +212,7 @@ function GlassCard2D({ className, bgImage, size = "md", customWidth, children }:
     <div className={cn("relative w-full h-full rounded-2xl overflow-hidden bg-[#0f172a] flex items-center justify-center", className)}>
       <div className="absolute inset-0 pointer-events-none">
         {bgImage ? (
+          /* eslint-disable-next-line @next/next/no-img-element */
           <img src={bgImage} alt="Background" className="w-full h-full object-cover opacity-90" />
         ) : (
           <div className="relative w-full h-full flex items-center justify-center">

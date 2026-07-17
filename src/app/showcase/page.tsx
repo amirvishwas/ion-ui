@@ -77,6 +77,7 @@ function ProjectCard({ project, index }: { project: typeof SHOWCASE_PROJECTS[0],
       )}
     >
       <div className="absolute inset-0 w-full h-full overflow-hidden">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img 
           src={project.image} 
           alt={project.name}
