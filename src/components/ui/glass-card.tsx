@@ -1,9 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
-import { Environment, MeshTransmissionMaterial, RoundedBox, Image as DreiImage, Html } from "@react-three/drei";
-import * as THREE from "three";
+import React, { useRef, useState, useCallback } from "react";
 import { cn } from "@/lib/utils";
 
 interface GlassCardProps {
@@ -11,123 +8,184 @@ interface GlassCardProps {
   bgImage?: string;
   size?: "sm" | "md" | "lg";
   customWidth?: number;
-  variant?: "3d" | "2d";
+  variant?: "ios" | "2d";
   children?: React.ReactNode;
 }
 
 const sizeMap = {
-  sm: { args: [2.0, 2.0, 0.05], html: "w-[200px] h-[200px]" },
-  md: { args: [2.8, 2.8, 0.05], html: "w-[280px] h-[280px]" },
-  lg: { args: [3.8, 3.8, 0.05], html: "w-[380px] h-[380px]" }
+  sm: { width: 200, height: 200 },
+  md: { width: 280, height: 280 },
+  lg: { width: 380, height: 380 }
 };
 
-
-function GlassObject3D({ size = "md", customWidth, isHovered, children }: { size?: "sm" | "md" | "lg"; customWidth?: number; isHovered: boolean; children?: React.ReactNode }) {
-  const meshRef = useRef<THREE.Mesh>(null);
-
-  useFrame((state) => {
-    if (!meshRef.current) return;
-    
-    const targetX = isHovered ? state.pointer.x * 0.4 : 0;
-    const targetY = isHovered ? state.pointer.y * -0.4 : 0;
-
-    meshRef.current.rotation.y = THREE.MathUtils.lerp(meshRef.current.rotation.y, targetX, 0.08);
-    meshRef.current.rotation.x = THREE.MathUtils.lerp(meshRef.current.rotation.x, targetY, 0.08);
-  });
-
-  const currentSize = sizeMap[size];
-  const finalWidth = customWidth ?? currentSize.args[0];
-  const finalHeight = currentSize.args[1];
-  const finalDepth = currentSize.args[2];
-
-  return (
-    <RoundedBox 
-      ref={meshRef} 
-      args={[finalWidth, finalHeight, finalDepth]}
-      radius={0.25} 
-      smoothness={8} 
-      position={[0, 0, 0]}
-    >
-      <MeshTransmissionMaterial
-        backside
-        samples={8}
-        thickness={0.8}
-        chromaticAberration={0.05}
-        anisotropy={0.1}
-        distortion={0.0}
-        distortionScale={0.3}
-        temporalDistortion={0.0}
-        iridescence={0.5}
-        iridescenceIOR={1}
-        iridescenceThicknessRange={[0, 1400]}
-        clearcoat={1}
-        clearcoatRoughness={0.1}
-        roughness={0.15}
-        transmission={1}
-        ior={1.5}
-        color="#eaf3ff"
-      />
-      {children && (
-        <Html transform wrapperClass="glass-card-content" distanceFactor={2.5} position={[0, 0, 0.03]} style={{ pointerEvents: 'none' }}>
-          <div 
-            className="flex flex-col items-center justify-center p-8 text-white select-none pointer-events-auto"
-            style={{ width: `${finalWidth * 100}px`, height: `${finalHeight * 100}px` }}
-          >
-            {children}
-          </div>
-        </Html>
-      )}
-    </RoundedBox>
-  );
-}
-
-function Scene({ bgImage, size, customWidth, isHovered, children }: GlassCardProps & { isHovered: boolean }) {
-  return (
-    <>
-      <Environment preset="city" />
-      {bgImage ? (
-        <DreiImage url={bgImage} position={[0, 0, -2.5]} scale={[10, 6]} opacity={1} />
-      ) : (
-        <group position={[0, 0, -1.5]}>
-          <mesh position={[-1.2, 1, 0]}>
-            <sphereGeometry args={[0.8, 64, 64]} />
-            <meshPhysicalMaterial color="#c026d3" roughness={0.2} metalness={0.1} />
-          </mesh>
-          <mesh position={[1.2, -0.8, -0.5]}>
-            <sphereGeometry args={[1, 64, 64]} />
-            <meshPhysicalMaterial color="#3b82f6" roughness={0.2} metalness={0.1} />
-          </mesh>
-        </group>
-      )}
-      <GlassObject3D size={size} customWidth={customWidth} isHovered={isHovered}>{children}</GlassObject3D>
-    </>
-  );
-}
-
-function GlassCard3D({ className, bgImage, size = "md", customWidth, children }: GlassCardProps) {
+function GlassCardIOS({ className, bgImage, size = "md", customWidth, children }: GlassCardProps) {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const specularRef = useRef<HTMLDivElement>(null);
+  const edgeGlowRef = useRef<HTMLDivElement>(null);
   const [isHovered, setIsHovered] = useState(false);
+  const currentSize = sizeMap[size];
+  const finalWidth = customWidth ? customWidth * 100 : currentSize.width;
+  const finalHeight = currentSize.height;
+
+  const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+    if (typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches) return;
+    if (!cardRef.current) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const normalX = x / rect.width;
+    const normalY = y / rect.height;
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    const rotateX = ((y - centerY) / centerY) * -5;
+    const rotateY = ((x - centerX) / centerX) * 5;
+
+    cardRef.current.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.01, 1.01, 1.01)`;
+
+    if (specularRef.current) {
+      specularRef.current.style.background = `radial-gradient(
+        ellipse 60% 50% at ${normalX * 100}% ${normalY * 100}%, 
+        rgba(255, 255, 255, 0.15) 0%, 
+        rgba(255, 255, 255, 0.04) 30%, 
+        transparent 70%
+      )`;
+    }
+
+    if (edgeGlowRef.current) {
+      const angle = Math.atan2(normalY - 0.5, normalX - 0.5) * (180 / Math.PI) + 180;
+      edgeGlowRef.current.style.background = `conic-gradient(
+        from ${angle}deg, 
+        rgba(255, 255, 255, 0.35) 0deg,
+        rgba(255, 255, 255, 0.12) 40deg,
+        transparent 120deg,
+        transparent 240deg,
+        rgba(255, 255, 255, 0.12) 320deg,
+        rgba(255, 255, 255, 0.35) 360deg
+      )`;
+    }
+  }, []);
+
+  const handleMouseLeave = useCallback(() => {
+    if (!cardRef.current) return;
+    cardRef.current.style.transform = `perspective(800px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+    if (specularRef.current) {
+      specularRef.current.style.background = `radial-gradient(
+        ellipse 80% 50% at 50% 0%, 
+        rgba(255, 255, 255, 0.1) 0%, 
+        rgba(255, 255, 255, 0.02) 40%, 
+        transparent 70%
+      )`;
+    }
+    if (edgeGlowRef.current) {
+      edgeGlowRef.current.style.background = `conic-gradient(
+        from 180deg, 
+        rgba(255, 255, 255, 0.2) 0deg,
+        rgba(255, 255, 255, 0.06) 60deg,
+        transparent 150deg,
+        transparent 210deg,
+        rgba(255, 255, 255, 0.06) 300deg,
+        rgba(255, 255, 255, 0.2) 360deg
+      )`;
+    }
+  }, []);
+
   return (
-    <div 
-      className={cn("relative w-full h-full rounded-2xl overflow-hidden bg-[#0f172a]", className)}
-      onPointerEnter={() => setIsHovered(true)}
-      onPointerLeave={() => setIsHovered(false)}
+    <div className={cn("relative w-full h-full rounded-2xl overflow-hidden flex items-center justify-center", className)}
+      style={{ background: "linear-gradient(145deg, #1a1a2e, #0d0d1a, #16213e)" }}
     >
-      <Canvas camera={{ position: [0, 0, 5.5], fov: 45 }}>
-        <ambientLight intensity={0.7} />
-        <directionalLight position={[10, 10, 10]} intensity={2} />
-        <spotLight position={[-10, 10, 10]} intensity={1.5} color="#c026d3" />
-        <Scene bgImage={bgImage} size={size} customWidth={customWidth} isHovered={isHovered}>{children}</Scene>
-      </Canvas>
+      <div className="absolute inset-0 pointer-events-none">
+        {bgImage ? (
+          <img src={bgImage} alt="Background" className="w-full h-full object-cover" />
+        ) : (
+          <img src="/coconut-leaf-bg.png" alt="Tropical Background" className="w-full h-full object-cover" />
+        )}
+      </div>
+
+      <div
+        ref={cardRef}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        onMouseEnter={() => setIsHovered(true)}
+        className="relative z-10 flex flex-col items-center justify-center transition-transform duration-300 ease-out will-change-transform"
+        style={{
+          width: `${finalWidth}px`,
+          height: `${finalHeight}px`,
+          borderRadius: "24px",
+          transformStyle: "preserve-3d",
+        }}
+      >
+        {/* Edge glow border layer */}
+        <div
+          ref={edgeGlowRef}
+          className="absolute -inset-[0.5px] rounded-[24px] pointer-events-none transition-all duration-300"
+          style={{
+            background: `conic-gradient(
+              from 180deg, 
+              rgba(255, 255, 255, 0.2) 0deg,
+              rgba(255, 255, 255, 0.06) 60deg,
+              transparent 150deg,
+              transparent 210deg,
+              rgba(255, 255, 255, 0.06) 300deg,
+              rgba(255, 255, 255, 0.2) 360deg
+            )`,
+            mask: `linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)`,
+            maskComposite: "xor",
+            WebkitMaskComposite: "xor",
+            padding: "1px",
+          }}
+        />
+
+        {/* Main glass surface */}
+        <div
+          className="absolute inset-0 rounded-[24px] overflow-hidden"
+          style={{
+            background: "rgba(255, 255, 255, 0.005)",
+            backdropFilter: "blur(8px) saturate(1.3) brightness(1.03)",
+            WebkitBackdropFilter: "blur(8px) saturate(1.3) brightness(1.03)",
+            boxShadow: `
+              0 2px 16px rgba(0, 0, 0, 0.03),
+              inset 0 0.5px 0 rgba(255, 255, 255, 0.06)
+            `,
+          }}
+        />
+
+        {/* Specular highlight layer — moves with mouse */}
+        <div
+          ref={specularRef}
+          className="absolute inset-0 rounded-[24px] pointer-events-none transition-all duration-200 ease-out"
+          style={{
+            background: `radial-gradient(
+              ellipse 80% 50% at 50% 0%, 
+              rgba(255, 255, 255, 0.1) 0%, 
+              rgba(255, 255, 255, 0.02) 40%, 
+              transparent 70%
+            )`,
+          }}
+        />
+
+        {/* Inner refraction edge — top caustic line */}
+        <div
+          className="absolute top-0 left-[10%] right-[10%] h-[1px] rounded-full pointer-events-none"
+          style={{
+            background: "linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.2), transparent)",
+            filter: "blur(0.5px)",
+          }}
+        />
+
+        {/* Content */}
+        <div className="relative z-10 flex flex-col items-center justify-center p-8 w-full h-full">
+          {children}
+        </div>
+      </div>
     </div>
   );
 }
 
-
 function GlassCard2D({ className, bgImage, size = "md", customWidth, children }: GlassCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const currentSize = sizeMap[size];
-  const finalWidth = customWidth ? customWidth * 100 : currentSize.args[0] * 100;
-  const finalHeight = currentSize.args[1] * 100;
+  const finalWidth = customWidth ? customWidth * 100 : currentSize.width;
+  const finalHeight = currentSize.height;
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches) return;
@@ -150,7 +208,6 @@ function GlassCard2D({ className, bgImage, size = "md", customWidth, children }:
 
   return (
     <div className={cn("relative w-full h-full rounded-2xl overflow-hidden bg-[#0f172a] flex items-center justify-center", className)}>
-      {/* Background Layer */}
       <div className="absolute inset-0 pointer-events-none">
         {bgImage ? (
           <img src={bgImage} alt="Background" className="w-full h-full object-cover opacity-90" />
@@ -162,7 +219,6 @@ function GlassCard2D({ className, bgImage, size = "md", customWidth, children }:
         )}
       </div>
 
-      {/* 2D Glass Card */}
       <div 
         ref={cardRef}
         onMouseMove={handleMouseMove}
@@ -190,5 +246,5 @@ export function GlassCard(props: GlassCardProps) {
   if (props.variant === "2d") {
     return <GlassCard2D {...props} />;
   }
-  return <GlassCard3D {...props} />;
+  return <GlassCardIOS {...props} />;
 }

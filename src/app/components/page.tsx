@@ -698,7 +698,7 @@ export default function TextHighlighterDemo() {
 function GlassCardContent() {
   const [size, setSize] = useState<"sm" | "md" | "lg">("md");
   const [customWidth, setCustomWidth] = useState<number | undefined>(undefined);
-  const [variant, setVariant] = useState<"3d" | "2d">("3d");
+  const [variant, setVariant] = useState<"ios" | "2d">("ios");
 
   return (
     <div className="animate-fade-in">
@@ -708,17 +708,17 @@ function GlassCardContent() {
       </div>
       <h1 className="font-display text-3xl sm:text-4xl font-bold mb-4 tracking-tight">Glass Card</h1>
       <p className="text-base sm:text-lg text-muted-foreground mb-8 max-w-2xl">
-        A highly realistic glass card featuring true physical refraction in WebGL, or an optimized lightweight CSS 2D backdrop-filter.
+        A stunning frosted glass card inspired by iOS widgets and notifications, or an optimized lightweight CSS 2D backdrop-filter variant.
       </p>
 
       <ComponentShowcase componentName="glass-card" propsData={[]} 
-        code={`import { GlassCard } from "@/components/ui/glass-card"\n\nexport default function GlassCardDemo() {\n  return (\n    <div className="h-[500px]">\n      <GlassCard size="${size}"${customWidth ? ` customWidth={${customWidth}}` : ""}${variant === "2d" ? ` variant="2d"` : ""}>\n        <h2 className="text-4xl font-bold mb-2">Glass</h2>\n        <p className="text-sm opacity-80">True physical refraction</p>\n      </GlassCard>\n    </div>\n  )\n}`}
+        code={`import { GlassCard } from "@/components/ui/glass-card"\n\nexport default function GlassCardDemo() {\n  return (\n    <div className="h-[500px]">\n      <GlassCard size="${size}"${customWidth ? ` customWidth={${customWidth}}` : ""}${variant === "2d" ? ` variant="2d"` : ""}>\n        <h2 className="text-4xl font-bold mb-2">Glass</h2>\n        <p className="text-sm opacity-80">iOS frosted glass</p>\n      </GlassCard>\n    </div>\n  )\n}`}
       >
         <div className="w-full h-[500px]">
           <GlassCard size={size} customWidth={customWidth} variant={variant}>
             <h2 className="text-4xl font-bold mb-2 drop-shadow-md text-white">Glassmorphism</h2>
             <p className="text-sm text-white/80 max-w-[200px] text-center drop-shadow-md">
-              {variant === "3d" ? "Highly realistic 3D glass card using MeshTransmissionMaterial" : "Optimized pure CSS glass card using backdrop-filter"}
+              {variant === "ios" ? "iOS-style frosted glass with backdrop-blur and saturation" : "Optimized pure CSS glass card using backdrop-filter"}
             </p>
           </GlassCard>
         </div>
@@ -726,17 +726,16 @@ function GlassCardContent() {
 
       <div className="flex flex-col gap-6 mt-6 p-6 rounded-xl border border-border/40 bg-card/50">
         
-        {/* Variant Toggle */}
         <div className="flex items-center justify-between border-b border-border/40 pb-5">
           <div>
             <h3 className="text-sm font-semibold text-foreground">Rendering Mode</h3>
             <p className="text-xs text-muted-foreground mt-1">
-              {variant === "3d" ? "High-fidelity WebGL 3D refraction" : "Lightweight CSS 2D backdrop filter"}
+              {variant === "ios" ? "iOS frosted glass with heavy blur & saturation" : "Lightweight CSS 2D backdrop filter"}
             </p>
           </div>
           <div className="flex items-center gap-3 bg-background rounded-full px-3 py-2 border border-border/40 shadow-sm">
-            <span className={cn("text-xs font-semibold transition-colors", variant === "3d" ? "text-ion-500" : "text-muted-foreground")}>3D</span>
-            <Switch checked={variant === "2d"} onCheckedChange={(c) => setVariant(c ? "2d" : "3d")} />
+            <span className={cn("text-xs font-semibold transition-colors", variant === "ios" ? "text-ion-500" : "text-muted-foreground")}>iOS</span>
+            <Switch checked={variant === "2d"} onCheckedChange={(c) => setVariant(c ? "2d" : "ios")} />
             <span className={cn("text-xs font-semibold transition-colors", variant === "2d" ? "text-ion-500" : "text-muted-foreground")}>2D</span>
           </div>
         </div>
@@ -1198,7 +1197,7 @@ function TiltedMarqueeContent() {
         code={`import { TiltedMarquee } from "@/components/ui/cardsmarquee"\n\nexport default function MarqueeDemo() {\n  return (\n    <div className="w-full h-[600px] overflow-hidden rounded-xl border border-white/10">\n      <TiltedMarquee />\n    </div>\n  )\n}`}
       >
         <div className="w-full h-[600px] overflow-hidden rounded-xl relative shadow-2xl border-none">
-          {/* We scale it down slightly so it fits beautifully inside your documentation showcase box */}
+          {/* Scaled down to fit within the preview container */}
           <div className="absolute inset-0 scale-[0.65] origin-center -translate-y-10">
              <TiltedMarquee />
           </div>
