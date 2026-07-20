@@ -29,7 +29,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-/* ─────────────────────────── Types & Data ─────────────────────────── */
+/* Types & Data */
 
 interface DocSection {
   id: string;
@@ -73,7 +73,7 @@ const allComponents = [
   "Tooltip",
 ];
 
-/* ─────────────────────────── CodeBlock ─────────────────────────── */
+/* CodeBlock */
 
 function CodeBlock({
   code,
@@ -126,7 +126,7 @@ function CodeBlock({
   );
 }
 
-/* ─────────────────────── Inline "Pill" badge ─────────────────────── */
+/* Inline "Pill" badge */
 
 function Pill({
   children,
@@ -152,7 +152,7 @@ function Pill({
   );
 }
 
-/* ────────────────────── CSS Variable Table Row ──────────────────── */
+/* CSS Variable Table Row */
 
 function VarRow({
   name,
@@ -192,7 +192,7 @@ function VarRow({
   );
 }
 
-/* ─────────────────────── Section Components ─────────────────────── */
+/* Section Components */
 
 function IntroductionSection() {
   return (
@@ -420,22 +420,22 @@ export function cn(...inputs: ClassValue[]) {
             language="text"
             filename="project structure"
             code={`my-app/
-├── src/
-│   ├── app/
-│   │   ├── globals.css        # CSS variables & base styles
-│   │   ├── layout.tsx         # Root layout with ThemeProvider
-│   │   └── page.tsx           # Home page
-│   ├── components/
-│   │   └── ui/                # ← Ion UI components live here
-│   │       ├── button.tsx
-│   │       ├── card.tsx
-│   │       ├── badge.tsx
-│   │       └── ...
-│   └── lib/
-│       └── utils.ts           # cn() utility
-├── tailwind.config.ts
-├── tsconfig.json
-└── package.json`}
+├ src/
+│   ├ app/
+│   │   ├ globals.css        # CSS variables & base styles
+│   │   ├ layout.tsx         # Root layout with ThemeProvider
+│   │   └ page.tsx           # Home page
+│   ├ components/
+│   │   └ ui/                # ← Ion UI components live here
+│   │       ├ button.tsx
+│   │       ├ card.tsx
+│   │       ├ badge.tsx
+│   │       └ ...
+│   └ lib/
+│       └ utils.ts           # cn() utility
+├ tailwind.config.ts
+├ tsconfig.json
+└ package.json`}
           />
         </div>
       </div>
@@ -527,25 +527,25 @@ function InstallationSection() {
         language="text"
         filename="directory structure"
         code={`src/
-├── components/
-│   ├── ui/                    # Ion UI primitives
-│   │   ├── button.tsx
-│   │   ├── card.tsx
-│   │   ├── input.tsx
-│   │   ├── badge.tsx
-│   │   ├── accordion.tsx
-│   │   ├── AuroraBackground.tsx
-│   │   ├── spotlight-card.tsx
-│   │   ├── glassy-text.tsx
-│   │   └── ...
-│   ├── navbar.tsx             # Your app components
-│   ├── footer.tsx
-│   └── theme-provider.tsx
-├── lib/
-│   └── utils.ts               # cn() helper
-└── app/
-    ├── globals.css             # Theme CSS variables
-    └── layout.tsx`}
+├ components/
+│   ├ ui/                    # Ion UI primitives
+│   │   ├ button.tsx
+│   │   ├ card.tsx
+│   │   ├ input.tsx
+│   │   ├ badge.tsx
+│   │   ├ accordion.tsx
+│   │   ├ AuroraBackground.tsx
+│   │   ├ spotlight-card.tsx
+│   │   ├ glassy-text.tsx
+│   │   └ ...
+│   ├ navbar.tsx             # Your app components
+│   ├ footer.tsx
+│   └ theme-provider.tsx
+├ lib/
+│   └ utils.ts               # cn() helper
+└ app/
+    ├ globals.css             # Theme CSS variables
+    └ layout.tsx`}
       />
 
       <div className="glass-card rounded-2xl p-6 mt-8 border-amber-500/20">
@@ -1134,7 +1134,7 @@ function ChangelogSection() {
   );
 }
 
-/* ─────────────────────── Main Page Component ─────────────────────── */
+/* Main Page Component */
 
 export default function DocsPage() {
   const [activeSection, setActiveSection] = useState("introduction");
@@ -1183,7 +1183,7 @@ export default function DocsPage() {
       </div>
 
       <div className="relative z-10 flex min-h-[calc(100vh-4rem)]">
-        {/* ── Desktop Sidebar ── */}
+        {/* Desktop Sidebar */}
         <aside className="hidden lg:block w-72 border-r border-border/40 bg-background/40 backdrop-blur-3xl shrink-0 fixed top-16 bottom-0 z-40 overflow-y-auto">
           <div className="p-6">
             <div className="flex items-center gap-2 mb-6">
@@ -1235,7 +1235,7 @@ export default function DocsPage() {
           </div>
         </aside>
 
-        {/* ── Mobile menu trigger ── */}
+        {/* Mobile menu trigger */}
         <div className="lg:hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50">
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -1250,7 +1250,7 @@ export default function DocsPage() {
           </button>
         </div>
 
-        {/* ── Mobile sidebar ── */}
+        {/* Mobile sidebar */}
         {mobileMenuOpen && (
           <div className="lg:hidden fixed inset-0 z-40 bg-background/80 backdrop-blur-xl animate-fade-in">
             <div className="flex flex-col h-full pt-20 px-6 pb-24 overflow-y-auto">
@@ -1288,7 +1288,7 @@ export default function DocsPage() {
           </div>
         )}
 
-        {/* ── Main Content Area ── */}
+        {/* Main Content Area */}
         <div className="flex-1 lg:ml-72 w-full max-w-[100vw]">
           <div className="max-w-4xl mx-auto px-6 py-10 lg:px-12 lg:py-16 space-y-32">
             <section id="introduction" className="scroll-mt-24">

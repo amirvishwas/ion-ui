@@ -256,7 +256,7 @@ export default function HomePage() {
 
   return (
     <div className="relative overflow-hidden">
-      {/* ─────────────── HERO ─────────────── */}
+      {/* HERO */}
       <section className="relative min-h-[100dvh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <div className="absolute top-24 left-[15%] w-[500px] h-[500px] bg-violet-600/[0.07] rounded-full blur-[140px] pointer-events-none" />
@@ -376,7 +376,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ─────────────── STATS ─────────────── */}
+      {/* STATS */}
       <section className="relative py-14 border-y border-border/30 overflow-hidden">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-px bg-gradient-to-r from-transparent via-ion-500/30 to-transparent" />
         <div className="mx-auto max-w-4xl px-6">
@@ -406,7 +406,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ─────────────── FEATURES BENTO ─────────────── */}
+      {/* FEATURES BENTO */}
       <section className="py-24 lg:py-32">
         <div className="mx-auto max-w-6xl px-6">
           <motion.div
@@ -483,12 +483,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ─────────────── DIVIDER ─────────────── */}
+      {/* DIVIDER */}
       <div className="mx-auto max-w-6xl px-6">
         <div className="line-glow" />
       </div>
 
-      {/* ─────────────── CODE PHILOSOPHY ─────────────── */}
+      {/* CODE PHILOSOPHY */}
       <section className="py-24 lg:py-32">
         <div className="mx-auto max-w-6xl px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
@@ -645,12 +645,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ─────────────── DIVIDER ─────────────── */}
+      {/* DIVIDER */}
       <div className="mx-auto max-w-6xl px-6">
         <div className="line-glow" />
       </div>
 
-      {/* ─────────────── COMPONENT SHOWCASE ─────────────── */}
+      {/* COMPONENT SHOWCASE */}
       <section className="py-24 lg:py-32">
         <div className="mx-auto max-w-6xl px-6">
           <motion.div
@@ -734,7 +734,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ─────────────── CTA ─────────────── */}
+      {/* CTA */}
       <section className="py-28 lg:py-36">
         <div className="mx-auto max-w-6xl px-6">
           <motion.div
@@ -795,7 +795,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ─────────────── FOOTER ─────────────── */}
+      {/* FOOTER */}
       <footer className="border-t border-border/30 py-10">
         <div className="mx-auto max-w-6xl px-6">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">

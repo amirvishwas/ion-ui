@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Moon, Sun, Menu, X, Github, Search, Command } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Logo } from "@/components/logo";
+import { usePathname } from "next/navigation";
 
 const navLinks = [
   { href: "/docs", label: "Docs" },
@@ -22,6 +23,7 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     setMounted(true);
@@ -29,6 +31,7 @@ export function Navbar() {
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
 
   const toggleTheme = () => {
     setTheme(theme === "dark" ? "light" : "dark");

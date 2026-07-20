@@ -199,9 +199,9 @@ export function CustomCursor({
   );
 }
 
-/* ──────────────────────────────────────────────
+/* 
  * Circle Cursor — classic dot + ring style
- * ────────────────────────────────────────────── */
+ *  */
 
 interface CircleCursorProps {
   /** Color of the cursor dot */

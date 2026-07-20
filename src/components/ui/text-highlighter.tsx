@@ -127,9 +127,9 @@ export function TextHighlighter({
   );
 }
 
-/* ──────────────────────────────────────────────
+/* 
  * Preset wrappers for common highlighter styles
- * ────────────────────────────────────────────── */
+ *  */
 
 /** Classic yellow highlighter pen */
 export function YellowHighlighter({

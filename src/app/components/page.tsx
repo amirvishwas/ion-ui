@@ -23,6 +23,7 @@ import { GlassyText } from "@/components/ui/glassy-text";
 import { TextHighlighter, YellowHighlighter, PinkHighlighter, GreenHighlighter, IonHighlighter } from "@/components/ui/text-highlighter";
 import { CustomCursor, CircleCursor } from "@/components/ui/custom-cursor";
 import { SpaceBackground } from "@/components/ui/space-background";
+import { ParticleGalaxy } from "@/components/ui/particle-galaxy";
 import { StringBackground } from "@/components/ui/string-background";
 import { Canvas } from "@react-three/fiber";
 import { Dock } from "@/components/ui/dock";
@@ -64,6 +65,7 @@ const componentCategories: ComponentCategory[] = [
     items: [
       { id: "string-background", label: "String BG", icon: Layers },
       { id: "space-background", label: "Space BG", icon: Stars },
+      { id: "particle-galaxy", label: "Particle Galaxy", icon: Stars },
       { id: "dot-matrix-bg", label: "Dot Matrix BG", icon: Layers },
     ]
   },
@@ -850,6 +852,72 @@ function MagneticElementContent() {
               <Navigation className="text-white w-8 h-8" />
             </div>
           </MagneticElement>
+        </div>
+      </ComponentShowcase>
+    </div>
+  );
+}
+
+function ParticleGalaxyContent() {
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleFullscreenChange = () => {
+      setIsFullscreen(!!document.fullscreenElement);
+    };
+    document.addEventListener("fullscreenchange", handleFullscreenChange);
+    return () => document.removeEventListener("fullscreenchange", handleFullscreenChange);
+  }, []);
+
+  const toggleFullscreen = async () => {
+    if (!containerRef.current) return;
+    try {
+      if (!document.fullscreenElement) {
+        await containerRef.current.requestFullscreen();
+      } else {
+        await document.exitFullscreen();
+      }
+    } catch (err) {
+      console.error("Error attempting to enable fullscreen:", err);
+    }
+  };
+
+  return (
+    <div className="animate-fade-in">
+      <div className="inline-flex items-center gap-2 rounded-full bg-ion-500/[0.08] border border-ion-500/[0.15] px-3 py-1 mb-4">
+        <Sparkles className="w-3.5 h-3.5 text-ion-400" />
+        <span className="text-[11px] font-semibold text-ion-400 uppercase tracking-wider">New</span>
+      </div>
+      <h1 className="font-display text-3xl sm:text-4xl font-bold mb-4 tracking-tight">Particle Galaxy</h1>
+      <p className="text-base sm:text-lg text-muted-foreground mb-8 max-w-2xl">
+        A highly interactive WebGL 3D particle system built with React Three Fiber, featuring true mouse-driven depth parallax.
+      </p>
+
+      <ComponentShowcase componentName="particle-galaxy" propsData={[]} 
+        code={`import { Canvas } from "@react-three/fiber"
+import { ParticleGalaxy } from "@/components/ui/particle-galaxy"
+
+export default function GalaxyDemo() {
+  return (
+    <div className="relative w-full h-[500px] bg-[#030305] overflow-hidden rounded-2xl">
+      <ParticleGalaxy />
+    </div>
+  )
+}`}
+      >
+        <div ref={containerRef} className={cn("relative w-full bg-[#030305] overflow-hidden group", isFullscreen ? "h-screen fixed inset-0 z-50 rounded-none" : "h-[400px] sm:h-[500px] border border-white/[0.06] shadow-2xl rounded-2xl")}>
+          <div className="absolute inset-0 z-0 opacity-80 transition-opacity duration-700">
+             <ParticleGalaxy />
+          </div>
+          
+          <button 
+            onClick={toggleFullscreen}
+            className="absolute bottom-4 right-4 z-20 flex items-center justify-center w-8 h-8 rounded-md bg-white/10 hover:bg-white/20 text-white backdrop-blur-md opacity-0 group-hover:opacity-100 transition-opacity"
+            aria-label="Toggle fullscreen"
+          >
+            {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
+          </button>
         </div>
       </ComponentShowcase>
     </div>
@@ -2224,6 +2292,7 @@ export default function ComponentsPage() {
       case "string-background": return <StringBackgroundContent />;
       case "dot-matrix-bg": return <DotMatrixBackgroundContent />;
       case "space-background": return <SpaceBackgroundContent />;
+      case "particle-galaxy": return <ParticleGalaxyContent />;
       case "buttons": return <ButtonsContent />;
       case "badges": return <BadgesContent />;
       case "cards": return <CardsContent />;
@@ -2244,22 +2313,17 @@ export default function ComponentsPage() {
   };
 
   return (
-    <div className="relative min-h-screen pt-16">
-      <div className="aurora-bg">
-        <div className="aurora-blob aurora-blob-1" />
-        <div className="aurora-blob aurora-blob-2" />
-        <div className="aurora-blob aurora-blob-3" />
-      </div>
+    <div className="relative min-h-screen pt-16 bg-[#030305]">
       
       <div className="relative z-10 flex min-h-[calc(100vh-4rem)]">
         {/* Sidebar */}
-        <div className="hidden lg:block w-72 border-r border-border/40 bg-background/40 backdrop-blur-3xl overflow-y-auto shrink-0 fixed top-16 bottom-0 z-40">
+        <div className="hidden lg:block w-72 border-r border-white/5 bg-[#030305] overflow-y-auto shrink-0 fixed top-16 bottom-0 z-40">
           <div className="p-6">
             <div className="space-y-8">
               {componentCategories.map((category) => (
                 <div key={category.title}>
-                  <h4 className="text-[13px] font-semibold text-muted-foreground/80 mb-3 px-4">{category.title}</h4>
-                  <div className="space-y-0.5 relative before:absolute before:inset-y-1 before:left-[19px] before:w-[1px] before:bg-border/50">
+                  <h4 className="text-[11px] uppercase tracking-widest font-semibold text-white/40 mb-4 px-4">{category.title}</h4>
+                  <div className="space-y-1 relative before:absolute before:inset-y-1 before:left-[19px] before:w-[1px] before:bg-white/5">
                     {category.items.map((section) => {
                       const isActive = activeSection === section.id;
                       return (
@@ -2269,14 +2333,14 @@ export default function ComponentsPage() {
                             window.location.hash = section.id;
                           }}
                           className={cn(
-                            "w-full flex items-center px-4 py-2 text-sm font-medium transition-all duration-200 group relative",
+                            "w-full flex items-center px-4 py-2.5 text-xs tracking-wide font-medium transition-all duration-200 group relative",
                             isActive 
-                              ? "text-foreground font-semibold" 
-                              : "text-muted-foreground hover:text-foreground"
+                              ? "text-white font-bold" 
+                              : "text-white/40 hover:text-white"
                           )}
                         >
                           {isActive && (
-                            <span className="absolute left-[18.5px] top-1/2 -translate-y-1/2 w-[2px] h-5 bg-ion-500 rounded-full" />
+                            <span className="absolute left-[18.5px] top-1/2 -translate-y-1/2 w-[2px] h-5 bg-white rounded-full" />
                           )}
                           <span className="ml-5 flex items-center gap-2">
                             {section.label}
@@ -2348,8 +2412,8 @@ export default function ComponentsPage() {
         )}
 
         {/* Main Content Area */}
-        <div className="flex-1 lg:ml-72 w-full max-w-[100vw]">
-          <div className="max-w-5xl mx-auto px-6 py-10 lg:px-12 lg:py-16">
+        <div className="flex-1 lg:ml-72 w-full max-w-[100vw] bg-[#030305]">
+          <div className="max-w-5xl mx-auto px-6 py-10 lg:px-12 lg:py-20 [&>div]:text-center [&>div>h1]:font-display [&>div>h1]:text-4xl [&>div>h1]:md:text-5xl [&>div>h1]:tracking-tighter [&>div>h1]:mb-6 [&>div>p]:mx-auto [&>div>p]:mb-12 [&>div>p]:max-w-2xl [&>div>p]:text-white/50 [&>div>div.mt-8]:text-left">
             {renderContent()}
           </div>
         </div>
