@@ -20,6 +20,8 @@ import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { GlassCard } from "@/components/ui/glass-card";
 import { MagneticElement } from "@/components/ui/magnetic-element";
 import { GlassyText } from "@/components/ui/glassy-text";
+import { KineticText } from "@/components/ui/kinetic-text";
+import { ImageTrail } from "@/components/ui/image-trail";
 import { TextHighlighter, YellowHighlighter, PinkHighlighter, GreenHighlighter, IonHighlighter } from "@/components/ui/text-highlighter";
 import { CustomCursor, CircleCursor } from "@/components/ui/custom-cursor";
 import { SpaceBackground } from "@/components/ui/space-background";
@@ -55,6 +57,7 @@ const componentCategories: ComponentCategory[] = [
     title: "Text Animations",
     items: [
       { id: "glassy-text", label: "Glassy Text", icon: Type },
+      { id: "kinetic-text", label: "Kinetic Text", icon: Type },
       { id: "text-highlighter", label: "Text Highlighter", icon: Highlighter },
       { id: "decrypted-text", label: "Decrypted Text", icon: Type },
       { id: "scroll-reveal-text", label: "Scroll Reveal", icon: Type },
@@ -84,6 +87,7 @@ const componentCategories: ComponentCategory[] = [
     title: "Interactive UI",
     items: [
       { id: "carousel", label: "Carousel", icon: GalleryHorizontal },
+      { id: "image-trail", label: "Image Trail", icon: MousePointer2 },
       { id: "dock", label: "Floating Dock", icon: LayoutDashboard },
       { id: "custom-cursor", label: "Custom Cursor", icon: MousePointer2 },
       { id: "magnetic-element", label: "Magnetic Element", icon: Navigation },
@@ -327,6 +331,64 @@ function ComponentShowcase({
           )}
         </div>
       )}
+    </div>
+  );
+}
+
+
+function ImageTrailContent() {
+  const images = [
+    "https://picsum.photos/id/237/800/800",
+    "https://picsum.photos/id/10/800/800",
+    "https://picsum.photos/id/17/800/800",
+    "https://picsum.photos/id/28/800/800",
+    "https://picsum.photos/id/39/800/800",
+    "https://picsum.photos/id/43/800/800",
+  ];
+
+  return (
+    <div className="animate-fade-in">
+      <div className="inline-flex items-center gap-2 rounded-full bg-ion-500/[0.08] border border-ion-500/[0.15] px-3 py-1 mb-4">
+        <Sparkles className="w-3.5 h-3.5 text-ion-400" />
+        <span className="text-[11px] font-semibold text-ion-400 uppercase tracking-wider">New</span>
+      </div>
+      <h1 className="font-display text-3xl sm:text-4xl font-bold mb-4 tracking-tight">Image Trail</h1>
+      <p className="text-base sm:text-lg text-muted-foreground mb-8 max-w-2xl">
+        A highly sought-after GSAP mouse interaction. A trail of images smoothly pops out and follows your cursor, fading away naturally.
+      </p>
+
+      <ComponentShowcase componentName="image-trail" propsData={[]} 
+        code={`import { ImageTrail } from "@/components/ui/image-trail"
+
+export default function ImageTrailDemo() {
+  const images = [
+    "https://picsum.photos/id/237/800/800",
+    "https://picsum.photos/id/10/800/800",
+    "https://picsum.photos/id/17/800/800",
+    "https://picsum.photos/id/28/800/800",
+  ];
+
+  return (
+    <div className="h-[500px] w-full rounded-2xl bg-[#060608] cursor-crosshair">
+      <ImageTrail images={images}>
+        <div className="flex h-full items-center justify-center pointer-events-none">
+          <h2 className="text-6xl font-black text-white/20 tracking-tighter">Hover Me</h2>
+        </div>
+      </ImageTrail>
+    </div>
+  )
+}`}
+      >
+        <div className="flex w-full items-center justify-center h-[500px] bg-[#060608] border border-white/10 rounded-2xl relative cursor-crosshair overflow-hidden">
+          <ImageTrail images={images} distance={50} className="rounded-2xl">
+            <div className="absolute inset-0 flex items-center justify-center z-0 pointer-events-none">
+              <h2 className="text-6xl md:text-8xl font-black text-white/5 tracking-tighter pointer-events-none">
+                TRAIL
+              </h2>
+            </div>
+          </ImageTrail>
+        </div>
+      </ComponentShowcase>
     </div>
   );
 }
@@ -601,6 +663,45 @@ export default function GlassyTextDemo() {
           >
             Hover & Tilt ✨
           </GlassyText>
+        </div>
+      </ComponentShowcase>
+    </div>
+  );
+}
+
+
+function KineticTextContent() {
+  return (
+    <div className="animate-fade-in">
+      <div className="inline-flex items-center gap-2 rounded-full bg-ion-500/[0.08] border border-ion-500/[0.15] px-3 py-1 mb-4">
+        <Sparkles className="w-3.5 h-3.5 text-ion-400" />
+        <span className="text-[11px] font-semibold text-ion-400 uppercase tracking-wider">New</span>
+      </div>
+      <h1 className="font-display text-3xl sm:text-4xl font-bold mb-4 tracking-tight">Kinetic Text</h1>
+      <p className="text-base sm:text-lg text-muted-foreground mb-8 max-w-2xl">
+        A physics-based typography component powered by GSAP. Letters magnetically repel from the cursor in 3D space and elastically snap back.
+      </p>
+
+      <ComponentShowcase componentName="kinetic-text" propsData={[]} 
+        code={`import { KineticText } from "@/components/ui/kinetic-text"
+
+export default function KineticTextDemo() {
+  return (
+    <div className="flex items-center justify-center min-h-[400px]">
+      <KineticText 
+        text="KINETIC" 
+        className="text-6xl md:text-9xl font-black tracking-tighter text-white/50" 
+      />
+    </div>
+  )
+}`}
+      >
+        <div className="flex w-full items-center justify-center min-h-[500px] bg-[#060608] border border-white/10 rounded-2xl p-8 relative overflow-hidden">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-white/5 via-transparent to-transparent opacity-50" />
+          <KineticText 
+            text="KINETIC" 
+            className="text-7xl md:text-[9rem] font-display font-black tracking-tighter"
+          />
         </div>
       </ComponentShowcase>
     </div>
@@ -2277,9 +2378,11 @@ export default function ComponentsPage() {
   const renderContent = () => {
     switch (activeSection) {
       case "carousel": return <CarouselContent />;
+      case "image-trail": return <ImageTrailContent />;
       case "dock": return <DockContent />;
       case "custom-cursor": return <CustomCursorContent />;
       case "glassy-text": return <GlassyTextContent />;
+      case "kinetic-text": return <KineticTextContent />;
       case "text-highlighter": return <TextHighlighterContent />;
       case "decrypted-text": return <DecryptedTextContent />;
       case "scroll-reveal-text": return <ScrollRevealTextContent />;
@@ -2344,7 +2447,7 @@ export default function ComponentsPage() {
                           )}
                           <span className="ml-5 flex items-center gap-2">
                             {section.label}
-                            {["custom-cursor", "glassy-text", "text-highlighter", "spotlight-card", "magnetic-element", "decrypted-text"].includes(section.id) && (
+                            {["custom-cursor", "glassy-text", "text-highlighter", "spotlight-card", "magnetic-element", "decrypted-text", "kinetic-text", "image-trail"].includes(section.id) && (
                               <span className="text-[9px] uppercase tracking-wider font-bold bg-ion-500/20 text-ion-400 px-1.5 py-0.5 rounded-sm">New</span>
                             )}
                           </span>

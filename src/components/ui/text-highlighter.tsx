@@ -1,10 +1,17 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
-import { motion, useInView } from "framer-motion";
+import React, { useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import { cn } from "@/lib/utils";
 
-interface TextHighlighterProps extends React.HTMLAttributes<HTMLSpanElement> {
+// Register ScrollTrigger to avoid warnings
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+}
+
+export interface TextHighlighterProps extends React.HTMLAttributes<HTMLSpanElement> {
   /** The text to highlight */
   children: React.ReactNode;
   /** Highlight color — defaults to a warm yellow like a real highlighter pen */
@@ -21,10 +28,6 @@ interface TextHighlighterProps extends React.HTMLAttributes<HTMLSpanElement> {
   animationStyle?: "draw" | "grow";
   /** Whether to animate on scroll into view — defaults to true */
   animateOnView?: boolean;
-  /** Text size class */
-  size?: string;
-  /** Font weight class */
-  weight?: string;
 }
 
 const thicknessMap = {
@@ -44,137 +47,99 @@ export function TextHighlighter({
   thickness = "md",
   animationStyle = "draw",
   animateOnView = true,
-  size,
-  weight,
   ...props
 }: TextHighlighterProps) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-50px" });
-  const [hasAnimated, setHasAnimated] = useState(false);
-
-  const shouldAnimate = animateOnView ? isInView : true;
-
-  useEffect(() => {
-    if (shouldAnimate && !hasAnimated) {
-      setHasAnimated(true);
-    }
-  }, [shouldAnimate, hasAnimated]);
+  const containerRef = useRef<HTMLSpanElement>(null);
+  const highlightRef = useRef<HTMLSpanElement>(null);
 
   const thicknessStyle = thicknessMap[thickness];
-
   const backgroundGradient = colorTo
     ? `linear-gradient(120deg, ${color} 0%, ${colorTo} 100%)`
     : color;
 
-  const drawVariants = {
-    hidden: {
-      scaleX: 0,
-      originX: 0,
-    },
-    visible: {
-      scaleX: 1,
-      transition: {
-        duration,
-        delay,
-        ease: [0.22, 1, 0.36, 1] as const,
-      },
-    },
-  };
+  useGSAP(() => {
+    if (!highlightRef.current) return;
 
-  const growVariants = {
-    hidden: {
+    // Initial state
+    gsap.set(highlightRef.current, {
       scaleX: 0,
-      originX: 0.5,
-    },
-    visible: {
-      scaleX: 1,
-      transition: {
-        duration,
-        delay,
-        ease: [0.22, 1, 0.36, 1] as const,
-      },
-    },
-  };
+      transformOrigin: animationStyle === "draw" ? "left center" : "center center",
+    });
 
-  const variants = animationStyle === "draw" ? drawVariants : growVariants;
+    const anim = gsap.to(highlightRef.current, {
+      scaleX: 1,
+      duration: duration,
+      delay: delay,
+      ease: "power3.inOut",
+      paused: animateOnView,
+    });
+
+    if (animateOnView && containerRef.current) {
+      ScrollTrigger.create({
+        trigger: containerRef.current,
+        start: "top 85%", // Trigger when it enters viewport
+        once: true,
+        onEnter: () => anim.play(),
+      });
+    }
+
+  }, { scope: containerRef, dependencies: [animationStyle, animateOnView, duration, delay] });
 
   return (
     <span
-      ref={ref}
-      className={cn("relative inline-block", size, weight, className)}
+      ref={containerRef}
+      className={cn("relative inline-block", className)}
       {...props}
     >
-      {/* Flat 2D highlight background */}
-      <motion.span
-        aria-hidden
-        className="pointer-events-none absolute left-[-3px] right-[-3px]"
+      <span
+        ref={highlightRef}
+        className="absolute left-0 w-full -z-10 rounded-sm"
         style={{
-          height: thicknessStyle.height,
-          bottom: thicknessStyle.bottom,
+          ...thicknessStyle,
           background: backgroundGradient,
-          borderRadius: "3px",
-          opacity: 0.55,
-          zIndex: 0,
+          willChange: "transform",
         }}
-        initial="hidden"
-        animate={hasAnimated ? "visible" : "hidden"}
-        variants={variants}
       />
-
-      {/* The actual text */}
       <span className="relative z-10">{children}</span>
     </span>
   );
 }
 
-/* 
- * Preset wrappers for common highlighter styles
- *  */
-
-/** Classic yellow highlighter pen */
-export function YellowHighlighter({
-  children,
-  ...props
-}: Omit<TextHighlighterProps, "color">) {
+// Pre-configured variations for convenience
+export function YellowHighlighter(props: Omit<TextHighlighterProps, "color" | "colorTo">) {
   return (
-    <TextHighlighter color="#fde68a" {...props}>
-      {children}
-    </TextHighlighter>
+    <TextHighlighter
+      color="rgba(253, 224, 71, 0.8)" // yellow-300
+      {...props}
+    />
   );
 }
 
-/** Pink / magenta highlighter pen */
-export function PinkHighlighter({
-  children,
-  ...props
-}: Omit<TextHighlighterProps, "color">) {
+export function PinkHighlighter(props: Omit<TextHighlighterProps, "color" | "colorTo">) {
   return (
-    <TextHighlighter color="#fbcfe8" {...props}>
-      {children}
-    </TextHighlighter>
+    <TextHighlighter
+      color="rgba(244, 114, 182, 0.6)" // pink-400
+      colorTo="rgba(219, 39, 119, 0.6)" // pink-600
+      {...props}
+    />
   );
 }
 
-/** Green highlighter pen */
-export function GreenHighlighter({
-  children,
-  ...props
-}: Omit<TextHighlighterProps, "color">) {
+export function GreenHighlighter(props: Omit<TextHighlighterProps, "color" | "colorTo">) {
   return (
-    <TextHighlighter color="#bbf7d0" {...props}>
-      {children}
-    </TextHighlighter>
+    <TextHighlighter
+      color="rgba(74, 222, 128, 0.6)" // green-400
+      {...props}
+    />
   );
 }
 
-/** Ion-themed gradient highlighter */
-export function IonHighlighter({
-  children,
-  ...props
-}: Omit<TextHighlighterProps, "color" | "colorTo">) {
+export function IonHighlighter(props: Omit<TextHighlighterProps, "color" | "colorTo">) {
   return (
-    <TextHighlighter color="#c7cbfe" colorTo="#e0e3ff" {...props}>
-      {children}
-    </TextHighlighter>
+    <TextHighlighter
+      color="rgba(124, 107, 241, 0.8)" // ion-400
+      colorTo="rgba(103, 86, 218, 0.8)" // ion-500
+      {...props}
+    />
   );
 }
