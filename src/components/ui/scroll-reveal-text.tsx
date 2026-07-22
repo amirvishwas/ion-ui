@@ -1,8 +1,15 @@
 "use client";
 
-import React, { useRef, useMemo } from "react";
-import { useScroll, useMotionValueEvent } from "framer-motion";
+import React, { useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import { cn } from "@/lib/utils";
+
+// Register ScrollTrigger to avoid warnings
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 interface ScrollRevealTextProps {
   /** The text to animate */
@@ -26,67 +33,51 @@ export function ScrollRevealText({
 }: ScrollRevealTextProps) {
   const containerRef = useRef<HTMLParagraphElement>(null);
   const charRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  charRefs.current = []; // reset on each render
 
-  const words = useMemo(() => text.split(" "), [text]);
-  const totalChars = useMemo(() => text.replace(/\s/g, "").length, [text]);
+  const words = text.split(" ");
 
-  // Framer Motion automatically handles scroll observers efficiently without layout thrashing
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start 85%", "end 50%"],
-  });
+  useGSAP(() => {
+    if (!containerRef.current) return;
+    const chars = charRefs.current.filter(Boolean) as HTMLSpanElement[];
+    if (chars.length === 0) return;
+    
+    // Set initial states to prevent FOUC
+    gsap.set(chars, {
+      opacity: baseOpacity,
+      y: enableY ? 12 : 0,
+      filter: enableBlur ? "blur(8px)" : "blur(0px)",
+    });
 
-  // This fires when scroll changes, and we directly mutate the DOM.
-  // By avoiding getBoundingClientRect() here, we completely eliminate layout thrashing.
-  useMotionValueEvent(scrollYProgress, "change", (progress) => {
-    const chars = charRefs.current;
-    const len = chars.length;
+    // Create scroll scrub animation
+    gsap.to(chars, {
+      opacity: 1,
+      y: 0,
+      filter: "blur(0px)",
+      stagger: 0.1,
+      ease: "power1.out",
+      scrollTrigger: {
+        trigger: containerRef.current,
+        start: "top 85%",
+        end: "bottom 50%",
+        scrub: 1.2, // 1.2s smoothing for fluidity
+      },
+    });
 
-    for (let i = 0; i < len; i++) {
-      const el = chars[i];
-      if (!el) continue;
-
-      const charStart = i / totalChars;
-      const charEnd = charStart + 1.5 / totalChars;
-      const charRange = charEnd - charStart;
-
-      // Per-character progress clamped 0-1
-      const t = Math.min(1, Math.max(0, (progress - charStart) / charRange));
-
-      // Opacity: baseOpacity → 1
-      const opacity = baseOpacity + t * (1 - baseOpacity);
-
-      // Build transform string (GPU-composited properties only)
-      let transform = "";
-      if (enableY) {
-        const yVal = (1 - t) * 10;
-        transform = `translate3d(0,${yVal}px,0)`;
-      }
-
-      // Apply styles directly — no React re-render, no virtual DOM diff
-      el.style.opacity = String(opacity);
-      if (transform) el.style.transform = transform;
-      if (enableBlur) {
-        const blur = (1 - t) * 8;
-        el.style.filter = blur > 0.1 ? `blur(${blur}px)` : "none";
-      }
-    }
-  });
-
-  let globalCharIndex = 0;
+  }, { scope: containerRef, dependencies: [text, baseOpacity, enableY, enableBlur] });
 
   return (
     <p ref={containerRef} className={cn("flex flex-wrap leading-tight", className)}>
       {words.map((word, i) => (
         <span key={i} className="flex">
           {word.split("").map((char, j) => {
-            const idx = globalCharIndex++;
             return (
               <span
                 key={j}
-                ref={(el) => { charRefs.current[idx] = el; }}
-                className="inline-block will-change-[opacity,transform]"
-                style={{ opacity: baseOpacity }}
+                ref={(el) => {
+                  if (el) charRefs.current.push(el);
+                }}
+                className="inline-block will-change-[opacity,transform,filter]"
               >
                 {char}
               </span>

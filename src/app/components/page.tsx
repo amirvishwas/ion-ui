@@ -1363,11 +1363,11 @@ function TiltedMarqueeContent() {
       </p>
       
       <ComponentShowcase componentName="cardsmarquee" propsData={[]}  
-        code={`import { TiltedMarquee } from "@/components/ui/cardsmarquee"\n\nexport default function MarqueeDemo() {\n  return (\n    <div className="w-full h-[600px] overflow-hidden rounded-xl border border-white/10">\n      <TiltedMarquee />\n    </div>\n  )\n}`}
+        code={`import { TiltedMarquee } from "@/components/ui/cardsmarquee"\n\nexport default function MarqueeDemo() {\n  return (\n    <div className="w-full h-[800px] overflow-hidden rounded-xl border border-white/10">\n      <TiltedMarquee />\n    </div>\n  )\n}`}
       >
-        <div className="w-full h-[600px] overflow-hidden rounded-xl relative shadow-2xl border-none">
+        <div className="w-full h-[850px] overflow-hidden rounded-xl relative shadow-2xl border-none">
           {/* Scaled down to fit within the preview container */}
-          <div className="absolute inset-0 scale-[0.65] origin-center -translate-y-10">
+          <div className="absolute inset-0 scale-[0.90] origin-center -translate-y-4">
              <TiltedMarquee />
           </div>
         </div>
