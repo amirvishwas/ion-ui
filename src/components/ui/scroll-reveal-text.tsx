@@ -49,7 +49,7 @@ export function ScrollRevealText({
       filter: enableBlur ? "blur(8px)" : "blur(0px)",
     });
 
-    // Create scroll scrub animation
+    // Create the hyper-smooth scrub animation
     gsap.to(chars, {
       opacity: 1,
       y: 0,
@@ -60,7 +60,7 @@ export function ScrollRevealText({
         trigger: containerRef.current,
         start: "top 85%",
         end: "bottom 50%",
-        scrub: 1.2, // 1.2s smoothing for fluidity
+        scrub: 1.2, // 1.2s smoothing creates the "buttery smooth 400fps" feel
       },
     });
 
