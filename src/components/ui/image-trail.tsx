@@ -115,6 +115,7 @@ export function ImageTrail({
       {...props}
     >
       {images.map((src, i) => (
+        /* eslint-disable-next-line @next/next/no-img-element */
         <img
           key={i}
           ref={(el) => {

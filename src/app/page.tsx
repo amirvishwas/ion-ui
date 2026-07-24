@@ -385,13 +385,11 @@ export default function HomePage() {
               { target: 30, suffix: "+", label: "Components" },
               { target: 100, suffix: "%", label: "TypeScript" },
               { target: 0, suffix: "kb", label: "Runtime", isZero: true },
-              { target: 0, suffix: "", label: "MIT License", isText: true },
+              { target: 400, suffix: "fps", label: "Smooth Physics" },
             ].map((s) => (
               <div key={s.label} className="text-center">
                 <div className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
-                  {s.isText ? (
-                    "MIT"
-                  ) : s.isZero ? (
+                  {s.isZero ? (
                     "0kb"
                   ) : (
                     <AnimatedCounter target={s.target} suffix={s.suffix} />
@@ -516,7 +514,7 @@ export default function HomePage() {
               <div className="space-y-3.5 mb-9">
                 {[
                   "Full ownership of every line of code",
-                  "No hidden abstractions or magic",
+                  "Powered by GSAP & Framer Motion physics",
                   "Tailwind CSS + Radix UI under the hood",
                   "Complete TypeScript coverage",
                 ].map((point, i) => (
@@ -755,7 +753,7 @@ export default function HomePage() {
                 <span className="hero-gradient-text">great.</span>
               </h2>
               <p className="text-muted-foreground mb-11 max-w-md mx-auto text-sm leading-relaxed">
-                Open source, MIT licensed, and free forever. Grab the components
+                Open source, physics-ready, and fully customizable. Grab the components
                 and make them yours.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3">

@@ -110,6 +110,6 @@ Customize the design via CSS variables in `globals.css`:
 - **Lucide React** — Beautiful icons
 - **CVA** — Component variant management
 
-## License
+## Premium Animations & Physics
 
-MIT License — free for personal and commercial use.
+Ion UI pushes the boundaries of web design by seamlessly integrating robust physics engines like **GSAP** and **Framer Motion**. Every component is crafted to deliver buttery-smooth, 400fps-feeling micro-interactions that give your application an elite, award-winning feel.
