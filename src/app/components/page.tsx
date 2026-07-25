@@ -32,8 +32,10 @@ import { Dock } from "@/components/ui/dock";
 import { AnimatedStepper } from "@/components/ui/stepper";
 import { DecryptedText } from "@/components/ui/decrypted-text";
 import { ScrollRevealText } from "@/components/ui/scroll-reveal-text";
+import { ProximityText } from "@/components/ui/proximity-text";
 import { AnimatedTerminal } from "@/components/ui/animated-terminal";
 import { BentoGrid, BentoCard } from "@/components/ui/bento-grid";
+import { TestimonialsGrid } from "@/components/ui/testimonials-grid";
 import { Calendar } from "@/components/ui/calendar";
 import { Carousel } from "@/components/ui/carousel";
 import { DotMatrixBackground } from "@/components/ui/dot-matrix-background";
@@ -61,6 +63,7 @@ const componentCategories: ComponentCategory[] = [
       { id: "text-highlighter", label: "Text Highlighter", icon: Highlighter },
       { id: "decrypted-text", label: "Decrypted Text", icon: Type },
       { id: "scroll-reveal-text", label: "Scroll Reveal", icon: Type },
+      { id: "proximity-text", label: "Proximity Text", icon: Type },
     ]
   },
   {
@@ -81,6 +84,7 @@ const componentCategories: ComponentCategory[] = [
       { id: "tilted-marquee", label: "Cards Marquee", icon: Layers },
       { id: "bento-grid", label: "Bento Grid", icon: LayoutDashboard },
       { id: "card-stack", label: "Card Stack", icon: Copy },
+      { id: "testimonials-grid", label: "Testimonials", icon: LayoutDashboard },
     ]
   },
   {
@@ -2355,6 +2359,58 @@ export default function DockDemo() {
   );
 }
 
+
+function TestimonialsGridContent() {
+  return (
+    <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
+      <h2 className="text-3xl font-bold tracking-tight mb-2">Testimonials Grid</h2>
+      <p className="text-muted-foreground mb-8 max-w-2xl">
+        A staggered masonry grid layout perfect for social proof, customer reviews, or varied-height content.
+      </p>
+
+      <ComponentShowcase componentName="testimonials-grid" propsData={[]} 
+        code={`import { TestimonialsGrid } from "@/components/ui/testimonials-grid"
+
+export default function TestimonialsDemo() {
+  return (
+    <TestimonialsGrid />
+  )
+}`}
+      >
+        <div className="w-full relative min-h-[600px] py-12 px-4 bg-background/40 border border-border/50 rounded-xl backdrop-blur-sm overflow-hidden">
+          <TestimonialsGrid />
+        </div>
+      </ComponentShowcase>
+    </div>
+  );
+}
+
+
+function ProximityTextContent() {
+  return (
+    <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
+      <h2 className="text-3xl font-bold tracking-tight mb-2">Proximity Text</h2>
+      <p className="text-muted-foreground mb-8 max-w-2xl">
+        A magnetic variable font effect where characters near your cursor become bold.
+      </p>
+
+      <ComponentShowcase componentName="proximity-text" propsData={[]} 
+        code={`import { ProximityText } from "@/components/ui/proximity-text"
+
+export default function HoverFillDemo() {
+  return (
+    <ProximityText text="PROXIMITY TEXT" />
+  )
+}`}
+      >
+        <div className="w-full relative min-h-[400px] flex items-center justify-center p-8 bg-background/40 border border-border/50 rounded-xl backdrop-blur-sm overflow-hidden">
+          <ProximityText text="PROXIMITY TEXT" />
+        </div>
+      </ComponentShowcase>
+    </div>
+  );
+}
+
 export default function ComponentsPage() {
   const [activeSection, setActiveSection] = useState("glassy-text");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -2386,9 +2442,11 @@ export default function ComponentsPage() {
       case "text-highlighter": return <TextHighlighterContent />;
       case "decrypted-text": return <DecryptedTextContent />;
       case "scroll-reveal-text": return <ScrollRevealTextContent />;
+      case "proximity-text": return <ProximityTextContent />;
       case "animated-terminal": return <AnimatedTerminalContent />;
       case "calendar": return <CalendarContent />;
       case "bento-grid": return <BentoGridContent />;
+      case "testimonials-grid": return <TestimonialsGridContent />;
       case "glass-card": return <GlassCardContent />;
       case "spotlight-card": return <SpotlightCardContent />;
       case "magnetic-element": return <MagneticElementContent />;

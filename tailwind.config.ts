@@ -92,6 +92,8 @@ const config: Config = {
         "glow-pulse": "glowPulse 3s ease-in-out infinite",
         "morph": "morph 8s ease-in-out infinite",
         "text-reveal": "textReveal 0.8s cubic-bezier(0.16,1,0.3,1) forwards",
+        "marquee-vertical": "marqueeVertical 30s linear infinite",
+        "marquee-vertical-reverse": "marqueeVertical 30s linear reverse infinite",
       },
       keyframes: {
         fadeIn: {
@@ -165,6 +167,10 @@ const config: Config = {
         textReveal: {
           "0%": { opacity: "0", transform: "translateY(100%)", filter: "blur(4px)" },
           "100%": { opacity: "1", transform: "translateY(0)", filter: "blur(0)" },
+        },
+        marqueeVertical: {
+          "0%": { transform: "translateY(0)" },
+          "100%": { transform: "translateY(-50%)" },
         },
       },
       backgroundSize: {
