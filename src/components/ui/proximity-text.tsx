@@ -13,8 +13,6 @@ interface ProximityTextProps {
 export function ProximityText({ text, className }: ProximityTextProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const charsRef = useRef<(HTMLSpanElement | null)[]>([]);
-
-  // Split text into characters
   const chars = text.split("");
 
   const { contextSafe } = useGSAP({ scope: containerRef });
@@ -32,41 +30,29 @@ export function ProximityText({ text, className }: ProximityTextProps) {
         Math.pow(clientX - charCenterX, 2) + Math.pow(clientY - charCenterY, 2)
       );
 
-      // Distance threshold where the font weight starts changing
-      const maxDistance = 250; 
+      const maxDistance = 150; 
 
       let weight = 100;
-      let stretch = 1;
-      let gap = 0;
+      let width = 100;
+      
       if (MathDistance < maxDistance) {
-        // Map distance (0 -> maxDistance) to font weight (900 -> 100)
         const progress = 1 - MathDistance / maxDistance;
         weight = 100 + progress * 800;
-        // Map distance to scaleX (stretch) (up to 1.8x)
-        stretch = 1 + progress * 0.8;
-        // Create gap between characters
-        gap = progress * 12; // up to 12px margin on each side
+        width = 100 + progress * 50;
       }
 
       gsap.to(char, {
-        fontWeight: weight,
-        scaleX: stretch,
-        marginLeft: gap,
-        marginRight: gap,
-        duration: 0.3,
+        fontVariationSettings: `"wght" ${weight}, "wdth" ${width}`,
+        duration: 0.4,
         ease: "power2.out",
-        transformOrigin: "bottom center",
       });
     });
   });
 
   const handleMouseLeave = contextSafe(() => {
     gsap.to(charsRef.current, {
-      fontWeight: 100,
-      scaleX: 1,
-      marginLeft: 0,
-      marginRight: 0,
-      duration: 0.5,
+      fontVariationSettings: `"wght" 100, "wdth" 100`,
+      duration: 0.6,
       ease: "power3.out",
     });
   });
@@ -75,20 +61,22 @@ export function ProximityText({ text, className }: ProximityTextProps) {
     <div
       ref={containerRef}
       className={cn(
-        "flex flex-nowrap whitespace-nowrap justify-center text-5xl md:text-7xl lg:text-8xl font-sans uppercase overflow-hidden text-center cursor-default",
+        "flex flex-nowrap whitespace-nowrap justify-center gap-5 text-4xl md:text-6xl lg:text-7xl uppercase overflow-hidden text-center cursor-default",
         className
       )}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
+      style={{ fontFamily: "'Roboto Flex', sans-serif" }}
     >
       {chars.map((char, index) => (
         <span
           key={index}
-          // @ts-ignore
-          ref={(el) => (charsRef.current[index] = el)}
+          ref={(el) => {
+            charsRef.current[index] = el;
+          }}
           className="inline-block transition-colors"
           style={{
-            fontWeight: 100, // Initial state
+            fontVariationSettings: `"wght" 100, "wdth" 100`,
           }}
         >
           {char === " " ? "\u00A0" : char}
