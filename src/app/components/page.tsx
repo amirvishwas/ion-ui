@@ -1931,9 +1931,106 @@ export default function ScrollRevealDemo() {
 }
 
 function BentoGridContent() {
-  const [variant, setVariant] = React.useState<any>("solid");
+  const [variant, setVariant] = React.useState<"glass" | "neo-brutalism" | "solid">("glass");
   const [gap, setGap] = React.useState(16);
-  const [radius, setRadius] = React.useState(12);
+  const [radius, setRadius] = React.useState(24);
+  const [boxes, setBoxes] = React.useState([
+    { id: 1, colSpan: 2, rowSpan: 2, title: 'Lightning Fast', subtitle: 'React Server Components' },
+    { id: 2, colSpan: 2, rowSpan: 1, title: 'Modular Design', subtitle: 'Easily compose layouts' },
+    { id: 3, colSpan: 1, rowSpan: 1, title: '99.9%', subtitle: 'Uptime' },
+    { id: 4, colSpan: 1, rowSpan: 1, title: '100k+', subtitle: 'Users' },
+  ]);
+
+  const dragState = React.useRef<{
+    isDragging: boolean;
+    boxId: number | null;
+    startX: number;
+    startY: number;
+    startColSpan: number;
+    startRowSpan: number;
+    type: 'right' | 'bottom' | 'corner' | null;
+  }>({ isDragging: false, boxId: null, startX: 0, startY: 0, startColSpan: 1, startRowSpan: 1, type: null });
+
+  const addBox = () => {
+    setBoxes([...boxes, { 
+      id: Date.now(), 
+      colSpan: 1, 
+      rowSpan: 1, 
+      title: `Box ${boxes.length + 1}`, 
+      subtitle: 'Dynamic content' 
+    }]);
+  };
+
+  const updateBox = (id: number, updates: Partial<{ id: number, colSpan: number, rowSpan: number, title: string, subtitle: string }>) => {
+    setBoxes(prev => prev.map(b => b.id === id ? { ...b, ...updates } : b));
+  };
+
+  const removeBox = (id: number) => {
+    setBoxes(prev => prev.filter(b => b.id !== id));
+  };
+
+  const handlePointerDown = (e: React.PointerEvent, id: number, colSpan: number, rowSpan: number, type: 'right' | 'bottom' | 'corner') => {
+    e.preventDefault();
+    e.stopPropagation();
+    (e.target as HTMLElement).setPointerCapture(e.pointerId);
+    dragState.current = {
+      isDragging: true,
+      boxId: id,
+      startX: e.clientX,
+      startY: e.clientY,
+      startColSpan: colSpan,
+      startRowSpan: rowSpan,
+      type
+    };
+  };
+
+  const handlePointerMove = (e: React.PointerEvent) => {
+    if (!dragState.current.isDragging || dragState.current.boxId === null) return;
+    
+    const THRESHOLD = 100;
+    
+    const dx = e.clientX - dragState.current.startX;
+    const dy = e.clientY - dragState.current.startY;
+    
+    const colDelta = Math.round(dx / THRESHOLD);
+    const rowDelta = Math.round(dy / THRESHOLD);
+    
+    const newColSpan = Math.max(1, Math.min(4, dragState.current.startColSpan + colDelta));
+    const newRowSpan = Math.max(1, Math.min(4, dragState.current.startRowSpan + rowDelta));
+    
+    const currentBox = boxes.find(b => b.id === dragState.current.boxId);
+    if (!currentBox) return;
+
+    let updates: Partial<{ id: number, colSpan: number, rowSpan: number, title: string, subtitle: string }> = {};
+    if ((dragState.current.type === 'right' || dragState.current.type === 'corner') && currentBox.colSpan !== newColSpan) {
+      updates.colSpan = newColSpan;
+    }
+    if ((dragState.current.type === 'bottom' || dragState.current.type === 'corner') && currentBox.rowSpan !== newRowSpan) {
+      updates.rowSpan = newRowSpan;
+    }
+
+    if (Object.keys(updates).length > 0) {
+      updateBox(dragState.current.boxId, updates);
+    }
+  };
+
+  const handlePointerUp = (e: React.PointerEvent) => {
+    if (dragState.current.isDragging) {
+      (e.target as HTMLElement).releasePointerCapture(e.pointerId);
+      dragState.current.isDragging = false;
+      dragState.current.boxId = null;
+    }
+  };
+
+  const getColSpanClass = (span: number) => {
+    const map: Record<number, string> = { 1: "md:col-span-1 lg:col-span-1", 2: "md:col-span-2 lg:col-span-2", 3: "md:col-span-3 lg:col-span-3", 4: "md:col-span-4 lg:col-span-4" };
+    return map[span] || "md:col-span-1 lg:col-span-1";
+  };
+  
+  const getRowSpanClass = (span: number) => {
+    const map: Record<number, string> = { 1: "row-span-1", 2: "row-span-2", 3: "row-span-3", 4: "row-span-4" };
+    return map[span] || "row-span-1";
+  };
 
   return (
     <div className="animate-fade-in">
@@ -1941,69 +2038,47 @@ function BentoGridContent() {
         <Sparkles className="w-3.5 h-3.5 text-ion-400" />
         <span className="text-[11px] font-semibold text-ion-400 uppercase tracking-wider">New</span>
       </div>
-      <h1 className="font-display text-3xl sm:text-4xl font-bold mb-4 tracking-tight">Bento Grid</h1>
+      <h1 className="font-display text-3xl sm:text-4xl font-bold mb-4 tracking-tight">Interactive Bento Grid</h1>
       <p className="text-base sm:text-lg text-muted-foreground mb-8 max-w-2xl">
-        A highly responsive, animated bento box grid layout. Perfect for feature highlights, dashboards, and structured data presentation.
+        A highly responsive, animated bento box grid layout. Use the controls below to dynamically add boxes, and <strong>drag the edges of any box</strong> to resize them independently!
       </p>
 
       <ComponentShowcase componentName="bento-grid" propsData={[]} 
         code={`import { BentoGrid, BentoCard } from "@/components/ui/bento-grid"
-import { BarChart3, Layers, Zap, User } from "lucide-react"
 
-export default function BentoDemo() {
-  return (
-    <BentoGrid variant="neo-brutalism" className="max-w-4xl mx-auto">
-      <BentoCard index={0} className="col-span-1 md:col-span-2 lg:col-span-2 row-span-2 p-8 bg-pink-500 text-white">
-        <Zap className="w-10 h-10 mb-4 text-white" />
-        <h3 className="text-2xl font-black mb-2">BOLD & BRUTAL</h3>
-        <p className="font-medium text-white/90">Neo brutalism design language with sharp shadows and thick borders.</p>
-      </BentoCard>
-      
-      <BentoCard index={1} className="col-span-1 md:col-span-2 lg:col-span-2 p-6 bg-yellow-400 text-black">
-        <Layers className="w-8 h-8 mb-3" />
-        <h3 className="font-bold text-xl mb-1">Stand Out</h3>
-        <p className="font-medium text-black/80">Make an impact with vibrant colors.</p>
-      </BentoCard>
-      
-      <BentoCard index={2} className="col-span-1 p-6 bg-cyan-400 text-black flex flex-col items-center justify-center">
-        <div className="text-4xl font-black">100%</div>
-        <div className="font-bold uppercase tracking-wider mt-1">Impact</div>
-      </BentoCard>
-      
-      <BentoCard index={3} className="col-span-1 p-6 bg-white text-black flex flex-col items-center justify-center">
-        <div className="text-4xl font-black">0%</div>
-        <div className="font-bold uppercase tracking-wider mt-1">Boring</div>
-      </BentoCard>
-    </BentoGrid>
-  )
-}`}
+`}
       >
         <div className="w-full flex flex-col p-4 sm:p-8 bg-background/50 rounded-xl overflow-hidden">
           
-          {/* Controls Bar */}
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 pb-8 border-b border-white/10 mb-8">
-            <div className="flex bg-black/40 p-1 rounded-lg border border-white/10">
+            <div className="flex bg-black/40 p-1 rounded-lg border border-white/10 overflow-x-auto w-full sm:w-auto">
               <button 
                 onClick={() => { setVariant("glass"); setRadius(24); }}
-                className={cn("px-4 py-1.5 text-sm font-medium rounded-md transition-all", variant === "glass" ? "bg-white/10 text-white" : "text-muted-foreground hover:text-white")}
+                className={cn("px-4 py-1.5 text-sm font-medium rounded-md transition-all whitespace-nowrap", variant === "glass" ? "bg-white/10 text-white" : "text-muted-foreground hover:text-white")}
               >
-                Default
+                Glass (Default)
               </button>
               <button 
                 onClick={() => { setVariant("neo-brutalism"); setRadius(12); }}
-                className={cn("px-4 py-1.5 text-sm font-medium rounded-md transition-all", variant === "neo-brutalism" ? "bg-white/10 text-white" : "text-muted-foreground hover:text-white")}
+                className={cn("px-4 py-1.5 text-sm font-medium rounded-md transition-all whitespace-nowrap", variant === "neo-brutalism" ? "bg-white/10 text-white" : "text-muted-foreground hover:text-white")}
               >
                 Brutalism
               </button>
               <button 
                 onClick={() => { setVariant("solid"); setRadius(20); }}
-                className={cn("px-4 py-1.5 text-sm font-medium rounded-md transition-all", variant === "solid" ? "bg-white/10 text-white" : "text-muted-foreground hover:text-white")}
+                className={cn("px-4 py-1.5 text-sm font-medium rounded-md transition-all whitespace-nowrap", variant === "solid" ? "bg-white/10 text-white" : "text-muted-foreground hover:text-white")}
               >
                 Solid
               </button>
             </div>
 
-            <div className="flex items-center gap-6">
+            <div className="flex items-center gap-6 w-full sm:w-auto justify-between sm:justify-end">
+              <button 
+                onClick={addBox}
+                className="px-4 py-2 bg-ion-500 hover:bg-ion-600 text-white text-sm font-medium rounded-md transition-colors whitespace-nowrap"
+              >
+                + Add Box
+              </button>
               <div className="flex flex-col gap-2">
                 <div className="flex justify-between text-xs text-muted-foreground">
                   <span>Gap Size</span>
@@ -2019,130 +2094,53 @@ export default function BentoDemo() {
                   className="w-24 accent-ion-500" 
                 />
               </div>
-              <div className="flex flex-col gap-2">
-                <div className="flex justify-between text-xs text-muted-foreground">
-                  <span>Roundness</span>
-                  <span>{radius}px</span>
-                </div>
-                <input 
-                  type="range" 
-                  min="0" 
-                  max="40" 
-                  step="4" 
-                  value={radius} 
-                  onChange={(e) => setRadius(Number(e.target.value))} 
-                  className="w-24 accent-ion-500" 
-                />
-              </div>
             </div>
           </div>
 
           <div className="w-full relative">
-            {variant === "glass" ? (
-              <BentoGrid style={{ gap: `${gap}px` }} className="max-w-4xl mx-auto">
-                <BentoCard style={{ borderRadius: `${radius}px` }} index={0} className="col-span-1 md:col-span-2 lg:col-span-2 row-span-2 p-8 flex flex-col justify-between">
-                  <div>
-                    <Zap className="w-10 h-10 text-ion-400 mb-4" />
-                    <h3 className="text-xl font-semibold text-white mb-2">Lightning Fast</h3>
-                    <p className="text-muted-foreground">Built on Next.js with React Server Components for maximum performance.</p>
-                  </div>
-                  <div className="h-32 mt-6 rounded-lg bg-gradient-to-r from-ion-500/20 to-purple-500/20 border border-white/10 flex items-center justify-center">
-                    <span className="text-white/40 font-mono text-sm">Dashboard Preview</span>
-                  </div>
-                </BentoCard>
-  
-                <BentoCard style={{ borderRadius: `${radius}px` }} index={1} className="col-span-1 md:col-span-2 lg:col-span-2 p-6">
-                  <Layers className="w-6 h-6 text-blue-400 mb-3" />
-                  <h3 className="font-medium text-white mb-1">Modular Design</h3>
-                  <p className="text-sm text-muted-foreground">Easily compose and customize your layouts.</p>
-                </BentoCard>
-  
-                <BentoCard style={{ borderRadius: `${radius}px` }} index={2} className="col-span-1 md:col-span-1 lg:col-span-1 p-6 flex flex-col items-center justify-center text-center">
-                  <BarChart3 className="w-8 h-8 text-green-400 mb-2" />
-                  <div className="text-2xl font-bold text-white">99.9%</div>
-                  <div className="text-xs text-muted-foreground">Uptime</div>
-                </BentoCard>
-  
-                <BentoCard style={{ borderRadius: `${radius}px` }} index={3} className="col-span-1 md:col-span-1 lg:col-span-1 p-6 flex flex-col items-center justify-center text-center">
-                  <User className="w-8 h-8 text-purple-400 mb-2" />
-                  <div className="text-2xl font-bold text-white">100k+</div>
-                  <div className="text-xs text-muted-foreground">Users</div>
-                </BentoCard>
-              </BentoGrid>
-            ) : variant === "neo-brutalism" ? (
-              <BentoGrid variant="neo-brutalism" style={{ gap: `${gap}px` }} className="max-w-4xl mx-auto">
-                <BentoCard style={{ borderRadius: `${radius}px` }} index={0} className="col-span-1 md:col-span-2 lg:col-span-2 row-span-2 p-8 bg-pink-500 text-white">
-                  <Zap className="w-10 h-10 mb-4 text-white" />
-                  <h3 className="text-2xl font-black mb-2">BOLD & BRUTAL</h3>
-                  <p className="font-medium text-white/90">Neo brutalism design language with sharp shadows and thick borders.</p>
-                </BentoCard>
-                <BentoCard style={{ borderRadius: `${radius}px` }} index={1} className="col-span-1 md:col-span-2 lg:col-span-2 p-6 bg-yellow-400 text-black">
-                  <Layers className="w-8 h-8 mb-3" />
-                  <h3 className="font-bold text-xl mb-1">Stand Out</h3>
-                  <p className="font-medium text-black/80">Make an impact with vibrant colors.</p>
-                </BentoCard>
-                <BentoCard style={{ borderRadius: `${radius}px` }} index={2} className="col-span-1 p-6 bg-cyan-400 text-black flex flex-col items-center justify-center">
-                  <div className="text-4xl font-black">100%</div>
-                  <div className="font-bold uppercase tracking-wider mt-1">Impact</div>
-                </BentoCard>
-                <BentoCard style={{ borderRadius: `${radius}px` }} index={3} className="col-span-1 p-6 bg-white text-black flex flex-col items-center justify-center">
-                  <div className="text-4xl font-black">0%</div>
-                  <div className="font-bold uppercase tracking-wider mt-1">Boring</div>
-                </BentoCard>
-              </BentoGrid>
-            ) : (
-              <BentoGrid variant="solid" style={{ gap: `${gap}px` }} className="max-w-4xl mx-auto">
-                <BentoCard style={{ borderRadius: `${radius}px` }} index={0} className="col-span-1 md:col-span-1 lg:col-span-1 p-6 bg-ion-500 text-white flex flex-col items-center justify-center">
-                  <h3 className="text-3xl font-black tracking-tight mb-2">nue</h3>
-                  <div className="w-2 h-2 rounded-full bg-white opacity-50" />
-                </BentoCard>
-                <BentoCard style={{ borderRadius: `${radius}px` }} index={1} className="col-span-1 md:col-span-1 lg:col-span-1 p-6 bg-white dark:bg-zinc-100 text-black flex flex-col items-center justify-center">
-                  <div className="flex gap-2 mb-2">
-                    <span className="p-1.5 rounded-md bg-black/5"><Zap className="w-4 h-4" /></span>
-                    <span className="p-1.5 rounded-md bg-black/5"><User className="w-4 h-4" /></span>
-                  </div>
-                  <div className="font-semibold text-sm">App icon</div>
-                </BentoCard>
-                <BentoCard style={{ borderRadius: `${radius}px` }} index={2} className="col-span-1 md:col-span-2 lg:col-span-2 row-span-2 p-0 bg-ion-500 overflow-hidden relative">
-                  <div className="absolute inset-0 p-8 flex flex-col items-end">
-                    <div className="text-white/80 font-medium mb-1">Revenue</div>
-                    <div className="text-4xl font-bold text-white">$230,545</div>
-                  </div>
-                  <div className="absolute -bottom-10 -left-10 w-48 h-48 rounded-full bg-white/10" />
-                  <div className="absolute top-10 -left-10 w-32 h-32 rounded-full bg-white/10" />
-                </BentoCard>
-                <BentoCard style={{ borderRadius: `${radius}px` }} index={3} className="col-span-1 md:col-span-1 lg:col-span-1 p-6 bg-ion-100 dark:bg-zinc-900 text-black dark:text-white">
-                  <div className="text-sm font-medium text-muted-foreground mb-2">New users</div>
-                  <div className="text-4xl font-bold mb-1">78K</div>
-                  <div className="text-sm font-medium text-green-500">+10%</div>
-                </BentoCard>
-                <BentoCard style={{ borderRadius: `${radius}px` }} index={4} className="col-span-1 md:col-span-1 lg:col-span-1 p-6 bg-white dark:bg-zinc-800 text-black dark:text-white flex flex-col items-center justify-center">
-                  <div className="text-4xl font-bold mb-4">4.9</div>
-                  <div className="flex -space-x-2">
-                    <div className="w-8 h-8 rounded-full bg-blue-500 border-2 border-white dark:border-zinc-800" />
-                    <div className="w-8 h-8 rounded-full bg-red-500 border-2 border-white dark:border-zinc-800" />
-                    <div className="w-8 h-8 rounded-full bg-yellow-500 border-2 border-white dark:border-zinc-800" />
+            <BentoGrid variant={variant} style={{ gap: `${gap}px` }} className="max-w-4xl mx-auto">
+              {boxes.map((box, index) => (
+                <BentoCard 
+                  key={box.id}
+                  style={{ borderRadius: `${radius}px` }} 
+                  index={index} 
+                  className={cn("col-span-1 p-6 flex flex-col justify-between group/card relative select-none", getColSpanClass(box.colSpan), getRowSpanClass(box.rowSpan))}
+                >
+                  <button 
+                    onClick={() => removeBox(box.id)}
+                    className="absolute top-4 right-4 opacity-0 group-hover/card:opacity-100 px-2 py-1 text-xs bg-red-500/50 hover:bg-red-500/80 rounded text-white font-bold z-40 transition-opacity"
+                    title="Remove Box"
+                  >X</button>
+
+                  <div 
+                    className="absolute top-0 right-0 w-2 h-full cursor-ew-resize hover:bg-white/10 transition-colors z-20"
+                    onPointerDown={(e) => handlePointerDown(e, box.id, box.colSpan, box.rowSpan, 'right')}
+                    onPointerMove={handlePointerMove}
+                    onPointerUp={handlePointerUp}
+                    onPointerCancel={handlePointerUp}
+                  />
+                  <div 
+                    className="absolute bottom-0 left-0 w-full h-2 cursor-ns-resize hover:bg-white/10 transition-colors z-20"
+                    onPointerDown={(e) => handlePointerDown(e, box.id, box.colSpan, box.rowSpan, 'bottom')}
+                    onPointerMove={handlePointerMove}
+                    onPointerUp={handlePointerUp}
+                    onPointerCancel={handlePointerUp}
+                  />
+                  <div 
+                    className="absolute bottom-0 right-0 w-4 h-4 cursor-nwse-resize hover:bg-white/30 bg-white/5 transition-colors z-30 rounded-tl-sm rounded-br-[inherit]"
+                    onPointerDown={(e) => handlePointerDown(e, box.id, box.colSpan, box.rowSpan, 'corner')}
+                    onPointerMove={handlePointerMove}
+                    onPointerUp={handlePointerUp}
+                    onPointerCancel={handlePointerUp}
+                  />
+
+                  <div className="relative z-10 flex flex-col h-full items-center justify-center text-center pointer-events-none">
+                     <div className="text-xl md:text-2xl font-bold text-black dark:text-white mb-2">{box.title}</div>
+                     {box.subtitle && <div className="text-sm text-muted-foreground">{box.subtitle}</div>}
                   </div>
                 </BentoCard>
-                <BentoCard style={{ borderRadius: `${radius}px` }} index={5} className="col-span-1 md:col-span-4 lg:col-span-4 p-8 bg-ion-600 text-white flex flex-col justify-end min-h-[160px] overflow-hidden relative">
-                   <div className="absolute top-0 left-0 w-full h-full opacity-30">
-                     {/* Decorative waves */}
-                     <div className="absolute bottom-0 left-0 w-[150%] h-[40%] bg-white/20 rounded-[100%]" />
-                     <div className="absolute bottom-0 left-0 w-[120%] h-[60%] bg-white/10 rounded-[100%]" />
-                   </div>
-                   <div className="relative z-10 flex justify-between items-end w-full">
-                     <div className="flex gap-4">
-                       <div className="flex items-center gap-1.5"><div className="w-2 h-2 rounded-full bg-blue-300" /><span className="text-sm">Basic</span></div>
-                       <div className="flex items-center gap-1.5"><div className="w-2 h-2 rounded-full bg-white" /><span className="text-sm">Enterprise</span></div>
-                     </div>
-                     <div className="text-right">
-                       <div className="text-sm text-white/70">MRR</div>
-                       <div className="text-3xl font-bold">$24,414</div>
-                     </div>
-                   </div>
-                </BentoCard>
-              </BentoGrid>
-            )}
+              ))}
+            </BentoGrid>
           </div>
         </div>
       </ComponentShowcase>
