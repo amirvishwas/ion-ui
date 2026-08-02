@@ -23,7 +23,7 @@ import { GlassyText } from "@/components/ui/glassy-text";
 import { KineticText } from "@/components/ui/kinetic-text";
 import { ImageTrail } from "@/components/ui/image-trail";
 import { TextHighlighter, YellowHighlighter, PinkHighlighter, GreenHighlighter, IonHighlighter } from "@/components/ui/text-highlighter";
-import { CustomCursor, CircleCursor } from "@/components/ui/custom-cursor";
+import { CircleCursor } from "@/components/ui/custom-cursor";
 import { SpaceBackground } from "@/components/ui/space-background";
 import { ParticleGalaxy } from "@/components/ui/particle-galaxy";
 import { StringBackground } from "@/components/ui/string-background";
@@ -43,6 +43,7 @@ import {
   Zap, Search, Bell, Settings, Mail, User, AlertCircle, CheckCircle, Info,
   Code2, Copy, Check, ChevronRight, Sparkles, Layers, Github, RefreshCw, BarChart3, Heart, MousePointerClick, LayoutDashboard, Users, CreditCard, LogOut, Menu, X, Stars, Maximize2, Minimize2, Navigation, Palette, Type, Highlighter, MousePointer2, GalleryHorizontal, Terminal, Folder
 } from "lucide-react";
+
 import { cn } from "@/lib/utils";
 
 interface ComponentCategory {
@@ -499,8 +500,6 @@ function CarouselContent() {
 }
 
 function CustomCursorContent() {
-  const [variant, setVariant] = useState("crosshair");
-
   return (
     <div className="animate-fade-in">
       <div className="inline-flex items-center gap-2 rounded-full bg-ion-500/[0.08] border border-ion-500/[0.15] px-3 py-1 mb-4">
@@ -509,32 +508,12 @@ function CustomCursorContent() {
       </div>
       <h1 className="font-display text-3xl sm:text-4xl font-bold mb-4 tracking-tight">Custom Cursor</h1>
       <p className="text-base sm:text-lg text-muted-foreground mb-8 max-w-2xl">
-        Two unique cursor styles — a crosshair with trailing glow and a classic circle with trailing ring. Both use Framer Motion springs for buttery-smooth movement and react to interactive elements.
+        A smooth circle cursor with a trailing ring. Uses Framer Motion springs for buttery-smooth movement and reacts to interactive elements.
       </p>
 
-      {/* Active cursor — applies to the whole page */}
-      {variant === "crosshair" ? (
-        <CustomCursor accentColor="#7c6bf1" />
-      ) : (
-        <CircleCursor />
-      )}
-
       <ComponentShowcase componentName="custom-cursor" propsData={[]} 
-        code={variant === "crosshair"
-          ? `import { CustomCursor } from "@/components/ui/custom-cursor"
+        code={`import { CircleCursor } from "@/components/ui/custom-cursor"
 
-// Crosshair cursor with trailing glow
-export default function App() {
-  return (
-    <>
-      <CustomCursor accentColor="#7c6bf1" />
-      {/* ...your app */}
-    </>
-  )
-}`
-          : `import { CircleCursor } from "@/components/ui/custom-cursor"
-
-// Circle cursor with dot and trailing ring
 export default function App() {
   return (
     <>
@@ -549,44 +528,16 @@ export default function App() {
 }`}
       >
         <div className="flex flex-col items-center gap-6 w-full">
-          {/* Variant switcher */}
-          <div className="flex gap-2 p-1 rounded-xl bg-black/30 border border-border/40">
-            <button
-              onClick={() => setVariant("crosshair")}
-              className={cn(
-                "px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200",
-                variant === "crosshair"
-                  ? "bg-ion-500/20 text-ion-400 border border-ion-500/30"
-                  : "text-muted-foreground hover:text-foreground border border-transparent"
-              )}
-            >
-              ✦ Crosshair
-            </button>
-            <button
-              onClick={() => setVariant("circle")}
-              className={cn(
-                "px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200",
-                variant === "circle"
-                  ? "bg-ion-500/20 text-ion-400 border border-ion-500/30"
-                  : "text-muted-foreground hover:text-foreground border border-transparent"
-              )}
-            >
-              ○ Circle
-            </button>
-          </div>
-
           <div className="flex items-center gap-2 px-4 py-2 rounded-full border border-ion-500/20 bg-ion-500/5">
             <span className="w-2 h-2 rounded-full bg-ion-400 animate-pulse" />
             <span className="text-xs font-medium text-ion-400 tracking-wide">
-              {variant === "crosshair" ? "Crosshair" : "Circle"} cursor active — move your mouse anywhere
+              Circle cursor active — move your mouse anywhere
             </span>
           </div>
 
           <div className="w-full rounded-xl border border-border/60 bg-black/30 p-8 space-y-6">
             <p className="text-sm text-muted-foreground text-center">
-              {variant === "crosshair"
-                ? "The crosshair follows tightly while the glow trails behind. Dashes expand on hover."
-                : "The dot follows tightly while the ring trails behind. Both scale differently on hover."}
+              The dot follows tightly while the ring trails behind. Both scale differently on hover.
             </p>
             <div className="flex flex-wrap gap-4 items-center justify-center">
               <Button variant="ion">Hover Me</Button>
@@ -855,7 +806,7 @@ function GlassCardContent() {
                 key={s}
                 onClick={() => {
                   setSize(s);
-                  setCustomWidth(undefined); // Reset custom width when clicking preset
+                  setCustomWidth(undefined);
                 }}
                 className={cn(
                   "px-4 py-2 text-xs font-medium rounded-lg transition-all",
@@ -1075,7 +1026,6 @@ export default function SpaceDemo() {
         starCount={500} 
       />
       
-      {/* Your content here */}
       <div className="absolute inset-0 flex items-center justify-center">
         <h2 className="text-4xl font-bold text-white drop-shadow-lg">
           Explore the cosmos.
@@ -1370,7 +1320,6 @@ function TiltedMarqueeContent() {
         code={`import { TiltedMarquee } from "@/components/ui/cardsmarquee"\n\nexport default function MarqueeDemo() {\n  return (\n    <div className="w-full h-[800px] overflow-hidden rounded-xl border border-white/10">\n      <TiltedMarquee />\n    </div>\n  )\n}`}
       >
         <div className="w-full h-[850px] overflow-hidden rounded-xl relative shadow-2xl border-none">
-          {/* Scaled down to fit within the preview container */}
           <div className="absolute inset-0 scale-[0.90] origin-center -translate-y-4">
              <TiltedMarquee />
           </div>
@@ -1547,6 +1496,8 @@ function AvatarsContent() {
     </div>
   );
 }
+
+
 
 function SwitchesContent() {
   const [checked, setChecked] = useState(true);
@@ -1808,12 +1759,10 @@ function DecryptedTextContent() {
 export default function DecryptedTextDemo() {
   return (
     <div className="flex flex-col gap-8">
-      {/* Decrypts on mount sequentially */}
       <h2 className="text-4xl font-bold">
         <DecryptedText text="System initialized." />
       </h2>
 
-      {/* Decrypts simultaneously on hover */}
       <div className="text-2xl text-muted-foreground">
         <DecryptedText 
           text="Hover over me to decrypt" 
@@ -1824,7 +1773,6 @@ export default function DecryptedTextDemo() {
         />
       </div>
       
-      {/* Custom characters */}
       <div className="text-xl text-ion-400">
         <DecryptedText 
           text="01001000 01101001" 
@@ -2409,11 +2357,13 @@ export default function HoverFillDemo() {
   );
 }
 
+
+
+
 export default function ComponentsPage() {
   const [activeSection, setActiveSection] = useState("glassy-text");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  // Sync active section with URL hash
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash.replace("#", "");
@@ -2422,7 +2372,6 @@ export default function ComponentsPage() {
       }
     };
 
-    // Run on initial load
     handleHashChange();
 
     window.addEventListener("hashchange", handleHashChange);
@@ -2473,9 +2422,8 @@ export default function ComponentsPage() {
 
   return (
     <div className="relative min-h-screen pt-16 bg-[#030305]">
-      
+      {activeSection === "custom-cursor" && <CircleCursor />}
       <div className="relative z-10 flex min-h-[calc(100vh-4rem)]">
-        {/* Sidebar */}
         <div className="hidden lg:block w-72 border-r border-white/5 bg-[#030305] overflow-y-auto shrink-0 fixed top-16 bottom-0 z-40">
           <div className="p-6">
             <div className="space-y-8">
@@ -2517,7 +2465,6 @@ export default function ComponentsPage() {
           </div>
         </div>
 
-        {/* Mobile menu trigger */}
         <div className="lg:hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50">
           <button 
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -2528,7 +2475,6 @@ export default function ComponentsPage() {
           </button>
         </div>
 
-        {/* Mobile sidebar */}
         {mobileMenuOpen && (
           <div className="lg:hidden fixed inset-0 z-40 bg-background/80 backdrop-blur-xl animate-fade-in">
             <div className="flex flex-col h-full pt-20 px-6 pb-24 overflow-y-auto">
@@ -2570,7 +2516,6 @@ export default function ComponentsPage() {
           </div>
         )}
 
-        {/* Main Content Area */}
         <div className="flex-1 lg:ml-72 w-full max-w-[100vw] bg-[#030305]">
           <div className="max-w-5xl mx-auto px-6 py-10 lg:px-12 lg:py-20 [&>div]:text-center [&>div>h1]:font-display [&>div>h1]:text-4xl [&>div>h1]:md:text-5xl [&>div>h1]:tracking-tighter [&>div>h1]:mb-6 [&>div>p]:mx-auto [&>div>p]:mb-12 [&>div>p]:max-w-2xl [&>div>p]:text-white/50 [&>div>div.mt-8]:text-left">
             {renderContent()}

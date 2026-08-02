@@ -91,7 +91,7 @@ export function BentoCard({
     );
   }
 
-  // Default Glass Variant
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -114,12 +114,10 @@ export function BentoCard({
       )}
       {...props}
     >
-      {/* Hover glow effect */}
       <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none">
         <div className="absolute -top-24 -right-24 w-48 h-48 rounded-full bg-ion-500/10 blur-3xl" />
       </div>
 
-      {/* Content */}
       <div className="relative z-10 flex flex-col h-full p-6">
         {children}
       </div>
