@@ -257,11 +257,10 @@ export default function HomePage() {
   return (
     <div className="relative overflow-hidden">
       {/* HERO */}
-      <section className="relative min-h-[100dvh] flex items-center justify-center overflow-hidden">
+      <section className="relative min-h-[100dvh] flex flex-col justify-center overflow-hidden pt-28 pb-20">
         <div className="absolute inset-0 z-0">
-          <div className="absolute top-24 left-[15%] w-[500px] h-[500px] bg-violet-600/[0.07] rounded-full blur-[140px] pointer-events-none" />
-          <div className="absolute top-48 right-[10%] w-[400px] h-[400px] bg-fuchsia-500/[0.05] rounded-full blur-[130px] pointer-events-none" />
-          <div className="absolute bottom-0 left-[40%] w-[600px] h-[300px] bg-cyan-500/[0.04] rounded-full blur-[120px] pointer-events-none" />
+          <div className="absolute top-24 left-[15%] w-[500px] h-[500px] bg-ion-500/[0.04] rounded-full blur-[140px] pointer-events-none" />
+          <div className="absolute bottom-0 right-[20%] w-[600px] h-[300px] bg-violet-500/[0.03] rounded-full blur-[120px] pointer-events-none" />
 
           <Canvas
             camera={{ position: [0, 4, 10], fov: 50 }}
@@ -274,104 +273,145 @@ export default function HomePage() {
 
         <div className="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-t from-background to-transparent z-[1]" />
 
-        <div className="relative z-10 mx-auto max-w-5xl px-6 text-center pt-28 pb-20">
-          <motion.h1
-            variants={staggerContainer}
-            initial="hidden"
-            animate="visible"
-            className="font-display text-[clamp(2.6rem,7vw,5.2rem)] font-extrabold tracking-[-0.04em] leading-[1.05] mb-7"
-          >
-            {["Stop", "fighting"].map((w) => (
-              <motion.span
-                key={w}
-                variants={wordPop}
-                className="inline-block mr-[0.28em] text-foreground"
-              >
-                {w}
-              </motion.span>
-            ))}
-            <motion.span
-              variants={wordPop}
-              className="inline-block hero-gradient-text"
+        <div className="relative z-10 mx-auto max-w-[1200px] w-full px-6 flex flex-col flex-1">
+          <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-12 lg:gap-8 items-center mb-16 lg:mb-24 flex-1">
+            
+            {/* Left side: Heading */}
+            <motion.div 
+               variants={staggerContainer}
+               initial="hidden"
+               animate="visible"
+               className="max-w-2xl"
             >
-              CSS.
-            </motion.span>
-            <br />
-            {["Start", "orchestrating"].map((w) => (
-              <motion.span
-                key={w}
-                variants={wordPop}
-                className="inline-block mr-[0.28em] text-foreground"
-              >
-                {w}
-              </motion.span>
-            ))}
-            <motion.span
-              variants={wordPop}
-              className="inline-block text-foreground"
+              <h1 className="text-[clamp(3.5rem,6vw,5.5rem)] font-display font-medium tracking-tight leading-[1.05] text-foreground">
+                <motion.span variants={wordPop} className="inline-block">Design</motion.span>{" "}
+                <motion.span variants={wordPop} className="inline-block text-ion-500 font-serif italic pr-2">less.</motion.span>
+                <br />
+                <motion.span variants={wordPop} className="inline-block mt-2">Ship</motion.span>{" "}
+                <motion.span variants={wordPop} className="inline-block text-ion-500 font-serif italic pr-2">faster.</motion.span>
+              </h1>
+            </motion.div>
+
+            {/* Right side: Content & Buttons */}
+            <motion.div 
+              custom={0.5}
+              variants={fadeUp}
+              initial="hidden"
+              animate="visible"
+              className="lg:max-w-md lg:ml-auto space-y-8"
             >
-              physics.
-            </motion.span>
-          </motion.h1>
+              <p className="text-lg text-muted-foreground leading-relaxed font-light">
+                Copy-paste React primitives with built-in accessibility, complete TypeScript coverage, and a design system that gets out of your way.
+              </p>
+              
+              <div>
+                <div className="flex flex-col sm:flex-row items-center gap-4">
+                  <Button
+                    size="lg"
+                    asChild
+                    className="w-full sm:w-auto h-12 px-8 font-semibold rounded-lg bg-ion-500 text-white shadow-[0_0_20px_rgba(124,107,241,0.3)] hover:bg-ion-600 border-0 transition-all duration-300 group"
+                  >
+                    <Link href="/components" className="inline-flex items-center justify-center gap-2">
+                      Start building &rarr;
+                    </Link>
+                  </Button>
+                  
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    asChild
+                    className="w-full sm:w-auto h-12 px-6 font-semibold rounded-lg border-border/60 bg-transparent hover:bg-white/5 transition-all duration-300 group"
+                  >
+                    <a href="https://github.com/amirvishwas/ion-ui" target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2">
+                      <Github className="h-4 w-4" />
+                      Star on GitHub
+                    </a>
+                  </Button>
+                </div>
+                <div className="mt-5 flex items-start gap-2 text-xs text-muted-foreground/60">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" className="w-3.5 h-3.5 mt-0.5 opacity-50 rotate-90 stroke-[2]"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                  <span>Zero runtime overhead — you own the code.</span>
+                </div>
+              </div>
+            </motion.div>
+          </div>
 
-          <motion.p
-            custom={0.55}
-            variants={fadeUp}
-            initial="hidden"
-            animate="visible"
-            className="text-lg sm:text-xl text-muted-foreground max-w-xl mx-auto leading-relaxed mb-12 font-light"
-          >
-            Copy-paste React primitives with built-in accessibility, complete
-            TypeScript coverage, and a design system that gets out of your way.
-          </motion.p>
-
+          {/* Bottom side: Terminal Blocks */}
           <motion.div
-            custom={0.7}
+            custom={0.8}
             variants={fadeUp}
             initial="hidden"
             animate="visible"
-            className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16"
+            className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-5xl mx-auto"
           >
-            <Button
-              size="lg"
-              asChild
-              className="w-full sm:w-auto h-12 px-8 font-semibold rounded-xl bg-gradient-to-r from-ion-500 to-ion-600 text-white shadow-xl shadow-ion-500/20 hover:shadow-ion-500/35 hover:from-ion-600 hover:to-ion-700 border-0 transition-all duration-300 group"
-            >
-              <Link
-                href="/components"
-                className="inline-flex items-center justify-center gap-2"
-              >
-                Browse Components
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </Link>
-            </Button>
+            {/* Left: Normal */}
+            <div className="group">
+              <div className="mb-3 flex items-center gap-2.5 opacity-50">
+                <div className="w-1.5 h-1.5 rounded-full bg-white/40" />
+                <span className="text-sm font-semibold text-white/70">Standard Library</span>
+                <span className="text-[9px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-white/5 text-white/30 border border-white/5 ml-1">Bloated</span>
+              </div>
+              <div className="rounded-2xl border border-white/5 bg-[#0a0a0b] p-6 font-mono text-[13px] leading-relaxed min-h-[240px] text-white/40 relative overflow-hidden transition-all duration-500">
+                <div className="flex items-start gap-2 mb-4">
+                  <span className="text-white/20">❯</span>
+                  <span className="text-white/50 leading-snug">npm install @mui/material @emotion/react @emotion/styled framer-motion tailwindcss clsx tailwind-merge lucide-react radix-ui ...</span>
+                </div>
+                <div className="mt-6 flex items-center gap-2">
+                  <div className="w-3 h-3 border-2 border-white/10 border-t-white/40 rounded-full animate-spin" />
+                  <span className="text-white/30">Resolving dependencies...</span>
+                </div>
+                <div className="mt-3 text-white/20 text-xs">
+                  Installing 148 packages. Here is a quick summary.
+                </div>
+                <div className="absolute bottom-6 left-6 flex items-center gap-2 opacity-30">
+                  <div className="w-4 h-4 flex items-center justify-center rounded-full bg-white/10">
+                    <span className="text-[10px]">!</span>
+                  </div>
+                  <span className="text-xs">Still installing...</span>
+                </div>
+              </div>
+            </div>
 
-            <Button
-              size="lg"
-              variant="outline"
-              asChild
-              className="w-full sm:w-auto h-12 px-8 font-semibold rounded-xl border-border/60 bg-background/50 backdrop-blur-sm hover:bg-accent/50 transition-all duration-300"
-            >
-              <a
-                href="https://github.com/amirvishwas/ion-ui"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center justify-center gap-2"
-              >
-                <Github className="h-5 w-5" />
-                Star on GitHub
-              </a>
-            </Button>
-          </motion.div>
-
-          <motion.div
-            custom={0.9}
-            variants={fadeUp}
-            initial="hidden"
-            animate="visible"
-            className="max-w-md mx-auto"
-          >
-            <TerminalBlock />
+            {/* Right: Ion */}
+            <div className="relative">
+              <div className="absolute -inset-6 bg-ion-500/[0.08] blur-2xl rounded-[3rem] -z-10" />
+              <div className="mb-3 flex items-center gap-2.5">
+                <div className="w-1.5 h-1.5 rounded-full bg-ion-500 shadow-[0_0_8px_#7c6bf1]" />
+                <span className="text-sm font-semibold text-white">Ion UI</span>
+                <span className="text-[9px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-ion-500/10 text-ion-500 border border-ion-500/20 ml-1">Zero Overhead</span>
+              </div>
+              <div className="rounded-2xl border border-ion-500/20 bg-[#0a0a0b] p-6 font-mono text-[13px] leading-relaxed min-h-[240px] shadow-[0_0_30px_rgba(124,107,241,0.05)] relative flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center gap-2 mb-5">
+                    <span className="text-ion-400">❯</span>
+                    <span className="text-white/90">npx ion-ui-cli add button card</span>
+                  </div>
+                  <div className="space-y-2.5 text-white/70 text-xs">
+                    <div className="flex items-center gap-2 animate-fade-in" style={{ animationDelay: '0.2s', animationFillMode: 'both' }}>
+                      <Check className="w-3.5 h-3.5 text-ion-400" />
+                      <span>Adding button.tsx - 1 component</span>
+                    </div>
+                    <div className="flex items-center gap-2 animate-fade-in" style={{ animationDelay: '0.4s', animationFillMode: 'both' }}>
+                      <Check className="w-3.5 h-3.5 text-ion-400" />
+                      <span>Adding card.tsx - 1 component</span>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="mt-8 flex items-center justify-between border-t border-white/[0.06] pt-4 animate-fade-in" style={{ animationDelay: '0.6s', animationFillMode: 'both' }}>
+                  <div className="flex items-center gap-4 text-xs text-white/40">
+                    <span>2 components</span>
+                    <span>0 dependencies</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <div className="h-1 w-16 bg-white/5 rounded-full overflow-hidden">
+                      <div className="h-full bg-ion-500 w-full" />
+                    </div>
+                    <span className="text-xs text-ion-400">~1s • 0kb</span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </motion.div>
         </div>
       </section>
