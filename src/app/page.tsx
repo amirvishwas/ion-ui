@@ -714,6 +714,12 @@ export default function HomePage() {
                   ]}
                 />
               </div>
+              <div className="flex justify-end mt-4">
+                <Link href="/components#dock" className="group text-xs font-medium text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1">
+                  View code
+                  <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+                </Link>
+              </div>
             </motion.div>
 
             {/* Premium Glow Button & Magnetic Element */}
@@ -736,6 +742,12 @@ export default function HomePage() {
                   </PremiumGlowButton>
                 </MagneticElement>
               </div>
+              <div className="flex justify-end mt-4">
+                <Link href="/components#magnetic-element" className="group text-xs font-medium text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1">
+                  View code
+                  <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+                </Link>
+              </div>
             </motion.div>
 
             {/* Decrypted Text */}
@@ -757,6 +769,12 @@ export default function HomePage() {
                     <DecryptedText text="This text decrypts itself when you hover over it." animateOn="hover" />
                   </span>
                 </div>
+              </div>
+              <div className="flex justify-end mt-4">
+                <Link href="/components#decrypted-text" className="group text-xs font-medium text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1">
+                  View code
+                  <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+                </Link>
               </div>
             </motion.div>
           </div>
