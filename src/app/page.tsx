@@ -26,7 +26,16 @@ import {
   Puzzle,
   Sparkles,
   Terminal,
+  Home,
+  Search,
+  Settings,
+  Mail,
+  User,
 } from "lucide-react";
+import { Dock } from "@/components/ui/dock";
+import { MagneticElement } from "@/components/ui/magnetic-element";
+import { DecryptedText } from "@/components/ui/decrypted-text";
+import { PremiumGlowButton } from "@/components/ui/button";
 import { useTheme } from "@/components/theme-provider";
 import { StringBackground } from "@/components/ui/string-background";
 
@@ -105,25 +114,6 @@ const features = [
     accent: "from-cyan-400 to-teal-500",
     span: "md:col-span-3",
   },
-];
-
-const componentShowcase = [
-  { name: "Button", category: "Actions", color: "bg-violet-500/10 text-violet-400 border-violet-500/20" },
-  { name: "Dialog", category: "Overlay", color: "bg-blue-500/10 text-blue-400 border-blue-500/20" },
-  { name: "Tabs", category: "Navigation", color: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20" },
-  { name: "Input", category: "Forms", color: "bg-amber-500/10 text-amber-400 border-amber-500/20" },
-  { name: "Avatar", category: "Display", color: "bg-pink-500/10 text-pink-400 border-pink-500/20" },
-  { name: "Card", category: "Layout", color: "bg-cyan-500/10 text-cyan-400 border-cyan-500/20" },
-  { name: "Badge", category: "Display", color: "bg-rose-500/10 text-rose-400 border-rose-500/20" },
-  { name: "Switch", category: "Forms", color: "bg-teal-500/10 text-teal-400 border-teal-500/20" },
-  { name: "Tooltip", category: "Overlay", color: "bg-indigo-500/10 text-indigo-400 border-indigo-500/20" },
-  { name: "Accordion", category: "Display", color: "bg-orange-500/10 text-orange-400 border-orange-500/20" },
-  { name: "Progress", category: "Feedback", color: "bg-lime-500/10 text-lime-400 border-lime-500/20" },
-  { name: "Select", category: "Forms", color: "bg-fuchsia-500/10 text-fuchsia-400 border-fuchsia-500/20" },
-  { name: "Dropdown", category: "Overlay", color: "bg-sky-500/10 text-sky-400 border-sky-500/20" },
-  { name: "Alert", category: "Feedback", color: "bg-red-500/10 text-red-400 border-red-500/20" },
-  { name: "Carousel", category: "Interactive", color: "bg-purple-500/10 text-purple-400 border-purple-500/20" },
-  { name: "String BG", category: "Backgrounds", color: "bg-fuchsia-500/10 text-fuchsia-400 border-fuchsia-500/20" },
 ];
 
 
@@ -244,15 +234,6 @@ function TerminalBlock() {
 }
 
 export default function HomePage() {
-  const [activeFilter, setActiveFilter] = useState("All");
-  const categories = [
-    "All",
-    ...Array.from(new Set(componentShowcase.map((c) => c.category))),
-  ];
-  const filtered =
-    activeFilter === "All"
-      ? componentShowcase
-      : componentShowcase.filter((c) => c.category === activeFilter);
 
   return (
     <div className="relative overflow-hidden">
@@ -689,86 +670,96 @@ export default function HomePage() {
       </div>
 
       {/* COMPONENT SHOWCASE */}
-      <section className="py-24 lg:py-32">
+      <section className="py-24 lg:py-32 overflow-hidden">
         <div className="mx-auto max-w-6xl px-6">
           <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-80px" }}
             variants={staggerContainer}
-            className="text-center mb-12"
+            className="text-center mb-16"
           >
             <motion.h2
               variants={fadeUp}
               className="font-display font-bold text-2xl sm:text-3xl tracking-tight mb-3"
             >
-              Explore the library
+              See them in action
             </motion.h2>
             <motion.p variants={fadeUp} className="text-sm text-muted-foreground max-w-md mx-auto">
-              Every component is designed to be dropped in and customized.
-              Filter by category to find what you need.
+              Hover, click, and interact. These are real components running natively in the browser without video trickery.
             </motion.p>
           </motion.div>
 
-          <div className="flex items-center gap-2 mb-8 flex-wrap justify-center">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setActiveFilter(cat)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-300 border ${
-                  activeFilter === cat
-                    ? "bg-foreground text-background border-foreground shadow-lg"
-                    : "bg-transparent text-muted-foreground border-border/50 hover:border-border hover:text-foreground"
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {/* Dock Component */}
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="col-span-1 lg:col-span-2 rounded-3xl border border-border/40 bg-card/30 p-8 flex flex-col justify-between overflow-hidden relative"
+            >
+              <div className="absolute inset-0 bg-gradient-to-br from-ion-500/[0.03] to-transparent pointer-events-none" />
+              <div className="mb-8">
+                <h3 className="font-display font-semibold text-lg mb-1">Floating Dock</h3>
+                <p className="text-xs text-muted-foreground">Physics-based macOS style dock</p>
+              </div>
+              <div className="flex-1 flex items-center justify-center py-12">
+                <Dock 
+                  items={[
+                    { icon: <Home className="w-5 h-5" />, label: "Home" },
+                    { icon: <Search className="w-5 h-5" />, label: "Search" },
+                    { icon: <Settings className="w-5 h-5" />, label: "Settings" },
+                    { icon: <Mail className="w-5 h-5" />, label: "Messages" },
+                    { icon: <User className="w-5 h-5" />, label: "Profile" }
+                  ]}
+                />
+              </div>
+            </motion.div>
 
-          <motion.div
-            layout
-            className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3"
-          >
-            <AnimatePresence mode="popLayout">
-              {filtered.map((comp) => (
-                <motion.div
-                  key={comp.name}
-                  layout
-                  initial={{ opacity: 0, scale: 0.85 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.85 }}
-                  transition={{
-                    type: "spring",
-                    damping: 25,
-                    stiffness: 200,
-                    opacity: { duration: 0.2 },
-                  }}
-                >
-                  <Link
-                    href="/components"
-                    className="group relative px-4 py-3.5 rounded-xl border border-border/40 bg-card/50 hover:bg-card hover:border-border transition-all duration-400 cursor-pointer block"
-                  >
-                    <div className="flex items-center gap-2.5">
-                      <div
-                        className={`w-1.5 h-1.5 rounded-full ${comp.color
-                          .split(" ")[0]
-                          .replace("/10", "")}`}
-                      />
-                      <span className="text-sm font-medium text-foreground/90 group-hover:text-foreground transition-colors">
-                        {comp.name}
-                      </span>
-                    </div>
-                    <div className="mt-1 ml-4">
-                      <span className="text-[10px] text-muted-foreground/60 uppercase tracking-wider font-medium">
-                        {comp.category}
-                      </span>
-                    </div>
-                  </Link>
-                </motion.div>
-              ))}
-            </AnimatePresence>
-          </motion.div>
+            {/* Premium Glow Button & Magnetic Element */}
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
+              className="rounded-3xl border border-border/40 bg-card/30 p-8 flex flex-col justify-between overflow-hidden relative"
+            >
+              <div className="absolute inset-0 bg-gradient-to-tr from-transparent to-pink-500/[0.03] pointer-events-none" />
+              <div className="mb-8">
+                <h3 className="font-display font-semibold text-lg mb-1">Magnetic Elements</h3>
+                <p className="text-xs text-muted-foreground">Buttons that pull towards your cursor</p>
+              </div>
+              <div className="flex-1 flex items-center justify-center py-12">
+                <MagneticElement>
+                  <PremiumGlowButton>
+                    Hover & Drag Me
+                  </PremiumGlowButton>
+                </MagneticElement>
+              </div>
+            </motion.div>
+
+            {/* Decrypted Text */}
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2 }}
+              className="col-span-1 lg:col-span-3 rounded-3xl border border-border/40 bg-card/30 p-8 flex flex-col justify-between overflow-hidden relative"
+            >
+              <div className="absolute inset-0 bg-gradient-to-bl from-emerald-500/[0.03] to-transparent pointer-events-none" />
+              <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                <div>
+                  <h3 className="font-display font-semibold text-lg mb-1">Decrypted Text</h3>
+                  <p className="text-xs text-muted-foreground">Matrix-style text reveal on hover</p>
+                </div>
+                <div className="px-8 py-4 rounded-xl bg-background/50 border border-border/50 backdrop-blur-sm">
+                  <span className="font-mono text-lg md:text-xl font-medium tracking-tight text-foreground">
+                    <DecryptedText text="This text decrypts itself when you hover over it." animateOn="hover" />
+                  </span>
+                </div>
+              </div>
+            </motion.div>
+          </div>
         </div>
       </section>
 
