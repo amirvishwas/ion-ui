@@ -237,7 +237,6 @@ export default function HomePage() {
 
   return (
     <div className="relative overflow-hidden">
-      {/* HERO */}
       <section className="relative min-h-[100dvh] flex flex-col justify-center overflow-hidden pt-28 pb-20">
         <div className="absolute inset-0 z-0">
           <div className="absolute top-24 left-[15%] w-[500px] h-[500px] bg-ion-500/[0.04] rounded-full blur-[140px] pointer-events-none" />
@@ -257,7 +256,6 @@ export default function HomePage() {
         <div className="relative z-10 mx-auto max-w-[1200px] w-full px-6 flex flex-col flex-1">
           <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-12 lg:gap-8 items-center mb-16 lg:mb-24 flex-1">
             
-            {/* Left side: Heading */}
             <motion.div 
                variants={staggerContainer}
                initial="hidden"
@@ -273,7 +271,6 @@ export default function HomePage() {
               </h1>
             </motion.div>
 
-            {/* Right side: Content & Buttons */}
             <motion.div 
               custom={0.5}
               variants={fadeUp}
@@ -317,7 +314,6 @@ export default function HomePage() {
             </motion.div>
           </div>
 
-          {/* Bottom side: Terminal Blocks */}
           <motion.div
             custom={0.8}
             variants={fadeUp}
@@ -325,7 +321,6 @@ export default function HomePage() {
             animate="visible"
             className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-5xl mx-auto"
           >
-            {/* Left: Normal */}
             <div className="group">
               <div className="mb-3 flex items-center gap-2.5 opacity-50">
                 <div className="w-1.5 h-1.5 rounded-full bg-white/40" />
@@ -353,7 +348,6 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Right: Ion */}
             <div className="relative">
               <div className="absolute -inset-6 bg-ion-500/[0.08] blur-2xl rounded-[3rem] -z-10" />
               <div className="mb-3 flex items-center gap-2.5">
@@ -397,7 +391,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* STATS */}
       <section className="relative py-14 border-y border-border/30 overflow-hidden">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-px bg-gradient-to-r from-transparent via-ion-500/30 to-transparent" />
         <div className="mx-auto max-w-4xl px-6">
@@ -425,7 +418,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* FEATURES BENTO */}
       <section className="py-24 lg:py-32">
         <div className="mx-auto max-w-6xl px-6">
           <motion.div
@@ -502,12 +494,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* DIVIDER */}
       <div className="mx-auto max-w-6xl px-6">
         <div className="line-glow" />
       </div>
 
-      {/* CODE PHILOSOPHY */}
       <section className="py-24 lg:py-32">
         <div className="mx-auto max-w-6xl px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
@@ -664,12 +654,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* DIVIDER */}
       <div className="mx-auto max-w-6xl px-6">
         <div className="line-glow" />
       </div>
 
-      {/* COMPONENT SHOWCASE */}
       <section className="py-24 lg:py-32 overflow-hidden">
         <div className="mx-auto max-w-6xl px-6">
           <motion.div
@@ -691,7 +679,6 @@ export default function HomePage() {
           </motion.div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {/* Dock Component */}
             <motion.div 
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -722,7 +709,6 @@ export default function HomePage() {
               </div>
             </motion.div>
 
-            {/* Premium Glow Button & Magnetic Element */}
             <motion.div 
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -750,7 +736,6 @@ export default function HomePage() {
               </div>
             </motion.div>
 
-            {/* Decrypted Text */}
             <motion.div 
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -781,7 +766,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* CTA */}
       <section className="py-28 lg:py-36">
         <div className="mx-auto max-w-6xl px-6">
           <motion.div
@@ -842,7 +826,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* FOOTER */}
       <footer className="border-t border-border/30 py-10">
         <div className="mx-auto max-w-6xl px-6">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">

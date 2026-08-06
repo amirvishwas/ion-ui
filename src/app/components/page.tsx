@@ -522,7 +522,6 @@ export default function App() {
         dotSize={8}
         ringSize={36}
       />
-      {/* ...your app */}
     </>
   )
 }`}
