@@ -696,7 +696,7 @@ export default function HomePage() {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="col-span-1 lg:col-span-2 rounded-3xl border border-border/40 bg-card/30 p-8 flex flex-col justify-between overflow-hidden relative"
+              className="group/card col-span-1 lg:col-span-2 rounded-3xl border border-border/40 bg-card/30 p-8 flex flex-col justify-between overflow-hidden relative"
             >
               <div className="absolute inset-0 bg-gradient-to-br from-ion-500/[0.03] to-transparent pointer-events-none" />
               <div className="mb-8">
@@ -714,7 +714,7 @@ export default function HomePage() {
                   ]}
                 />
               </div>
-              <div className="flex justify-end mt-4">
+              <div className="flex justify-end mt-4 opacity-0 group-hover/card:opacity-100 transition-opacity duration-300">
                 <Link href="/components#dock" className="group text-xs font-medium text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1">
                   View code
                   <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
@@ -728,7 +728,7 @@ export default function HomePage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
-              className="rounded-3xl border border-border/40 bg-card/30 p-8 flex flex-col justify-between overflow-hidden relative"
+              className="group/card rounded-3xl border border-border/40 bg-card/30 p-8 flex flex-col justify-between overflow-hidden relative"
             >
               <div className="absolute inset-0 bg-gradient-to-tr from-transparent to-pink-500/[0.03] pointer-events-none" />
               <div className="mb-8">
@@ -742,7 +742,7 @@ export default function HomePage() {
                   </PremiumGlowButton>
                 </MagneticElement>
               </div>
-              <div className="flex justify-end mt-4">
+              <div className="flex justify-end mt-4 opacity-0 group-hover/card:opacity-100 transition-opacity duration-300">
                 <Link href="/components#magnetic-element" className="group text-xs font-medium text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1">
                   View code
                   <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
@@ -756,7 +756,7 @@ export default function HomePage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.2 }}
-              className="col-span-1 lg:col-span-3 rounded-3xl border border-border/40 bg-card/30 p-8 flex flex-col justify-between overflow-hidden relative"
+              className="group/card col-span-1 lg:col-span-3 rounded-3xl border border-border/40 bg-card/30 p-8 flex flex-col justify-between overflow-hidden relative"
             >
               <div className="absolute inset-0 bg-gradient-to-bl from-emerald-500/[0.03] to-transparent pointer-events-none" />
               <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
@@ -770,7 +770,7 @@ export default function HomePage() {
                   </span>
                 </div>
               </div>
-              <div className="flex justify-end mt-4">
+              <div className="flex justify-end mt-4 opacity-0 group-hover/card:opacity-100 transition-opacity duration-300">
                 <Link href="/components#decrypted-text" className="group text-xs font-medium text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1">
                   View code
                   <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
