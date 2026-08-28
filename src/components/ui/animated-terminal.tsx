@@ -95,16 +95,16 @@ export function AnimatedTerminal({
       key={key}
       onClick={handleRestart}
       className={cn(
-        "w-full max-w-2xl rounded-xl border border-border/50 bg-black/80 backdrop-blur-xl shadow-2xl overflow-hidden font-mono text-sm group",
+        "w-full max-w-2xl rounded-xl border border-border/50 bg-card shadow-2xl overflow-hidden font-mono text-sm group",
         restartOnClick && "cursor-pointer",
         className
       )}
     >
-      <div className="flex items-center px-4 py-3 border-b border-border/40 bg-white/[0.02]">
+      <div className="flex items-center px-4 py-3 border-b border-border/40 bg-muted/30">
         <div className="flex items-center gap-1.5">
-          <div className="w-3 h-3 rounded-full bg-red-500/80" />
-          <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
-          <div className="w-3 h-3 rounded-full bg-green-500/80" />
+          <div className="w-3 h-3 rounded-full bg-[#ff5f57]" />
+          <div className="w-3 h-3 rounded-full bg-[#febc2e]" />
+          <div className="w-3 h-3 rounded-full bg-[#28c840]" />
         </div>
         <div className="flex-1 text-center text-xs font-medium text-muted-foreground">
           {title}
@@ -114,7 +114,7 @@ export function AnimatedTerminal({
           className="text-muted-foreground hover:text-foreground transition-colors opacity-0 group-hover:opacity-100"
           aria-label="Copy commands"
         >
-          {copied ? <Check className="w-4 h-4 text-green-500" /> : <Copy className="w-4 h-4" />}
+          {copied ? <Check className="w-4 h-4 text-emerald-500" /> : <Copy className="w-4 h-4" />}
         </button>
       </div>
 
