@@ -19,17 +19,17 @@ export function Logo({ className }: { className?: string }) {
         </clipPath>
       </defs>
 
-      {/* Upper half */}
+      {}
       <g clipPath="url(#ion-upper)" transform="translate(5,-4)">
         <rect x="18" y="9" width="20" height="38" rx="10" fill="currentColor" />
       </g>
 
-      {/* Lower half */}
+      {}
       <g clipPath="url(#ion-lower)" transform="translate(-5,4)">
         <rect x="18" y="9" width="20" height="38" rx="10" fill="currentColor" />
       </g>
 
-      {/* Cut line */}
+      {}
       <line
         x1="2"
         y1="22.5"

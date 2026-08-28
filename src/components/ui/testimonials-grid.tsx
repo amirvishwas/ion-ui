@@ -102,7 +102,7 @@ const testimonials: Testimonial[] = [
 function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
   return (
     <div className="relative rounded-2xl border border-white/5 bg-[#09090b] p-6 transition-all hover:bg-[#0c0c0e] hover:border-white/10 shrink-0">
-      {/* Header */}
+      {}
       <div className="flex items-center justify-between mb-5">
         <div className="flex items-center gap-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -125,12 +125,12 @@ function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
         </div>
       </div>
 
-      {/* Body */}
+      {}
       <p className="text-sm text-zinc-400 leading-relaxed mb-6">
         &quot;{testimonial.text}&quot;
       </p>
 
-      {/* Footer (Stars) */}
+      {}
       <div className="flex gap-1">
         {[...Array(5)].map((_, j) => (
           <Star
@@ -146,7 +146,7 @@ function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
 export function TestimonialsGrid({
   className,
 }: React.HTMLAttributes<HTMLDivElement>) {
-  // Split testimonials into 3 columns
+  
   const col1 = testimonials.filter((_, i) => i % 3 === 0);
   const col2 = testimonials.filter((_, i) => i % 3 === 1);
   const col3 = testimonials.filter((_, i) => i % 3 === 2);
@@ -159,21 +159,21 @@ export function TestimonialsGrid({
         WebkitMaskImage: "linear-gradient(to bottom, transparent, black 10%, black 90%, transparent)",
       }}
     >
-      {/* Column 1 - Moving Up */}
+      {}
       <div className="flex-1 flex flex-col gap-6 animate-marquee-vertical hover:[animation-play-state:paused]">
         {[...col1, ...col1].map((testimonial, i) => (
           <TestimonialCard key={i} testimonial={testimonial} />
         ))}
       </div>
 
-      {/* Column 2 - Moving Down */}
+      {}
       <div className="flex-1 hidden md:flex flex-col gap-6 animate-marquee-vertical-reverse hover:[animation-play-state:paused]">
         {[...col2, ...col2].map((testimonial, i) => (
           <TestimonialCard key={i} testimonial={testimonial} />
         ))}
       </div>
 
-      {/* Column 3 - Moving Up */}
+      {}
       <div className="flex-1 hidden lg:flex flex-col gap-6 animate-marquee-vertical hover:[animation-play-state:paused]">
         {[...col3, ...col3].map((testimonial, i) => (
           <TestimonialCard key={i} testimonial={testimonial} />

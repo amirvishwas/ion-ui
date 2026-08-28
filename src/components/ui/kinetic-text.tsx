@@ -8,8 +8,8 @@ import { cn } from "@/lib/utils";
 interface KineticTextProps {
   text: string;
   className?: string;
-  radius?: number; // Repel radius
-  force?: number;  // Repel force multiplier
+  radius?: number; 
+  force?: number;  
 }
 
 export function KineticText({
@@ -20,7 +20,7 @@ export function KineticText({
 }: KineticTextProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const charsRef = useRef<(HTMLSpanElement | null)[]>([]);
-  charsRef.current = []; // Reset on each render
+  charsRef.current = []; 
 
   useGSAP(() => {
     if (!containerRef.current) return;
@@ -29,13 +29,13 @@ export function KineticText({
     if (chars.length === 0) return;
 
     const handleMouseMove = (e: MouseEvent) => {
-      // Mouse position relative to viewport
+      
       const mouseX = e.clientX;
       const mouseY = e.clientY;
 
       chars.forEach((char) => {
         const rect = char.getBoundingClientRect();
-        // Center of the character
+        
         const charX = rect.left + rect.width / 2;
         const charY = rect.top + rect.height / 2;
 
@@ -44,15 +44,14 @@ export function KineticText({
         const distance = Math.sqrt(dx * dx + dy * dy);
 
         if (distance < radius) {
-          // Inside repel radius
-          const pushRatio = (radius - distance) / radius; // 0 to 1
           
-          // Calculate push vectors
+          const pushRatio = (radius - distance) / radius; 
+
           const pushX = -(dx / distance) * (pushRatio * radius * force);
           const pushY = -(dy / distance) * (pushRatio * radius * force);
-          const rotateX = (dy / distance) * (pushRatio * 60); // up to 60deg
+          const rotateX = (dy / distance) * (pushRatio * 60); 
           const rotateY = -(dx / distance) * (pushRatio * 60);
-          const z = pushRatio * 80; // push outward towards viewer
+          const z = pushRatio * 80; 
           const scale = 1 + (pushRatio * 0.3);
 
           gsap.to(char, {
@@ -67,7 +66,7 @@ export function KineticText({
             overwrite: "auto",
           });
         } else {
-          // Outside radius, snap back to origin gently
+          
           gsap.to(char, {
             x: 0,
             y: 0,
@@ -84,7 +83,7 @@ export function KineticText({
     };
 
     const handleMouseLeave = () => {
-      // Elastic snap back when mouse leaves the window entirely
+      
       gsap.to(chars, {
         x: 0,
         y: 0,

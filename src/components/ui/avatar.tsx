@@ -13,7 +13,7 @@ const Avatar = React.forwardRef<
     )}
     {...props}
   >
-    {/* Animated gradient ring on hover */}
+    {}
     <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-ion-500 via-purple-500 to-pink-500 opacity-0 group-hover:opacity-100 transition-opacity duration-500 group-hover:animate-spin-slow" />
     <div className="absolute inset-[2px] rounded-full bg-background z-10" />
     <div className="relative z-20 h-full w-full overflow-hidden rounded-full">

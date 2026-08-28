@@ -4,21 +4,21 @@ import React, { useEffect, useRef, useState, useCallback } from "react";
 import { cn } from "@/lib/utils";
 
 interface DecryptedTextProps {
-  /** The final text to reveal */
+  
   text: string;
-  /** Characters to cycle through during the decrypt animation */
+  
   characters?: string;
-  /** Speed of each tick in milliseconds */
+  
   speed?: number;
-  /** Number of random cycles per character before it locks in */
+  
   maxIterations?: number;
-  /** Whether the animation should play on mount */
+  
   animateOn?: "mount" | "hover" | "view";
-  /** Callback when the full text has been revealed */
+  
   onComplete?: () => void;
-  /** If true, reveals sequentially left-to-right. If false, all characters scramble simultaneously */
+  
   sequential?: boolean;
-  /** Additional class names */
+  
   className?: string;
 }
 

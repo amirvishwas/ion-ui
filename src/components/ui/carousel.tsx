@@ -67,7 +67,6 @@ export function Carousel({
     setCurrentIndex((prev) => (prev - 1 + totalSlides) % totalSlides);
   }, [totalSlides]);
 
-  // Drag handlers
   const handleDragStart = (clientX: number) => {
     setIsDragging(true);
     startXRef.current = clientX;
@@ -94,7 +93,6 @@ export function Carousel({
     setDragOffset(0);
   };
 
-  // Mouse events
   const onMouseDown = (e: React.MouseEvent) => {
     e.preventDefault();
     handleDragStart(e.clientX);
@@ -103,7 +101,6 @@ export function Carousel({
   const onMouseUp = () => handleDragEnd();
   const onMouseLeave = () => { if (isDragging) handleDragEnd(); };
 
-  // Touch events
   const onTouchStart = (e: React.TouchEvent) => handleDragStart(e.touches[0].clientX);
   const onTouchMove = (e: React.TouchEvent) => handleDragMove(e.touches[0].clientX);
   const onTouchEnd = () => handleDragEnd();
@@ -112,7 +109,7 @@ export function Carousel({
 
   return (
     <div className={cn("relative w-full select-none group", className)}>
-      {/* Track Container */}
+      {}
       <div
         ref={containerRef}
         className="overflow-hidden rounded-2xl"
@@ -158,7 +155,7 @@ export function Carousel({
         </div>
       </div>
 
-      {/* Arrows */}
+      {}
       {showArrows && totalSlides > 1 && (
         <>
           <button
@@ -182,7 +179,7 @@ export function Carousel({
         </>
       )}
 
-      {/* Dots */}
+      {}
       {showDots && totalSlides > 1 && (
         <div className="flex items-center justify-center gap-2 mt-6">
           {Array.from({ length: totalSlides }).map((_, i) => (

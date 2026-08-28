@@ -116,7 +116,7 @@ function GlassCardIOS({ className, bgImage, size = "md", customWidth, children }
           transformStyle: "preserve-3d",
         }}
       >
-        {/* Edge glow border layer */}
+        {}
         <div
           ref={edgeGlowRef}
           className="absolute -inset-[0.5px] rounded-[24px] pointer-events-none transition-all duration-300"
@@ -137,7 +137,7 @@ function GlassCardIOS({ className, bgImage, size = "md", customWidth, children }
           }}
         />
 
-        {/* Main glass surface */}
+        {}
         <div
           className="absolute inset-0 rounded-[24px] overflow-hidden"
           style={{
@@ -151,7 +151,7 @@ function GlassCardIOS({ className, bgImage, size = "md", customWidth, children }
           }}
         />
 
-        {/* Specular highlight layer — moves with mouse */}
+        {}
         <div
           ref={specularRef}
           className="absolute inset-0 rounded-[24px] pointer-events-none transition-all duration-200 ease-out"
@@ -165,7 +165,7 @@ function GlassCardIOS({ className, bgImage, size = "md", customWidth, children }
           }}
         />
 
-        {/* Inner refraction edge — top caustic line */}
+        {}
         <div
           className="absolute top-0 left-[10%] right-[10%] h-[1px] rounded-full pointer-events-none"
           style={{
@@ -174,7 +174,7 @@ function GlassCardIOS({ className, bgImage, size = "md", customWidth, children }
           }}
         />
 
-        {/* Content */}
+        {}
         <div className="relative z-10 flex flex-col items-center justify-center p-8 w-full h-full">
           {children}
         </div>

@@ -8,8 +8,8 @@ import { cn } from "@/lib/utils";
 interface ImageTrailProps extends React.HTMLAttributes<HTMLDivElement> {
   images: string[];
   imageClassName?: string;
-  distance?: number; // Distance cursor must move before a new image pops
-  fadeOutDelay?: number; // How long before image fades out
+  distance?: number; 
+  fadeOutDelay?: number; 
   scaleStart?: number;
   scaleEnd?: number;
 }
@@ -27,12 +27,10 @@ export function ImageTrail({
 }: ImageTrailProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const imagesRef = useRef<(HTMLImageElement | null)[]>([]);
-  imagesRef.current = []; // reset on render
+  imagesRef.current = []; 
 
-  // Use a mutable ref for Z-index to avoid React re-renders in the mouse move loop
   const zIndexRef = useRef(10);
-  
-  // Track state in refs for performance inside GSAP listeners
+
   const state = useRef({
     currentIndex: 0,
     lastX: 0,
@@ -46,7 +44,6 @@ export function ImageTrail({
     const imgs = imagesRef.current.filter(Boolean) as HTMLImageElement[];
     if (imgs.length === 0) return;
 
-    // Hide all images initially and center transform origin
     gsap.set(imgs, { opacity: 0, scale: 0, xPercent: -50, yPercent: -50 });
 
     const handleMouseMove = (e: MouseEvent) => {
@@ -58,7 +55,6 @@ export function ImageTrail({
       const dy = y - state.current.lastY;
       const dist = Math.sqrt(dx * dx + dy * dy);
 
-      // Only spawn a new image if moved enough distance
       if (dist > distance) {
         state.current.lastX = x;
         state.current.lastY = y;
@@ -66,14 +62,11 @@ export function ImageTrail({
         const img = imgs[state.current.currentIndex];
         if (!img) return;
 
-        // Reset the image tweens
         gsap.killTweensOf(img);
-        
-        // Bring to front
+
         zIndexRef.current += 1;
         img.style.zIndex = zIndexRef.current.toString();
 
-        // Animate in
         gsap.fromTo(
           img,
           {
@@ -90,7 +83,6 @@ export function ImageTrail({
           }
         );
 
-        // Fade out slightly delayed
         gsap.to(img, {
           opacity: 0,
           scale: scaleStart * 0.5,
@@ -99,7 +91,6 @@ export function ImageTrail({
           ease: "power2.inOut",
         });
 
-        // Advance index
         state.current.currentIndex = (state.current.currentIndex + 1) % imgs.length;
       }
     };
@@ -130,7 +121,7 @@ export function ImageTrail({
         />
       ))}
       <div className="relative z-0 pointer-events-none w-full h-full">
-         {/* Render children below the image trail */}
+         {}
          {children}
       </div>
     </div>

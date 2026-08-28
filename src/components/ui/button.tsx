@@ -55,9 +55,6 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 );
 Button.displayName = "Button";
 
-// --------------------------------------------------------------------------------
-// 1. Premium Linear-style Glow Button
-// --------------------------------------------------------------------------------
 const PremiumGlowButton = React.forwardRef<HTMLButtonElement, MotionButtonProps>(
   ({ className, children, ...props }, ref) => {
     const mouseX = useMotionValue(0);
@@ -101,9 +98,6 @@ const PremiumGlowButton = React.forwardRef<HTMLButtonElement, MotionButtonProps>
 );
 PremiumGlowButton.displayName = "PremiumGlowButton";
 
-// --------------------------------------------------------------------------------
-// 2. Liquid Fluid Background Button
-// --------------------------------------------------------------------------------
 const FluidButton = React.forwardRef<HTMLButtonElement, React.ButtonHTMLAttributes<HTMLButtonElement>>(
   ({ className, children, ...props }, ref) => {
     return (
@@ -128,9 +122,6 @@ const FluidButton = React.forwardRef<HTMLButtonElement, React.ButtonHTMLAttribut
 );
 FluidButton.displayName = "FluidButton";
 
-// --------------------------------------------------------------------------------
-// 3. Immersive Glass Reflection Button
-// --------------------------------------------------------------------------------
 const GlassReflectionButton = React.forwardRef<HTMLButtonElement, MotionButtonProps>(
   ({ className, children, ...props }, ref) => {
     return (
@@ -171,9 +162,6 @@ const GlassReflectionButton = React.forwardRef<HTMLButtonElement, MotionButtonPr
 );
 GlassReflectionButton.displayName = "GlassReflectionButton";
 
-// --------------------------------------------------------------------------------
-// 4. Elastic Physics Button
-// --------------------------------------------------------------------------------
 const ElasticButton = React.forwardRef<HTMLButtonElement, MotionButtonProps>(
   ({ className, children, ...props }, ref) => {
     const x = useMotionValue(0);
@@ -216,9 +204,6 @@ const ElasticButton = React.forwardRef<HTMLButtonElement, MotionButtonProps>(
 );
 ElasticButton.displayName = "ElasticButton";
 
-// --------------------------------------------------------------------------------
-// 5. Holographic Iridescent Button
-// --------------------------------------------------------------------------------
 const HolographicButton = React.forwardRef<HTMLButtonElement, MotionButtonProps>(
   ({ className, children, ...props }, ref) => {
     const mouseX = useMotionValue(0);

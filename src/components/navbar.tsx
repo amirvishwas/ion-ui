@@ -32,7 +32,6 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-
   const toggleTheme = () => {
     setTheme(theme === "dark" ? "light" : "dark");
   };

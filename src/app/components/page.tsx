@@ -34,6 +34,7 @@ import { DecryptedText } from "@/components/ui/decrypted-text";
 import { ScrollRevealText } from "@/components/ui/scroll-reveal-text";
 import { ProximityText } from "@/components/ui/proximity-text";
 import { AnimatedTerminal } from "@/components/ui/animated-terminal";
+import { AnimatedFAQ } from "@/components/ui/animated-faq";
 import { BentoGrid, BentoCard } from "@/components/ui/bento-grid";
 import { TestimonialsGrid } from "@/components/ui/testimonials-grid";
 import { Calendar } from "@/components/ui/calendar";
@@ -97,6 +98,7 @@ const componentCategories: ComponentCategory[] = [
       { id: "custom-cursor", label: "Custom Cursor", icon: MousePointer2 },
       { id: "magnetic-element", label: "Magnetic Element", icon: Navigation },
       { id: "stepper", label: "Stepper", icon: Layers },
+      { id: "animated-faq", label: "Animated FAQ", icon: Layers },
       { id: "animated-terminal", label: "Terminal", icon: Code2 },
     ]
   },
@@ -339,7 +341,6 @@ function ComponentShowcase({
     </div>
   );
 }
-
 
 function ImageTrailContent() {
   const images = [
@@ -622,7 +623,6 @@ export default function GlassyTextDemo() {
     </div>
   );
 }
-
 
 function KineticTextContent() {
   return (
@@ -1066,7 +1066,6 @@ export default function SpaceDemo() {
   );
 }
 
-
 function StringBackgroundContent() {
   return (
     <div className="animate-fade-in">
@@ -1097,7 +1096,6 @@ function StringBackgroundContent() {
     </div>
   );
 }
-
 
 function ButtonsContent() {
   return (
@@ -1179,7 +1177,7 @@ function CardsContent() {
       </p>
       
       <ComponentShowcase componentName="card" propsData={[]}  
-        code={`import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card"\nimport { Button } from "@/components/ui/button"\nimport { BarChart3, Layers, Heart } from "lucide-react"\n\nexport default function CardDemo() {\n  return (\n    <div className="flex flex-wrap gap-6 justify-center">\n      {/* Card Content */}\n    </div>\n  )\n}`}
+        code={`import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card"\nimport { Button } from "@/components/ui/button"\nimport { BarChart3, Layers, Heart } from "lucide-react"\n\nexport default function CardDemo() {\n  return (\n    <div className="flex flex-wrap gap-6 justify-center">\n      {}\n    </div>\n  )\n}`}
       >
         <div className="flex flex-wrap gap-6 justify-center">
           <Card className="w-full max-w-[320px] bg-[#121212] text-white border-white/5 relative overflow-hidden shadow-2xl">
@@ -1496,8 +1494,6 @@ function AvatarsContent() {
   );
 }
 
-
-
 function SwitchesContent() {
   const [checked, setChecked] = useState(true);
   return (
@@ -1574,6 +1570,51 @@ function TabsContentArea() {
             <p className="text-sm text-muted-foreground">Change your password and secure your account.</p>
           </TabsContent>
         </Tabs>
+      </ComponentShowcase>
+    </div>
+  );
+}
+
+function AnimatedFAQContentArea() {
+  const faqItems = [
+    {
+      question: "How do I install these components?",
+      answer: "You don't! Ion UI is not a component library you install via npm. It's a collection of reusable components that you can copy and paste directly into your applications."
+    },
+    {
+      question: "Do you plan to release it as an npm package?",
+      answer: "No. The goal is to give you full ownership and control over the code, allowing you to customize the components to fit your exact needs without fighting against library constraints."
+    },
+    {
+      question: "Which frameworks are supported?",
+      answer: "The components are designed for Next.js App Router and React 18+. They use Tailwind CSS for styling and Framer Motion for animations."
+    }
+  ];
+
+  return (
+    <div className="animate-fade-in">
+      <h1 className="font-display text-3xl sm:text-4xl font-bold mb-4 tracking-tight">Animated FAQ</h1>
+      <p className="text-base sm:text-lg text-muted-foreground mb-8 max-w-2xl">
+        A premium, smoothly animated accordion for frequently asked questions, featuring spring physics and active state glows.
+      </p>
+      
+      <ComponentShowcase componentName="animated-faq" propsData={[]}  
+        code={`import { AnimatedFAQ } from "@/components/ui/animated-faq"
+
+export default function FAQDemo() {
+  const items = [
+    {
+      question: "Is it customizable?",
+      answer: "Yes, fully customizable with Tailwind CSS."
+    }
+  ];
+
+  return <AnimatedFAQ items={items} />
+}`}
+      >
+        <div className="w-full py-8">
+          <AnimatedFAQ items={faqItems} />
+        </div>
       </ComponentShowcase>
     </div>
   );
@@ -2095,7 +2136,6 @@ function BentoGridContent() {
   );
 }
 
-
 function AnimatedTerminalContent() {
   return (
     <div className="animate-fade-in">
@@ -2252,7 +2292,6 @@ export default function DotMatrixDemo() {
   );
 }
 
-
 function DockContent() {
   return (
     <div className="animate-fade-in">
@@ -2304,7 +2343,6 @@ export default function DockDemo() {
   );
 }
 
-
 function TestimonialsGridContent() {
   return (
     <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
@@ -2330,7 +2368,6 @@ export default function TestimonialsDemo() {
   );
 }
 
-
 function ProximityTextContent() {
   return (
     <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
@@ -2355,9 +2392,6 @@ export default function HoverFillDemo() {
     </div>
   );
 }
-
-
-
 
 export default function ComponentsPage() {
   const [activeSection, setActiveSection] = useState("glassy-text");
@@ -2411,6 +2445,7 @@ export default function ComponentsPage() {
       case "switches": return <SwitchesContent />;
       case "progress": return <ProgressContent />;
       case "tabs": return <TabsContentArea />;
+      case "animated-faq": return <AnimatedFAQContentArea />;
       case "accordion": return <AccordionContentArea />;
       case "tooltip": return <TooltipContentArea />;
       case "stepper": return <StepperContentArea />;
@@ -2420,16 +2455,16 @@ export default function ComponentsPage() {
   };
 
   return (
-    <div className="relative min-h-screen pt-16 bg-[#030305]">
+    <div className="relative min-h-screen pt-16 bg-background">
       {activeSection === "custom-cursor" && <CircleCursor />}
       <div className="relative z-10 flex min-h-[calc(100vh-4rem)]">
-        <div className="hidden lg:block w-72 border-r border-white/5 bg-[#030305] overflow-y-auto shrink-0 fixed top-16 bottom-0 z-40">
+        <div className="hidden lg:block w-72 border-r border-border bg-background overflow-y-auto shrink-0 fixed top-16 bottom-0 z-40">
           <div className="p-6">
             <div className="space-y-8">
               {componentCategories.map((category) => (
                 <div key={category.title}>
-                  <h4 className="text-[11px] uppercase tracking-widest font-semibold text-white/40 mb-4 px-4">{category.title}</h4>
-                  <div className="space-y-1 relative before:absolute before:inset-y-1 before:left-[19px] before:w-[1px] before:bg-white/5">
+                  <h4 className="text-[11px] uppercase tracking-widest font-semibold text-muted-foreground mb-4 px-4">{category.title}</h4>
+                  <div className="space-y-1 relative before:absolute before:inset-y-1 before:left-[19px] before:w-[1px] before:bg-border/50">
                     {category.items.map((section) => {
                       const isActive = activeSection === section.id;
                       return (
@@ -2441,12 +2476,12 @@ export default function ComponentsPage() {
                           className={cn(
                             "w-full flex items-center px-4 py-2.5 text-xs tracking-wide font-medium transition-all duration-200 group relative",
                             isActive 
-                              ? "text-white font-bold" 
-                              : "text-white/40 hover:text-white"
+                              ? "text-foreground font-bold"
+                              : "text-muted-foreground hover:text-foreground"
                           )}
                         >
                           {isActive && (
-                            <span className="absolute left-[18.5px] top-1/2 -translate-y-1/2 w-[2px] h-5 bg-white rounded-full" />
+                            <span className="absolute left-[18.5px] top-1/2 -translate-y-1/2 w-[2px] h-5 bg-foreground rounded-full" />
                           )}
                           <span className="ml-5 flex items-center gap-2">
                             {section.label}
@@ -2515,8 +2550,8 @@ export default function ComponentsPage() {
           </div>
         )}
 
-        <div className="flex-1 lg:ml-72 w-full max-w-[100vw] bg-[#030305]">
-          <div className="max-w-5xl mx-auto px-6 py-10 lg:px-12 lg:py-20 [&>div]:text-center [&>div>h1]:font-display [&>div>h1]:text-4xl [&>div>h1]:md:text-5xl [&>div>h1]:tracking-tighter [&>div>h1]:mb-6 [&>div>p]:mx-auto [&>div>p]:mb-12 [&>div>p]:max-w-2xl [&>div>p]:text-white/50 [&>div>div.mt-8]:text-left">
+        <div className="flex-1 lg:ml-72 w-full max-w-[100vw] bg-background">
+          <div className="max-w-5xl mx-auto px-6 py-10 lg:px-12 lg:py-20 [&>div]:text-center [&>div>h1]:font-display [&>div>h1]:text-4xl [&>div>h1]:md:text-5xl [&>div>h1]:tracking-tighter [&>div>h1]:mb-6 [&>div>p]:mx-auto [&>div>p]:mb-12 [&>div>p]:max-w-2xl [&>div>p]:text-muted-foreground [&>div>div.mt-8]:text-left">
             {renderContent()}
           </div>
         </div>

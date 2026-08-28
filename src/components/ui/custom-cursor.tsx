@@ -18,25 +18,20 @@ export function CustomCursor({
   const mouseX = useMotionValue(-100);
   const mouseY = useMotionValue(-100);
 
-  // Core position — tight follow
   const coreX = useSpring(mouseX, { stiffness: 600, damping: 30, mass: 0.05 });
   const coreY = useSpring(mouseY, { stiffness: 600, damping: 30, mass: 0.05 });
 
-  // Glow trail — softer follow for trailing feel
   const glowX = useSpring(mouseX, { stiffness: 120, damping: 18, mass: 0.3 });
   const glowY = useSpring(mouseY, { stiffness: 120, damping: 18, mass: 0.3 });
 
-  // Hover state drives scale + rotation speed
   const hoverProgress = useMotionValue(0);
   const springHover = useSpring(hoverProgress, { stiffness: 300, damping: 22 });
 
-  // Derived transforms
   const crosshairSize = useTransform(springHover, [0, 1], [18, 30]);
   const glowOpacity = useTransform(springHover, [0, 1], [0.25, 0.6]);
   const glowSize = useTransform(springHover, [0, 1], [24, 50]);
   const coreOpacity = useTransform(springHover, [0, 1], [0.9, 0.4]);
 
-  // Click state
   const clickScale = useMotionValue(1);
   const springClick = useSpring(clickScale, { stiffness: 500, damping: 20 });
 
@@ -199,36 +194,32 @@ export function CustomCursor({
   );
 }
 
-/* 
- * Circle Cursor — classic dot + ring style
- *  */
-
 interface CircleCursorProps {
-  /** Color of the cursor dot */
+  
   color?: string;
-  /** Color of the trailing ring */
+  
   ringColor?: string;
-  /** Size of the inner dot in pixels — defaults to 8 */
+  
   dotSize?: number;
-  /** Size of the outer ring in pixels — defaults to 36 */
+  
   ringSize?: number;
-  /** Border width of the ring in pixels — defaults to 1.5 */
+  
   ringBorderWidth?: number;
-  /** Whether to hide the default cursor globally — defaults to true */
+  
   hideDefault?: boolean;
-  /** Spring stiffness for the dot (higher = snappier) — defaults to 500 */
+  
   dotStiffness?: number;
-  /** Spring damping for the dot — defaults to 28 */
+  
   dotDamping?: number;
-  /** Spring stiffness for the ring (lower = more trailing) — defaults to 150 */
+  
   ringStiffness?: number;
-  /** Spring damping for the ring — defaults to 20 */
+  
   ringDamping?: number;
-  /** Scale factor when hovering interactive elements — defaults to 2.5 */
+  
   hoverScale?: number;
-  /** Mix-blend-mode for the cursor — defaults to "difference" */
+  
   blendMode?: "difference" | "normal" | "exclusion" | "overlay" | "screen";
-  /** Additional className for the cursor container */
+  
   className?: string;
 }
 
@@ -252,21 +243,17 @@ export function CircleCursor({
   const mouseX = useMotionValue(-100);
   const mouseY = useMotionValue(-100);
 
-  // Dot follows closely with stiff spring
   const dotX = useSpring(mouseX, { stiffness: dotStiffness, damping: dotDamping, mass: 0.1 });
   const dotY = useSpring(mouseY, { stiffness: dotStiffness, damping: dotDamping, mass: 0.1 });
 
-  // Ring trails behind with softer spring
   const ringX = useSpring(mouseX, { stiffness: ringStiffness, damping: ringDamping, mass: 0.2 });
   const ringY = useSpring(mouseY, { stiffness: ringStiffness, damping: ringDamping, mass: 0.2 });
 
-  // Scale springs for hover effects
   const dotScale = useMotionValue(1);
   const ringScale = useMotionValue(1);
   const springDotScale = useSpring(dotScale, { stiffness: 400, damping: 25 });
   const springRingScale = useSpring(ringScale, { stiffness: 300, damping: 22 });
 
-  // Opacity for dot (hide on hover)
   const dotOpacity = useMotionValue(1);
   const springDotOpacity = useSpring(dotOpacity, { stiffness: 400, damping: 30 });
 
@@ -384,7 +371,7 @@ export function CircleCursor({
       className={cn("pointer-events-none fixed inset-0 z-[9999] opacity-0 transition-opacity duration-300", className)}
       style={{ mixBlendMode: blendMode }}
     >
-      {/* Inner dot — follows cursor closely */}
+      {}
       <motion.div
         className="absolute rounded-full"
         style={{
@@ -401,7 +388,7 @@ export function CircleCursor({
         }}
       />
 
-      {/* Outer ring — trails behind with elastic follow */}
+      {}
       <motion.div
         className="absolute rounded-full"
         style={{

@@ -6,21 +6,20 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { cn } from "@/lib/utils";
 
-// Register ScrollTrigger to avoid warnings
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
 
 interface ScrollRevealTextProps {
-  /** The text to animate */
+  
   text: string;
-  /** Custom class for the container paragraph */
+  
   className?: string;
-  /** The initial opacity of characters before they are revealed */
+  
   baseOpacity?: number;
-  /** Enable an upward motion effect as characters reveal */
+  
   enableY?: boolean;
-  /** Enable a blur effect as characters reveal */
+  
   enableBlur?: boolean;
 }
 
@@ -33,7 +32,7 @@ export function ScrollRevealText({
 }: ScrollRevealTextProps) {
   const containerRef = useRef<HTMLParagraphElement>(null);
   const charRefs = useRef<(HTMLSpanElement | null)[]>([]);
-  charRefs.current = []; // reset on each render
+  charRefs.current = []; 
 
   const words = text.split(" ");
 
@@ -41,15 +40,13 @@ export function ScrollRevealText({
     if (!containerRef.current) return;
     const chars = charRefs.current.filter(Boolean) as HTMLSpanElement[];
     if (chars.length === 0) return;
-    
-    // Set initial states to prevent FOUC
+
     gsap.set(chars, {
       opacity: baseOpacity,
       y: enableY ? 12 : 0,
       filter: enableBlur ? "blur(8px)" : "blur(0px)",
     });
 
-    // Create the hyper-smooth scrub animation
     gsap.to(chars, {
       opacity: 1,
       y: 0,
@@ -60,7 +57,7 @@ export function ScrollRevealText({
         trigger: containerRef.current,
         start: "top 85%",
         end: "bottom 50%",
-        scrub: 1.2, // 1.2s smoothing creates the "buttery smooth 400fps" feel
+        scrub: 1.2, 
       },
     });
 

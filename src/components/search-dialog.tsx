@@ -12,7 +12,6 @@ export function SearchDialog() {
   const { isOpen, setIsOpen, toggleSearch } = useSearch();
   const router = useRouter();
 
-
   const handleSelect = (href: string) => {
     setIsOpen(false);
     const [path, hash] = href.split("#");
@@ -125,7 +124,7 @@ export function SearchDialog() {
           </Command.List>
         </Command>
       </div>
-      {/* Click outside to close handler overlay */}
+      {}
       <div className="absolute inset-0 z-40" onClick={() => setIsOpen(false)} />
     </div>
   );

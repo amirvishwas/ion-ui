@@ -7,8 +7,7 @@ import { cn } from "@/lib/utils";
 export function LogoMarquee({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
     <div className={cn("flex overflow-hidden whitespace-nowrap relative w-full", className)}>
-      {/* We duplicate the children and animate to -50% to create a seamless infinite loop.
-        The gap is applied inside the flex container, and we add padding right to match the gap. */}
+      {}
       <motion.div
         initial={{ x: "0%" }}
         animate={{ x: "-50%" }}

@@ -45,7 +45,7 @@ export function AnimatedStepper({ steps, className }: AnimatedStepperProps) {
   return (
     <div className={cn("w-full max-w-md mx-auto", className)}>
       <div className="relative rounded-3xl border border-border/50 bg-[#0a0a0c] shadow-2xl overflow-hidden p-8">
-        {/* Glow effects */}
+        {}
         <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
         <div className="absolute -top-24 -left-24 w-48 h-48 bg-ion-500/20 rounded-full blur-[80px] pointer-events-none" />
         <div className="absolute -bottom-24 -right-24 w-48 h-48 bg-violet-500/20 rounded-full blur-[80px] pointer-events-none" />
@@ -60,12 +60,12 @@ export function AnimatedStepper({ steps, className }: AnimatedStepperProps) {
               transition={{ duration: 0.4, ease: "easeInOut" }}
               className="relative z-10"
             >
-              {/* Stepper Header (Circles & Line) */}
+              {}
               <div className="relative flex justify-between items-center mb-12">
-                {/* Background Line */}
+                {}
                 <div className="absolute top-1/2 left-0 w-full h-[2px] -translate-y-1/2 bg-white/10 rounded-full" />
                 
-                {/* Active Progress Line */}
+                {}
                 <motion.div
                   className="absolute top-1/2 left-0 h-[2px] -translate-y-1/2 bg-ion-500 rounded-full"
                   initial={{ width: "0%" }}
@@ -73,7 +73,7 @@ export function AnimatedStepper({ steps, className }: AnimatedStepperProps) {
                   transition={{ type: "spring", stiffness: 100, damping: 20 }}
                 />
 
-                {/* Step Nodes */}
+                {}
                 {steps.map((_, index) => {
                   const isActive = index === currentStep;
                   const isPast = index < currentStep;
@@ -93,7 +93,7 @@ export function AnimatedStepper({ steps, className }: AnimatedStepperProps) {
                           isActive && "shadow-[0_0_20px_rgba(124,107,241,0.4)]"
                         )}
                       >
-                        {/* Inner glowing dot for active state */}
+                        {}
                         {isActive && (
                           <motion.div
                             layoutId="active-step-glow"
@@ -134,7 +134,7 @@ export function AnimatedStepper({ steps, className }: AnimatedStepperProps) {
                 })}
               </div>
 
-              {/* Step Content */}
+              {}
               <div className="relative h-[100px] flex items-center justify-center overflow-hidden mb-8 text-center">
                 <AnimatePresence custom={direction} mode="popLayout">
                   <motion.div
@@ -161,7 +161,7 @@ export function AnimatedStepper({ steps, className }: AnimatedStepperProps) {
                 </AnimatePresence>
               </div>
 
-              {/* Controls */}
+              {}
               <div className="flex items-center justify-between gap-4">
                 <button
                   onClick={handlePrev}

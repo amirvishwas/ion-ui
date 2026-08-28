@@ -48,10 +48,10 @@ const Progress = React.forwardRef<HTMLDivElement, ProgressProps>(
             animate={{ x: `-${100 - percentage}%` }}
             transition={{ type: "spring", stiffness: 60, damping: 15 }}
           >
-            {/* Animated shimmer overlay */}
+            {}
             <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full animate-[shimmer_2s_infinite]" />
             
-            {/* Glowing head indicator */}
+            {}
             <div className="absolute right-0 top-0 bottom-0 w-4 bg-gradient-to-l from-white/50 to-transparent rounded-r-full blur-[1px]" />
             <div className="absolute right-0 top-1/2 -translate-y-1/2 w-2 h-2 bg-white rounded-full shadow-[0_0_8px_rgba(255,255,255,0.8)]" />
           </motion.div>

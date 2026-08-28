@@ -4,9 +4,9 @@ import React, { useRef, useCallback } from "react";
 import { cn } from "@/lib/utils";
 
 interface SpotlightCardProps extends React.HTMLAttributes<HTMLDivElement> {
-  /** Color of the spotlight gradient */
+  
   spotlightColor?: string;
-  /** Radius of the spotlight gradient in pixels — defaults to 600 */
+  
   spotlightRadius?: number;
 }
 
@@ -20,7 +20,6 @@ export function SpotlightCard({
   const divRef = useRef<HTMLDivElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
 
-  // Update CSS custom properties directly — zero re-renders on mouse move
   const handleMouseMove = useCallback(
     (e: React.MouseEvent<HTMLDivElement>) => {
       if (typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches) return;

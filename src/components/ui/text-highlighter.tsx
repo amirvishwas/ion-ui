@@ -6,27 +6,26 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { cn } from "@/lib/utils";
 
-// Register ScrollTrigger to avoid warnings
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
 
 export interface TextHighlighterProps extends React.HTMLAttributes<HTMLSpanElement> {
-  /** The text to highlight */
+  
   children: React.ReactNode;
-  /** Highlight color — defaults to a warm yellow like a real highlighter pen */
+  
   color?: string;
-  /** Second color for gradient highlights */
+  
   colorTo?: string;
-  /** How long the draw animation takes in seconds — defaults to 0.8 */
+  
   duration?: number;
-  /** Delay before animation starts in seconds — defaults to 0 */
+  
   delay?: number;
-  /** The highlight thickness relative to text — "sm" | "md" | "lg" | "full" */
+  
   thickness?: "sm" | "md" | "lg" | "full";
-  /** Animation style — "draw" for left-to-right pen stroke, "grow" for center-out */
+  
   animationStyle?: "draw" | "grow";
-  /** Whether to animate on scroll into view — defaults to true */
+  
   animateOnView?: boolean;
 }
 
@@ -60,7 +59,6 @@ export function TextHighlighter({
   useGSAP(() => {
     if (!highlightRef.current) return;
 
-    // Initial state
     gsap.set(highlightRef.current, {
       scaleX: 0,
       transformOrigin: animationStyle === "draw" ? "left center" : "center center",
@@ -77,7 +75,7 @@ export function TextHighlighter({
     if (animateOnView && containerRef.current) {
       ScrollTrigger.create({
         trigger: containerRef.current,
-        start: "top 85%", // Trigger when it enters viewport
+        start: "top 85%", 
         once: true,
         onEnter: () => anim.play(),
       });
@@ -105,11 +103,10 @@ export function TextHighlighter({
   );
 }
 
-// Pre-configured variations for convenience
 export function YellowHighlighter(props: Omit<TextHighlighterProps, "color" | "colorTo">) {
   return (
     <TextHighlighter
-      color="rgba(253, 224, 71, 0.8)" // yellow-300
+      color="rgba(253, 224, 71, 0.8)" 
       {...props}
     />
   );
@@ -118,8 +115,8 @@ export function YellowHighlighter(props: Omit<TextHighlighterProps, "color" | "c
 export function PinkHighlighter(props: Omit<TextHighlighterProps, "color" | "colorTo">) {
   return (
     <TextHighlighter
-      color="rgba(244, 114, 182, 0.6)" // pink-400
-      colorTo="rgba(219, 39, 119, 0.6)" // pink-600
+      color="rgba(244, 114, 182, 0.6)" 
+      colorTo="rgba(219, 39, 119, 0.6)" 
       {...props}
     />
   );
@@ -128,7 +125,7 @@ export function PinkHighlighter(props: Omit<TextHighlighterProps, "color" | "col
 export function GreenHighlighter(props: Omit<TextHighlighterProps, "color" | "colorTo">) {
   return (
     <TextHighlighter
-      color="rgba(74, 222, 128, 0.6)" // green-400
+      color="rgba(74, 222, 128, 0.6)" 
       {...props}
     />
   );
@@ -137,8 +134,8 @@ export function GreenHighlighter(props: Omit<TextHighlighterProps, "color" | "co
 export function IonHighlighter(props: Omit<TextHighlighterProps, "color" | "colorTo">) {
   return (
     <TextHighlighter
-      color="rgba(124, 107, 241, 0.8)" // ion-400
-      colorTo="rgba(103, 86, 218, 0.8)" // ion-500
+      color="rgba(124, 107, 241, 0.8)" 
+      colorTo="rgba(103, 86, 218, 0.8)" 
       {...props}
     />
   );

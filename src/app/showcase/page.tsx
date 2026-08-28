@@ -137,18 +137,17 @@ export default function ShowcasePage() {
   const headerOpacity = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
 
   return (
-    <div ref={containerRef} className="min-h-screen bg-[#030303] selection:bg-white/20 pb-32">
+    <div ref={containerRef} className="min-h-screen bg-background selection:bg-primary/20 pb-32">
       <motion.div 
         style={{ y: headerY, opacity: headerOpacity }}
         className="pt-40 pb-20 px-6 max-w-7xl mx-auto flex flex-col items-center text-center"
       >
 
-        
         <motion.h1 
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.1, ease: "easeOut" }}
-          className="text-6xl md:text-8xl font-display font-bold text-transparent bg-clip-text bg-gradient-to-b from-white to-white/30 tracking-tighter mb-6"
+          className="text-6xl md:text-8xl font-display font-bold text-transparent bg-clip-text bg-gradient-to-b from-foreground to-foreground/50 tracking-tighter mb-6"
         >
           Built with Ion
         </motion.h1>
@@ -157,7 +156,7 @@ export default function ShowcasePage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.2, ease: "easeOut" }}
-          className="text-xl md:text-2xl text-white/40 max-w-2xl font-light"
+          className="text-xl md:text-2xl text-muted-foreground max-w-2xl font-light"
         >
           Explore the stunning, physics-driven web experiences being created by developers around the world.
         </motion.p>
@@ -178,17 +177,17 @@ export default function ShowcasePage() {
         transition={{ duration: 1 }}
         className="max-w-4xl mx-auto px-6 mt-40 text-center"
       >
-        <h2 className="text-4xl md:text-5xl font-display font-bold text-white tracking-tight mb-6">
+        <h2 className="text-4xl md:text-5xl font-display font-bold text-foreground tracking-tight mb-6">
           Feature Your Project
         </h2>
-        <p className="text-lg text-white/50 mb-10 max-w-xl mx-auto">
+        <p className="text-lg text-muted-foreground mb-10 max-w-xl mx-auto">
           Have you built something incredible using Ion UI? We are actively curating the gallery and would love to see your work.
         </p>
         <a 
           href="https://github.com"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 bg-white text-black px-8 py-4 rounded-full font-semibold hover:scale-105 transition-transform duration-300"
+          className="inline-flex items-center gap-2 bg-foreground text-background px-8 py-4 rounded-full font-semibold hover:scale-105 transition-transform duration-300"
         >
           <Github className="w-5 h-5" />
           Submit on GitHub

@@ -4,7 +4,7 @@ import React, { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 
 interface SpaceBackgroundProps extends React.HTMLAttributes<HTMLDivElement> {
-  /** Number of static twinkling stars — defaults to 400 */
+  
   starCount?: number;
 }
 
@@ -44,13 +44,11 @@ export function SpaceBackground({
         this.y = Math.random() * height;
         this.size = Math.random() * 1.5 + 0.2;
         this.opacity = Math.random();
-        
-        // Random direction
+
         this.angle = Math.random() * Math.PI * 2;
-        // Very slow movement
-        this.speed = Math.random() * 0.015 + 0.005;
         
-        // Slow blinking
+        this.speed = Math.random() * 0.015 + 0.005;
+
         this.twinkleSpeed = Math.random() * 0.005 + 0.001;
         this.twinkleDirection = Math.random() > 0.5 ? 1 : -1;
       }
@@ -64,17 +62,15 @@ export function SpaceBackground({
       }
 
       update() {
-        // Move in random direction slowly
+        
         this.x += Math.cos(this.angle) * this.speed;
         this.y += Math.sin(this.angle) * this.speed;
 
-        // Wrap around edges
         if (this.x < 0) this.x = width;
         if (this.x > width) this.x = 0;
         if (this.y < 0) this.y = height;
         if (this.y > height) this.y = 0;
 
-        // Twinkle logic
         this.opacity += this.twinkleSpeed * this.twinkleDirection;
         if (this.opacity >= 1) {
           this.opacity = 1;

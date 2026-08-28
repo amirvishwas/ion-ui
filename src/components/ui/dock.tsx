@@ -66,14 +66,12 @@ function DockIcon({
     return val - bounds.x - bounds.width / 2;
   });
 
-  // More dramatic scale effect
   const widthSync = useTransform(distance, [-150, 0, 150], [48, 86, 48]);
   const width = useSpring(widthSync, { mass: 0.1, stiffness: 150, damping: 12 });
 
   const iconScaleSync = useTransform(distance, [-150, 0, 150], [1, 1.5, 1]);
   const iconScale = useSpring(iconScaleSync, { mass: 0.1, stiffness: 150, damping: 12 });
 
-  // Floating up effect on hover
   const ySync = useTransform(distance, [-150, 0, 150], [0, -8, 0]);
   const y = useSpring(ySync, { mass: 0.1, stiffness: 150, damping: 12 });
 
