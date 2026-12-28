@@ -21,6 +21,7 @@ import { GlassCard } from "@/components/ui/glass-card";
 import { MagneticElement } from "@/components/ui/magnetic-element";
 import { GlassyText } from "@/components/ui/glassy-text";
 import { KineticText } from "@/components/ui/kinetic-text";
+import { JellyText, JellyLine, JellyWord } from "@/components/ui/jelly-text";
 import { ImageTrail } from "@/components/ui/image-trail";
 import { TextHighlighter, YellowHighlighter, PinkHighlighter, GreenHighlighter, IonHighlighter } from "@/components/ui/text-highlighter";
 import { CircleCursor } from "@/components/ui/custom-cursor";
@@ -62,6 +63,7 @@ const componentCategories: ComponentCategory[] = [
     items: [
       { id: "glassy-text", label: "Glassy Text", icon: Type },
       { id: "kinetic-text", label: "Kinetic Text", icon: Type },
+      { id: "jelly-text", label: "Jelly Text", icon: Type },
       { id: "text-highlighter", label: "Text Highlighter", icon: Highlighter },
       { id: "decrypted-text", label: "Decrypted Text", icon: Type },
       { id: "scroll-reveal-text", label: "Scroll Reveal", icon: Type },
@@ -2368,6 +2370,99 @@ export default function TestimonialsDemo() {
   );
 }
 
+function JellyTextContent() {
+  return (
+    <div className="animate-fade-in">
+      <div className="inline-flex items-center gap-2 rounded-full bg-ion-500/[0.08] border border-ion-500/[0.15] px-3 py-1 mb-4">
+        <Sparkles className="w-3.5 h-3.5 text-ion-400" />
+        <span className="text-[11px] font-semibold text-ion-400 uppercase tracking-wider">New</span>
+      </div>
+      <h1 className="font-display text-3xl sm:text-4xl font-bold mb-4 tracking-tight">Jelly Text</h1>
+      <p className="text-base sm:text-lg text-muted-foreground mb-8 max-w-2xl">
+        A two-layer springy typography component where each word or phrase reacts magnetically to the cursor with an elastic squash-and-stretch pop, then snaps back cleanly to rest.
+      </p>
+
+      <ComponentShowcase
+        componentName="jelly-text"
+        propsData={[
+          { prop: "text", type: "string", default: "undefined", desc: "Plain text string (supports newlines) automatically split into interactive JellyWords." },
+          { prop: "lines", type: "(string | JellyToken[])[]", default: "undefined", desc: "Structured lines of strings or token objects with per-word variants." },
+          { prop: "variant", type: "\"default\" | \"muted\" | \"gradient\" | \"pill\"", default: "\"default\"", desc: "Visual style variant applied to JellyWord (or default for text/lines)." },
+          { prop: "as", type: "\"div\" | \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"p\"", default: "\"div\"", desc: "Semantic HTML element tag for the JellyText container." },
+          { prop: "driftX", type: "number", default: "5", desc: "Maximum horizontal magnetic cursor drift in pixels." },
+          { prop: "driftY", type: "number", default: "4", desc: "Maximum vertical magnetic cursor drift in pixels." },
+          { prop: "maxTilt", type: "number", default: "1.6", desc: "Maximum cursor tilt rotation in degrees." },
+          { prop: "className", type: "string", default: "undefined", desc: "Custom classes for JellyText container or JellyWord inner text span." },
+        ]}
+        code={`import { JellyText, JellyLine, JellyWord } from "@/components/ui/jelly-text"
+
+export default function JellyTextDemo() {
+  return (
+    <div className="flex min-h-[400px] items-center justify-center rounded-2xl bg-[#050508] p-8">
+      <JellyText>
+        <JellyLine>
+          <JellyWord>Craft</JellyWord>
+          <JellyWord variant="pill">tactile</JellyWord>
+          <JellyWord>interfaces</JellyWord>
+        </JellyLine>
+        <JellyLine>
+          <JellyWord variant="muted">diagrams,</JellyWord>
+          <JellyWord variant="gradient">jelly</JellyWord>
+          <JellyWord variant="muted">dots.</JellyWord>
+        </JellyLine>
+      </JellyText>
+    </div>
+  )
+}`}
+      >
+        <div className="flex w-full items-center justify-center min-h-[420px] bg-[#050508] border border-white/10 rounded-2xl px-6 py-12 sm:p-12 relative overflow-hidden">
+          <JellyText>
+            <JellyLine>
+              <JellyWord>Craft</JellyWord>
+              <JellyWord variant="pill">tactile</JellyWord>
+              <JellyWord>interfaces</JellyWord>
+            </JellyLine>
+            <JellyLine>
+              <JellyWord variant="muted">diagrams,</JellyWord>
+              <JellyWord variant="gradient">jelly</JellyWord>
+              <JellyWord variant="muted">dots.</JellyWord>
+            </JellyLine>
+          </JellyText>
+        </div>
+      </ComponentShowcase>
+
+      <div className="mt-10 space-y-4 text-left">
+        <h3 className="text-xl font-display font-semibold tracking-tight">Global CSS</h3>
+        <p className="text-sm text-muted-foreground">
+          Add the <code className="text-xs font-mono text-ion-400">jelly-pop</code> keyframes and reduced-motion rules to your <code className="text-xs font-mono text-ion-400">globals.css</code>.
+        </p>
+        <CodeBlock
+          compact
+          code={`@keyframes jelly-pop {
+  0% { transform: scale3d(1, 1, 1); }
+  30% { transform: scale3d(1.06, 0.94, 1); }
+  55% { transform: scale3d(0.97, 1.03, 1); }
+  78% { transform: scale3d(1.02, 0.99, 1); }
+  100% { transform: scale3d(1, 1, 1); }
+}
+
+.jelly-active {
+  animation: jelly-pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jelly-word, .jelly-active {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}`}
+        />
+      </div>
+    </div>
+  );
+}
+
 function ProximityTextContent() {
   return (
     <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
@@ -2419,6 +2514,7 @@ export default function ComponentsPage() {
       case "custom-cursor": return <CustomCursorContent />;
       case "glassy-text": return <GlassyTextContent />;
       case "kinetic-text": return <KineticTextContent />;
+      case "jelly-text": return <JellyTextContent />;
       case "text-highlighter": return <TextHighlighterContent />;
       case "decrypted-text": return <DecryptedTextContent />;
       case "scroll-reveal-text": return <ScrollRevealTextContent />;
@@ -2485,7 +2581,7 @@ export default function ComponentsPage() {
                           )}
                           <span className="ml-5 flex items-center gap-2">
                             {section.label}
-                            {["custom-cursor", "glassy-text", "text-highlighter", "spotlight-card", "magnetic-element", "decrypted-text", "kinetic-text", "image-trail"].includes(section.id) && (
+                            {["custom-cursor", "glassy-text", "text-highlighter", "spotlight-card", "magnetic-element", "decrypted-text", "kinetic-text", "jelly-text", "image-trail"].includes(section.id) && (
                               <span className="text-[9px] uppercase tracking-wider font-bold bg-ion-500/20 text-ion-400 px-1.5 py-0.5 rounded-sm">New</span>
                             )}
                           </span>
