@@ -2,7 +2,7 @@
 
 import React from "react";
 import { cn } from "@/lib/utils";
-import { Star, Linkedin, Twitter } from "lucide-react";
+import { ArrowLeft, ArrowRight, Linkedin, Quote, Twitter } from "lucide-react";
 
 interface Testimonial {
   name: string;
@@ -99,85 +99,140 @@ const testimonials: Testimonial[] = [
   }
 ];
 
-function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
+function ReviewerPortrait({ reviewer }: { reviewer: Testimonial }) {
   return (
-    <div className="relative rounded-2xl border border-white/5 bg-[#09090b] p-6 transition-all hover:bg-[#0c0c0e] hover:border-white/10 shrink-0">
-      {}
-      <div className="flex items-center justify-between mb-5">
-        <div className="flex items-center gap-3">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={testimonial.image}
-            alt={testimonial.name}
-            className="w-10 h-10 rounded-full object-cover"
-          />
-          <div>
-            <h4 className="text-sm font-semibold text-zinc-100">{testimonial.name}</h4>
-            <p className="text-xs text-zinc-500">{testimonial.handle}</p>
-          </div>
-        </div>
-        <div className="flex items-center justify-center w-8 h-8 rounded-full bg-white/5 border border-white/5">
-          {testimonial.platform === "linkedin" ? (
-            <Linkedin className="w-3.5 h-3.5 text-zinc-400" />
-          ) : (
-            <Twitter className="w-3.5 h-3.5 text-zinc-400" />
-          )}
-        </div>
-      </div>
-
-      {}
-      <p className="text-sm text-zinc-400 leading-relaxed mb-6">
-        &quot;{testimonial.text}&quot;
-      </p>
-
-      {}
-      <div className="flex gap-1">
-        {[...Array(5)].map((_, j) => (
-          <Star
-            key={j}
-            className="w-3.5 h-3.5 text-purple-600 fill-purple-600"
-          />
-        ))}
-      </div>
-    </div>
+    <span className="relative grid size-full place-items-center overflow-hidden rounded-full bg-secondary text-xs font-semibold text-secondary-foreground">
+      {reviewer.name.split(" ").map((part) => part[0]).join("")}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={reviewer.image}
+        alt=""
+        width={64}
+        height={64}
+        className="absolute inset-0 size-full object-cover"
+        onError={(event) => {
+          event.currentTarget.hidden = true;
+        }}
+      />
+    </span>
   );
 }
 
+const arrowStyle =
+  "grid size-11 place-items-center rounded-full border border-border bg-background text-foreground transition-colors hover:border-[var(--review-color)] hover:bg-[var(--review-tint)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring";
+
+interface TestimonialsGridProps extends React.HTMLAttributes<HTMLDivElement> {
+  accentColor?: string;
+}
+
 export function TestimonialsGrid({
+  accentColor = "#8b5cf6",
   className,
-}: React.HTMLAttributes<HTMLDivElement>) {
-  
-  const col1 = testimonials.filter((_, i) => i % 3 === 0);
-  const col2 = testimonials.filter((_, i) => i % 3 === 1);
-  const col3 = testimonials.filter((_, i) => i % 3 === 2);
+  style,
+  ...props
+}: TestimonialsGridProps) {
+  const [active, setActive] = React.useState(0);
+  const reviewer = testimonials[active];
+  const Platform = reviewer.platform === "linkedin" ? Linkedin : Twitter;
+  const count = testimonials.length;
+
+  function move(direction: number) {
+    setActive((index) => (index + direction + count) % count);
+  }
 
   return (
-    <div 
-      className={cn("flex flex-row items-start justify-center gap-6 max-w-6xl mx-auto h-[600px] overflow-hidden relative", className)}
+    <div
+      role="region"
+      aria-label="Testimonials"
+      aria-roledescription="carousel"
+      className={cn(
+        "relative isolate mx-auto w-full max-w-4xl text-center text-foreground [container-type:inline-size]",
+        className
+      )}
       style={{
-        maskImage: "linear-gradient(to bottom, transparent, black 10%, black 90%, transparent)",
-        WebkitMaskImage: "linear-gradient(to bottom, transparent, black 10%, black 90%, transparent)",
-      }}
+        ...style,
+        "--review-color": accentColor,
+        "--review-tint": "color-mix(in srgb, var(--review-color) 15%, transparent)",
+      } as React.CSSProperties}
+      {...props}
     >
-      {}
-      <div className="flex-1 flex flex-col gap-6 animate-marquee-vertical hover:[animation-play-state:paused]">
-        {[...col1, ...col1].map((testimonial, i) => (
-          <TestimonialCard key={i} testimonial={testimonial} />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_0%,var(--review-tint),transparent_65%)]"
+      />
+      <div className="mx-auto flex max-w-xs items-center gap-5 pt-8 text-[color:var(--review-color)]" aria-hidden="true">
+        <span className="h-px flex-1 bg-gradient-to-r from-transparent to-current opacity-40" />
+        <Quote className="size-10 rotate-180 fill-current" strokeWidth={0} />
+        <span className="h-px flex-1 bg-gradient-to-l from-transparent to-current opacity-40" />
+      </div>
+
+      <figure aria-live="polite" aria-atomic="true" className="mt-6">
+        {/* Stack the quotes in one grid cell so navigation never shifts the controls. */}
+        <div className="mx-auto grid max-w-[44rem] items-center px-[4cqw]">
+          {testimonials.map((item, index) => (
+            <blockquote
+              key={item.handle}
+              aria-hidden={index !== active}
+              className={cn(
+                "col-start-1 row-start-1 text-balance font-display text-[clamp(1.125rem,3.5cqw,1.75rem)] font-medium leading-[1.45] tracking-[-0.025em]",
+                index === active ? "motion-safe:animate-fade-in" : "invisible"
+              )}
+            >
+              {item.text}
+            </blockquote>
+          ))}
+        </div>
+        <figcaption className="mt-7">
+          <p className="font-semibold tracking-tight">{reviewer.name}</p>
+          <p className="mt-1 flex items-center justify-center gap-1.5 text-sm text-foreground/65">
+            <Platform aria-hidden="true" className="size-3.5" />
+            {reviewer.handle}
+          </p>
+        </figcaption>
+      </figure>
+
+      <div
+        role="group"
+        aria-label="Choose a reviewer"
+        className="mx-auto mt-8 grid w-fit grid-cols-6 gap-1 px-1 [@container(min-width:600px)]:grid-cols-12"
+      >
+        {testimonials.map((item, index) => (
+          <button
+            key={item.handle}
+            type="button"
+            aria-label={`Read review by ${item.name}`}
+            aria-pressed={active === index}
+            title={item.name}
+            onClick={() => setActive(index)}
+            className={cn(
+              "size-[clamp(1.875rem,14cqw,2.75rem)] rounded-full p-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-safe:transition-all",
+              active === index
+                ? "ring-2 ring-[color:var(--review-color)]"
+                : "opacity-60 grayscale hover:opacity-100 hover:grayscale-0 focus-visible:opacity-100"
+            )}
+          >
+            <ReviewerPortrait reviewer={item} />
+          </button>
         ))}
       </div>
 
-      {}
-      <div className="flex-1 hidden md:flex flex-col gap-6 animate-marquee-vertical-reverse hover:[animation-play-state:paused]">
-        {[...col2, ...col2].map((testimonial, i) => (
-          <TestimonialCard key={i} testimonial={testimonial} />
-        ))}
-      </div>
-
-      {}
-      <div className="flex-1 hidden lg:flex flex-col gap-6 animate-marquee-vertical hover:[animation-play-state:paused]">
-        {[...col3, ...col3].map((testimonial, i) => (
-          <TestimonialCard key={i} testimonial={testimonial} />
-        ))}
+      <div className="mt-8 flex items-center justify-center gap-5 pb-8">
+        <button type="button" aria-label="Previous review" onClick={() => move(-1)} className={arrowStyle}>
+          <ArrowLeft aria-hidden="true" className="size-5" />
+        </button>
+        <span className="flex items-center gap-3 font-mono text-xs tabular-nums" aria-hidden="true">
+          {String(active + 1).padStart(2, "0")}
+          <span className="h-px w-12 bg-border">
+            <span
+              className="block h-full origin-left bg-[var(--review-color)] motion-safe:transition-transform"
+              style={{ transform: `scaleX(${(active + 1) / count})` }}
+            />
+          </span>
+          <span className="text-foreground/60">{count}</span>
+        </span>
+        <button type="button" aria-label="Next review" onClick={() => move(1)} className={arrowStyle}>
+          <ArrowRight aria-hidden="true" className="size-5" />
+        </button>
       </div>
     </div>
   );

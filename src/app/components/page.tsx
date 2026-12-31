@@ -2346,24 +2346,46 @@ export default function DockDemo() {
 }
 
 function TestimonialsGridContent() {
+  const [accentColor, setAccentColor] = useState("#8b5cf6");
+
   return (
     <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
-      <h2 className="text-3xl font-bold tracking-tight mb-2">Testimonials Grid</h2>
+      <h2 className="text-3xl font-bold tracking-tight mb-2">Testimonials</h2>
       <p className="text-muted-foreground mb-8 max-w-2xl">
-        A staggered masonry grid layout perfect for social proof, customer reviews, or varied-height content.
+        Select a reviewer or use the arrows to browse one testimonial at a time.
       </p>
 
-      <ComponentShowcase componentName="testimonials-grid" propsData={[]} 
+      <ComponentShowcase
+        componentName="testimonials-grid"
+        propsData={[{
+          prop: "accentColor",
+          type: "string",
+          default: "#8b5cf6",
+          desc: "CSS color for the gradient, quote, selected portrait, and navigation.",
+        }]}
         code={`import { TestimonialsGrid } from "@/components/ui/testimonials-grid"
 
 export default function TestimonialsDemo() {
   return (
-    <TestimonialsGrid />
+    <TestimonialsGrid accentColor="${accentColor}" />
   )
 }`}
       >
-        <div className="w-full relative min-h-[600px] py-12 px-4 bg-background/40 border border-border/50 rounded-xl backdrop-blur-sm overflow-hidden">
-          <TestimonialsGrid />
+        <TestimonialsGrid accentColor={accentColor} />
+        <div className="flex w-full justify-center">
+          <label className="relative inline-flex cursor-pointer items-center gap-2 rounded-full border border-border bg-background px-3 py-2 text-xs font-medium focus-within:ring-2 focus-within:ring-ring">
+            <span
+              className="size-4 rounded-full ring-1 ring-foreground/20"
+              style={{ backgroundColor: accentColor }}
+            />
+            Accent color
+            <input
+              type="color"
+              value={accentColor}
+              onChange={(event) => setAccentColor(event.currentTarget.value)}
+              className="absolute inset-0 size-full cursor-pointer opacity-0"
+            />
+          </label>
         </div>
       </ComponentShowcase>
     </div>
