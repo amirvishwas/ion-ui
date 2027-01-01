@@ -10,6 +10,12 @@ Ion UI is a library of 40 React components, from everyday form controls to inter
 - [Scroll Reveal Text](src/components/ui/scroll-reveal-text.tsx) reveals text as you scroll down the page.
 - [Particle Galaxy](src/components/ui/particle-galaxy.tsx) renders a 3D galaxy of 40,000 particles that tilts with your pointer.
 
+## Built with Ion UI
+
+[TaskFlow](https://taskflow-n.netlify.app/) is a React and Vite task manager built by the Ion UI maintainer. It uses Tabs to filter tasks, Badge to show priorities, and Progress to track completion. [View the source](https://github.com/czcassano/TaskFlow).
+
+[Explore the showcase](https://ionui.vercel.app/showcase) or [submit your project](https://github.com/amirvishwas/ion-ui/issues/new?template=showcase.yml).
+
 ## Installation
 
 Try Badge in a React and TypeScript app with Tailwind CSS 3. The example assumes `@/*` points to `src/*`.
@@ -61,7 +67,7 @@ npm run dev
 
 Open the [component gallery](http://localhost:3000/components) to try the demos or read the [setup guide](http://localhost:3000/docs) to use Ion UI in your own project.
 
-## Built with
+## Tech stack
 
 The site uses Next.js, React, TypeScript, and Tailwind CSS. Radix UI provides the base controls, Framer Motion and GSAP handle animations, and Three.js powers the 3D scenes.
 
