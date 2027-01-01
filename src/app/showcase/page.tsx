@@ -1,81 +1,89 @@
 "use client";
 
+import Image, { type StaticImageData } from "next/image";
 import { motion } from "framer-motion";
 import { ExternalLink, Github } from "lucide-react";
 import { cn } from "@/lib/utils";
+import taskflow from "../../../public/showcase/taskflow.webp";
 
 type ShowcaseProject = {
   id: number;
   name: string;
   description: string;
-  image: string;
+  image: StaticImageData;
+  alt: string;
   developer: string;
   link: string;
-  tags: string[];
+  repository?: string;
   featured?: boolean;
 };
 
-const SHOWCASE_PROJECTS: ShowcaseProject[] = [];
+const SHOWCASE_PROJECTS: ShowcaseProject[] = [
+  {
+    id: 2,
+    name: "TaskFlow",
+    description: "A personal task manager built with React and Vite. Ion UI tabs filter tasks, badges show priorities, and a progress bar tracks completion.",
+    image: taskflow,
+    alt: "TaskFlow in dark mode with two of five tasks completed and color-coded priority badges",
+    developer: "Built by @czcassano",
+    link: "https://taskflow-n.netlify.app/",
+    repository: "https://github.com/czcassano/TaskFlow",
+    featured: true,
+  },
+];
 
-function ProjectCard({ project, index }: { project: ShowcaseProject, index: number }) {
+function ProjectCard({ project, index }: { project: ShowcaseProject; index: number }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
+    <motion.article
+      initial={{ y: 20 }}
+      whileInView={{ y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.6, delay: index * 0.1, ease: [0.21, 0.47, 0.32, 0.98] }}
+      transition={{ duration: 0.6, ease: "easeOut" }}
       className={cn(
-        "group relative rounded-[2rem] overflow-hidden bg-black border border-white/10 hover:border-white/30 transition-colors duration-500",
-        project.featured ? "md:col-span-2 lg:col-span-2 aspect-square md:aspect-[2/1]" : "col-span-1 aspect-square md:aspect-[4/5]"
+        "overflow-hidden rounded-3xl border bg-card text-card-foreground",
+        project.featured && "md:col-span-2"
       )}
     >
-      <div className="absolute inset-0 w-full h-full overflow-hidden">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img 
-          src={project.image} 
-          alt={project.name}
-          className="object-cover w-full h-full transform transition-transform duration-[1.5s] ease-out group-hover:scale-110 opacity-70 group-hover:opacity-100"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
-      </div>
-
-      <div className="absolute top-6 right-6 z-30 opacity-0 transform translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500">
-        <a 
-          href={project.link}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white px-4 py-2 rounded-full text-xs font-semibold shadow-2xl transition-colors duration-300"
-        >
-          Visit Site <ExternalLink className="w-3 h-3" />
-        </a>
-      </div>
-
-      <div className="absolute inset-0 z-20 flex flex-col justify-end p-6 md:p-8">
-        <div className="flex flex-wrap gap-2 mb-4 transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
-          {project.tags.map(tag => (
-            <span key={tag} className="text-[9px] uppercase tracking-widest font-bold text-white bg-white/20 backdrop-blur-sm border border-white/10 px-2 py-1 rounded-sm">
-              {tag}
-            </span>
-          ))}
-        </div>
-        
-        <h3 className="text-2xl md:text-3xl font-display font-bold text-white tracking-tight mb-2 group-hover:text-ion-300 transition-colors duration-300">
-          {project.name}
-        </h3>
-        
-        <div className="overflow-hidden">
-          <p className="text-white/60 text-sm md:text-base leading-relaxed transform translate-y-8 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 delay-75">
+      <Image
+        src={project.image}
+        alt={project.alt}
+        priority={index === 0}
+        sizes={project.featured
+          ? "(min-width: 1072px) 1024px, calc(100vw - 48px)"
+          : "(min-width: 1072px) 496px, (min-width: 768px) calc(50vw - 40px), calc(100vw - 48px)"}
+        quality={90}
+        className="h-auto w-full border-b"
+      />
+      <div className="flex flex-wrap items-center justify-between gap-6 p-5 sm:p-8">
+        <div className="min-w-0 flex-auto basis-96">
+          <h2 className="text-2xl font-bold tracking-tight">{project.name}</h2>
+          <p className="mt-1 text-sm text-muted-foreground">{project.developer}</p>
+          <p className="mt-3 max-w-xl text-sm leading-relaxed text-foreground/80 sm:text-base">
             {project.description}
           </p>
         </div>
-
-        <div className="flex items-center justify-between pt-4 mt-4 border-t border-white/[0.05] transform translate-y-8 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 delay-150">
-          <span className="text-xs font-medium text-white/50 uppercase tracking-widest">
-            Developed by <span className="text-white font-bold">{project.developer}</span>
-          </span>
+        <div className="flex flex-wrap items-center gap-3 text-sm font-semibold">
+          <a
+            href={project.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full bg-foreground px-4 py-3 text-background transition-opacity hover:opacity-80"
+          >
+            Live demo <ExternalLink className="h-4 w-4" aria-hidden="true" />
+          </a>
+          {project.repository && (
+            <a
+              href={project.repository}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border px-4 py-3 transition-colors hover:bg-muted"
+            >
+              <Github className="h-4 w-4" aria-hidden="true" /> Source
+            </a>
+          )}
         </div>
       </div>
-    </motion.div>
+    </motion.article>
   );
 }
 
@@ -86,7 +94,7 @@ export default function ShowcasePage() {
     <div
       className={cn(
         "min-h-[100svh] bg-background px-6 pt-28 pb-20 text-center selection:bg-primary/20",
-        hasProjects ? "md:pt-40" : "flex flex-col items-center justify-center"
+        hasProjects ? "md:pt-32" : "flex flex-col items-center justify-center"
       )}
     >
       <motion.h1
@@ -111,12 +119,12 @@ export default function ShowcasePage() {
 
       {hasProjects && (
         <>
-          <div className="mx-auto mt-14 grid max-w-7xl grid-cols-1 gap-6 text-left md:mt-20 md:grid-cols-2 md:gap-8 lg:grid-cols-3">
+          <div className="mx-auto mt-10 grid max-w-5xl gap-8 text-left md:mt-14 md:grid-cols-2">
             {SHOWCASE_PROJECTS.map((project, i) => (
               <ProjectCard key={project.id} project={project} index={i} />
             ))}
           </div>
-          <h2 className="mt-24 mb-6 font-display text-4xl font-bold tracking-tight md:mt-40 md:text-5xl">
+          <h2 className="mt-20 mb-6 font-display text-4xl font-bold tracking-tight md:mt-24 md:text-5xl">
             Feature Your Project
           </h2>
           <p className="mx-auto max-w-xl text-lg text-muted-foreground">
@@ -126,8 +134,8 @@ export default function ShowcasePage() {
       )}
 
       <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        initial={{ y: 16 }}
+        whileInView={{ y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.6, delay: 0.3 }}
         className="mt-10"
