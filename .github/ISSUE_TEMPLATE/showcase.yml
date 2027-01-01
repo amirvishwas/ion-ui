@@ -1,0 +1,57 @@
+name: Showcase submission
+description: Submit a project built with Ion UI for the showcase.
+title: "[Showcase] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Add your project name to the issue title. This submission will be public.
+        Only share details and screenshots we can publish in the [Ion UI showcase](https://ionui.vercel.app/showcase).
+  - type: input
+    id: project
+    attributes:
+      label: Project name
+    validations:
+      required: true
+  - type: input
+    id: developer
+    attributes:
+      label: Developer or team name
+      description: How should we credit you in the showcase?
+    validations:
+      required: true
+  - type: input
+    id: website
+    attributes:
+      label: Live website
+      placeholder: "https://example.com"
+    validations:
+      required: true
+  - type: input
+    id: repository
+    attributes:
+      label: Public source repository
+      placeholder: "https://github.com/owner/project"
+  - type: textarea
+    id: overview
+    attributes:
+      label: Project description
+      description: In one or two sentences, tell us what your project does and who uses it.
+    validations:
+      required: true
+  - type: textarea
+    id: components
+    attributes:
+      label: Ion UI components used
+      description: Which components did you use and where do they appear?
+      placeholder: We use Tabs to filter tasks and Progress to show how many are complete.
+    validations:
+      required: true
+  - type: upload
+    id: screenshot
+    attributes:
+      label: Project screenshot
+      description: Show the components in use. Remove any private information before uploading.
+    validations:
+      required: true
+      accept: ".png,.jpg,.jpeg,.webp"

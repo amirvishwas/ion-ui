@@ -1,70 +1,23 @@
 "use client";
 
-import React, { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { ExternalLink, ArrowRight, Github } from "lucide-react";
+import { motion } from "framer-motion";
+import { ExternalLink, Github } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const SHOWCASE_PROJECTS = [
-  {
-    id: 1,
-    name: "Nexus Analytics",
-    description: "A highly interactive dashboard for real-time web analytics and user tracking. Built entirely with Ion UI's data visualization primitives.",
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1200&auto=format&fit=crop",
-    developer: "Acme Corp",
-    link: "https://example.com",
-    tags: ["Dashboard", "SaaS", "Analytics"],
-    featured: true 
-  },
-  {
-    id: 2,
-    name: "Aura Portfolio",
-    description: "A creative developer portfolio featuring heavy use of Ion UI's physics components.",
-    image: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?q=80&w=800&auto=format&fit=crop",
-    developer: "Jane Doe",
-    link: "https://example.com",
-    tags: ["Portfolio", "Creative"]
-  },
-  {
-    id: 3,
-    name: "DevOS Web",
-    description: "A browser-based development environment utilizing the Floating Dock and Terminal.",
-    image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=800&auto=format&fit=crop",
-    developer: "Tech Start",
-    link: "https://example.com",
-    tags: ["Tools"]
-  },
-  {
-    id: 4,
-    name: "FinTech Pro",
-    description: "A modern banking application with sleek data visualization and dark mode first design.",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop",
-    developer: "Finance Hub",
-    link: "https://example.com",
-    tags: ["Finance", "App"],
-    featured: true
-  },
-  {
-    id: 5,
-    name: "Starlight Agency",
-    description: "A web design agency landing page using SpaceBackground and Premium Glow elements.",
-    image: "https://images.unsplash.com/photo-1481481115468-232fb53ff33b?q=80&w=800&auto=format&fit=crop",
-    developer: "Starlight",
-    link: "https://example.com",
-    tags: ["Agency"]
-  },
-  {
-    id: 6,
-    name: "Code Snippet Manager",
-    description: "A desktop-class web app for saving and sharing code snippets with the community.",
-    image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=800&auto=format&fit=crop",
-    developer: "DevTools Inc",
-    link: "https://example.com",
-    tags: ["Utility"]
-  }
-];
+type ShowcaseProject = {
+  id: number;
+  name: string;
+  description: string;
+  image: string;
+  developer: string;
+  link: string;
+  tags: string[];
+  featured?: boolean;
+};
 
-function ProjectCard({ project, index }: { project: typeof SHOWCASE_PROJECTS[0], index: number }) {
+const SHOWCASE_PROJECTS: ShowcaseProject[] = [];
+
+function ProjectCard({ project, index }: { project: ShowcaseProject, index: number }) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
@@ -127,69 +80,65 @@ function ProjectCard({ project, index }: { project: typeof SHOWCASE_PROJECTS[0],
 }
 
 export default function ShowcasePage() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end end"]
-  });
-
-  const headerY = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
-  const headerOpacity = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
+  const hasProjects = SHOWCASE_PROJECTS.length > 0;
 
   return (
-    <div ref={containerRef} className="min-h-screen bg-background selection:bg-primary/20 pb-32">
-      <motion.div 
-        style={{ y: headerY, opacity: headerOpacity }}
-        className="pt-40 pb-20 px-6 max-w-7xl mx-auto flex flex-col items-center text-center"
+    <div
+      className={cn(
+        "min-h-[100svh] bg-background px-6 pt-28 pb-20 text-center selection:bg-primary/20",
+        hasProjects ? "md:pt-40" : "flex flex-col items-center justify-center"
+      )}
+    >
+      <motion.h1
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1, delay: 0.1, ease: "easeOut" }}
+        className="mb-6 bg-gradient-to-b from-foreground to-foreground/50 bg-clip-text font-display text-6xl font-bold tracking-tighter text-transparent md:text-8xl"
       >
+        Built with Ion
+      </motion.h1>
 
-        <motion.h1 
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.1, ease: "easeOut" }}
-          className="text-6xl md:text-8xl font-display font-bold text-transparent bg-clip-text bg-gradient-to-b from-foreground to-foreground/50 tracking-tighter mb-6"
-        >
-          Built with Ion
-        </motion.h1>
-        
-        <motion.p 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.2, ease: "easeOut" }}
-          className="text-xl md:text-2xl text-muted-foreground max-w-2xl font-light"
-        >
-          Explore the stunning, physics-driven web experiences being created by developers around the world.
-        </motion.p>
-      </motion.div>
+      <motion.p
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1, delay: 0.2, ease: "easeOut" }}
+        className="mx-auto max-w-2xl text-balance text-xl font-light text-muted-foreground md:text-2xl"
+      >
+        {hasProjects
+          ? "Explore projects built with Ion UI."
+          : "Be the first to share what you built with Ion UI."}
+      </motion.p>
 
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-          {SHOWCASE_PROJECTS.map((project, i) => (
-            <ProjectCard key={project.id} project={project} index={i} />
-          ))}
-        </div>
-      </div>
+      {hasProjects && (
+        <>
+          <div className="mx-auto mt-14 grid max-w-7xl grid-cols-1 gap-6 text-left md:mt-20 md:grid-cols-2 md:gap-8 lg:grid-cols-3">
+            {SHOWCASE_PROJECTS.map((project, i) => (
+              <ProjectCard key={project.id} project={project} index={i} />
+            ))}
+          </div>
+          <h2 className="mt-24 mb-6 font-display text-4xl font-bold tracking-tight md:mt-40 md:text-5xl">
+            Feature Your Project
+          </h2>
+          <p className="mx-auto max-w-xl text-lg text-muted-foreground">
+            Share a live link and screenshot in a public GitHub issue. We review each submission before featuring it here.
+          </p>
+        </>
+      )}
 
-      <motion.div 
-        initial={{ opacity: 0, y: 40 }}
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        transition={{ duration: 1 }}
-        className="max-w-4xl mx-auto px-6 mt-40 text-center"
+        transition={{ duration: 0.6, delay: 0.3 }}
+        className="mt-10"
       >
-        <h2 className="text-4xl md:text-5xl font-display font-bold text-foreground tracking-tight mb-6">
-          Feature Your Project
-        </h2>
-        <p className="text-lg text-muted-foreground mb-10 max-w-xl mx-auto">
-          Have you built something incredible using Ion UI? We are actively curating the gallery and would love to see your work.
-        </p>
-        <a 
-          href="https://github.com"
+        <a
+          href="https://github.com/amirvishwas/ion-ui/issues/new?template=showcase.yml"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 bg-foreground text-background px-8 py-4 rounded-full font-semibold hover:scale-105 transition-transform duration-300"
+          className="inline-flex items-center gap-2 rounded-full bg-foreground px-8 py-4 font-semibold text-background transition-transform duration-300 hover:scale-105"
         >
-          <Github className="w-5 h-5" />
+          <Github className="h-5 w-5" aria-hidden="true" />
           Submit on GitHub
         </a>
       </motion.div>
